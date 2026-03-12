@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- VAT Parameters -->
+    <record id="param_vat_standard_rate" model="ir.config_parameter">
+        <field name="key">sd_vat.standard_rate</field>
+        <field name="value">0.15</field>
+    </record>
+
+    <record id="param_vat_zero_rate" model="ir.config_parameter">
+        <field name="key">sd_vat.zero_rate</field>
+        <field name="value">0.0</field>
+    </record>
+
+    <!-- AIT Parameters -->
+    <record id="param_ait_goods_with_tin" model="ir.config_parameter">
+        <field name="key">sd_ait.goods_with_tin</field>
+        <field name="value">0.05</field>
+    </record>
+
+    <record id="param_ait_goods_without_tin" model="ir.config_parameter">
+        <field name="key">sd_ait.goods_without_tin</field>
+        <field name="value">0.075</field>
+    </record>
+
+    <record id="param_ait_services_with_tin" model="ir.config_parameter">
+        <field name="key">sd_ait.services_with_tin</field>
+        <field name="value">0.075</field>
+    </record>
+
+    <record id="param_ait_services_without_tin" model="ir.config_parameter">
+        <field name="key">sd_ait.services_without_tin</field>
+        <field name="value">0.10</field>
+    </record>
+
+    <!-- LC Parameters -->
+    <record id="param_lc_default_margin" model="ir.config_parameter">
+        <field name="key">sd_lc.default_margin</field>
+        <field name="value">10.0</field>
+    </record>
+
+    <!-- Company Parameters -->
+    <record id="param_company_tin" model="ir.config_parameter">
+        <field name="key">sd.company.tin</field>
+        <field name="value"></field>
+    </record>
+
+    <record id="param_company_bin" model="ir.config_parameter">
+        <field name="key">sd.company.bin</field>
+        <field name="value"></field>
+    </record>
+</odoo>

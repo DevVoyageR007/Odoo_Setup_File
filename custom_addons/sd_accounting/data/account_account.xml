@@ -1,0 +1,670 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    Smart Distribution - Chart of Accounts
+    ======================================
+    Complete Bangladesh-compliant Chart of Accounts for FMCG distribution
+    Version: 19.0.1.0.0
+    Total Accounts: 82
+    
+    Note: In Odoo 19, account_type is a selection field on account.account
+    Values: asset_receivable, asset_cash, asset_current, asset_non_current,
+            asset_prepayments, asset_fixed, liability_payable, liability_credit_card,
+            liability_current, liability_non_current, equity, equity_unaffected,
+            income, income_other, expense, expense_other, expense_depreciation,
+            expense_direct_cost, off_balance
+    -->
+    
+    <!-- ========================================== -->
+    <!-- ASSETS (1000-1999)                        -->
+    <!-- ========================================== -->
+    
+    <!-- 1001-1099: Cash & Bank Accounts -->
+    
+    <record id="account_1001" model="account.account">
+        <field name="code">1001</field>
+        <field name="name">Petty Cash - Dhaka</field>
+        <field name="account_type">asset_cash</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1002" model="account.account">
+        <field name="code">1002</field>
+        <field name="name">Petty Cash - Chittagong</field>
+        <field name="account_type">asset_cash</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1010" model="account.account">
+        <field name="code">1010</field>
+        <field name="name">SCB Bank Account - USD</field>
+        <field name="account_type">asset_cash</field>
+        <field name="reconcile" eval="True"/>
+        <field name="currency_id" ref="base.USD"/>
+    </record>
+
+    <record id="account_1011" model="account.account">
+        <field name="code">1011</field>
+        <field name="name">DBBL Bank Account - BDT</field>
+        <field name="account_type">asset_cash</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_1012" model="account.account">
+        <field name="code">1012</field>
+        <field name="name">BRAC Bank Account - BDT</field>
+        <field name="account_type">asset_cash</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <!-- 1100-1199: Accounts Receivable -->
+    
+    <record id="account_1100" model="account.account">
+        <field name="code">1100</field>
+        <field name="name">Trade Receivables - Local</field>
+        <field name="account_type">asset_receivable</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_1101" model="account.account">
+        <field name="code">1101</field>
+        <field name="name">Trade Receivables - Foreign</field>
+        <field name="account_type">asset_receivable</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_1110" model="account.account">
+        <field name="code">1110</field>
+        <field name="name">Employee Receivables</field>
+        <field name="account_type">asset_current</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_1120" model="account.account">
+        <field name="code">1120</field>
+        <field name="name">Other Receivables</field>
+        <field name="account_type">asset_current</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <!-- 1200-1299: Inventory -->
+    
+    <record id="account_1200" model="account.account">
+        <field name="code">1200</field>
+        <field name="name">Finished Goods Inventory</field>
+        <field name="account_type">asset_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1210" model="account.account">
+        <field name="code">1210</field>
+        <field name="name">Raw Materials Inventory</field>
+        <field name="account_type">asset_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1220" model="account.account">
+        <field name="code">1220</field>
+        <field name="name">Work in Progress</field>
+        <field name="account_type">asset_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1230" model="account.account">
+        <field name="code">1230</field>
+        <field name="name">Goods in Transit</field>
+        <field name="account_type">asset_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1240" model="account.account">
+        <field name="code">1240</field>
+        <field name="name">Packing Materials</field>
+        <field name="account_type">asset_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <!-- 1300-1399: Advances & Prepayments -->
+    
+    <record id="account_1300" model="account.account">
+        <field name="code">1300</field>
+        <field name="name">Advances to Suppliers</field>
+        <field name="account_type">asset_prepayments</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_1310" model="account.account">
+        <field name="code">1310</field>
+        <field name="name">Advance Income Tax (AIT)</field>
+        <field name="account_type">asset_prepayments</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_1320" model="account.account">
+        <field name="code">1320</field>
+        <field name="name">Prepaid Expenses</field>
+        <field name="account_type">asset_prepayments</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1330" model="account.account">
+        <field name="code">1330</field>
+        <field name="name">LC Margin Deposits</field>
+        <field name="account_type">asset_prepayments</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1340" model="account.account">
+        <field name="code">1340</field>
+        <field name="name">Input VAT Receivable</field>
+        <field name="account_type">asset_prepayments</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <!-- 1500-1599: Fixed Assets -->
+    
+    <record id="account_1500" model="account.account">
+        <field name="code">1500</field>
+        <field name="name">Land</field>
+        <field name="account_type">asset_fixed</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1510" model="account.account">
+        <field name="code">1510</field>
+        <field name="name">Buildings</field>
+        <field name="account_type">asset_fixed</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1520" model="account.account">
+        <field name="code">1520</field>
+        <field name="name">Machinery &amp; Equipment</field>
+        <field name="account_type">asset_fixed</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1530" model="account.account">
+        <field name="code">1530</field>
+        <field name="name">Furniture &amp; Fixtures</field>
+        <field name="account_type">asset_fixed</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1540" model="account.account">
+        <field name="code">1540</field>
+        <field name="name">Vehicles</field>
+        <field name="account_type">asset_fixed</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1550" model="account.account">
+        <field name="code">1550</field>
+        <field name="name">Computer Equipment</field>
+        <field name="account_type">asset_fixed</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <!-- 1600-1699: Accumulated Depreciation -->
+    
+    <record id="account_1600" model="account.account">
+        <field name="code">1600</field>
+        <field name="name">Accum. Dep. - Buildings</field>
+        <field name="account_type">asset_non_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1610" model="account.account">
+        <field name="code">1610</field>
+        <field name="name">Accum. Dep. - Machinery</field>
+        <field name="account_type">asset_non_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1620" model="account.account">
+        <field name="code">1620</field>
+        <field name="name">Accum. Dep. - Furniture</field>
+        <field name="account_type">asset_non_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1630" model="account.account">
+        <field name="code">1630</field>
+        <field name="name">Accum. Dep. - Vehicles</field>
+        <field name="account_type">asset_non_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_1640" model="account.account">
+        <field name="code">1640</field>
+        <field name="name">Accum. Dep. - Computers</field>
+        <field name="account_type">asset_non_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- LIABILITIES (2000-2999)                  -->
+    <!-- ========================================== -->
+    
+    <!-- 2000-2099: Accounts Payable -->
+    
+    <record id="account_2000" model="account.account">
+        <field name="code">2000</field>
+        <field name="name">Trade Payables - Local</field>
+        <field name="account_type">liability_payable</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_2001" model="account.account">
+        <field name="code">2001</field>
+        <field name="name">Trade Payables - Foreign</field>
+        <field name="account_type">liability_payable</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_2010" model="account.account">
+        <field name="code">2010</field>
+        <field name="name">Accrued Expenses</field>
+        <field name="account_type">liability_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <!-- 2100-2199: Tax Liabilities -->
+    
+    <record id="account_2100" model="account.account">
+        <field name="code">2100</field>
+        <field name="name">Output VAT Payable</field>
+        <field name="account_type">liability_current</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_2110" model="account.account">
+        <field name="code">2110</field>
+        <field name="name">AIT Payable (Deducted)</field>
+        <field name="account_type">liability_current</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_2120" model="account.account">
+        <field name="code">2120</field>
+        <field name="name">Withholding Tax Payable</field>
+        <field name="account_type">liability_current</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_2130" model="account.account">
+        <field name="code">2130</field>
+        <field name="name">Corporate Tax Payable</field>
+        <field name="account_type">liability_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <!-- 2200-2299: LC Liabilities -->
+    
+    <record id="account_2200" model="account.account">
+        <field name="code">2200</field>
+        <field name="name">LC Payment Obligation</field>
+        <field name="account_type">liability_current</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_2210" model="account.account">
+        <field name="code">2210</field>
+        <field name="name">Sight LC Payable</field>
+        <field name="account_type">liability_current</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <record id="account_2220" model="account.account">
+        <field name="code">2220</field>
+        <field name="name">Usance LC Payable</field>
+        <field name="account_type">liability_current</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <!-- 2300-2399: Other Liabilities -->
+    
+    <record id="account_2300" model="account.account">
+        <field name="code">2300</field>
+        <field name="name">Salary Payable</field>
+        <field name="account_type">liability_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_2310" model="account.account">
+        <field name="code">2310</field>
+        <field name="name">Bonus Payable</field>
+        <field name="account_type">liability_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_2320" model="account.account">
+        <field name="code">2320</field>
+        <field name="name">Provident Fund Payable</field>
+        <field name="account_type">liability_current</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_2330" model="account.account">
+        <field name="code">2330</field>
+        <field name="name">Customer Deposits</field>
+        <field name="account_type">liability_current</field>
+        <field name="reconcile" eval="True"/>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- EQUITY (3000-3999)                      -->
+    <!-- ========================================== -->
+    
+    <record id="account_3000" model="account.account">
+        <field name="code">3000</field>
+        <field name="name">Share Capital</field>
+        <field name="account_type">equity</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_3100" model="account.account">
+        <field name="code">3100</field>
+        <field name="name">Retained Earnings</field>
+        <field name="account_type">equity_unaffected</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_3200" model="account.account">
+        <field name="code">3200</field>
+        <field name="name">Current Year Profit/Loss</field>
+        <field name="account_type">equity</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_3300" model="account.account">
+        <field name="code">3300</field>
+        <field name="name">Reserves</field>
+        <field name="account_type">equity</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- REVENUE (4000-4999)                     -->
+    <!-- ========================================== -->
+    
+    <!-- 4000-4099: Sales Revenue -->
+    
+    <record id="account_4000" model="account.account">
+        <field name="code">4000</field>
+        <field name="name">Sales - Baby Care</field>
+        <field name="account_type">income</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_4010" model="account.account">
+        <field name="code">4010</field>
+        <field name="name">Sales - Adult Care</field>
+        <field name="account_type">income</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_4020" model="account.account">
+        <field name="code">4020</field>
+        <field name="name">Sales - Household</field>
+        <field name="account_type">income</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_4030" model="account.account">
+        <field name="code">4030</field>
+        <field name="name">Sales - Food &amp; Beverage</field>
+        <field name="account_type">income</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_4040" model="account.account">
+        <field name="code">4040</field>
+        <field name="name">Sales - Oral Care</field>
+        <field name="account_type">income</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_4050" model="account.account">
+        <field name="code">4050</field>
+        <field name="name">Sales - Medical</field>
+        <field name="account_type">income</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_4100" model="account.account">
+        <field name="code">4100</field>
+        <field name="name">E-Commerce Sales</field>
+        <field name="account_type">income</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_4200" model="account.account">
+        <field name="code">4200</field>
+        <field name="name">Sales Returns &amp; Allowances</field>
+        <field name="account_type">income</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_4300" model="account.account">
+        <field name="code">4300</field>
+        <field name="name">Sales Discounts</field>
+        <field name="account_type">income</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_4900" model="account.account">
+        <field name="code">4900</field>
+        <field name="name">Other Income</field>
+        <field name="account_type">income_other</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- COST OF GOODS SOLD (5000-5999)           -->
+    <!-- ========================================== -->
+    
+    <record id="account_5000" model="account.account">
+        <field name="code">5000</field>
+        <field name="name">Cost of Goods Sold</field>
+        <field name="account_type">expense_direct_cost</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_5100" model="account.account">
+        <field name="code">5100</field>
+        <field name="name">Opening Stock</field>
+        <field name="account_type">expense_direct_cost</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_5200" model="account.account">
+        <field name="code">5200</field>
+        <field name="name">Purchases</field>
+        <field name="account_type">expense_direct_cost</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_5300" model="account.account">
+        <field name="code">5300</field>
+        <field name="name">Freight Inward</field>
+        <field name="account_type">expense_direct_cost</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_5400" model="account.account">
+        <field name="code">5400</field>
+        <field name="name">Customs Duty</field>
+        <field name="account_type">expense_direct_cost</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_5500" model="account.account">
+        <field name="code">5500</field>
+        <field name="name">Supplementary Duty</field>
+        <field name="account_type">expense_direct_cost</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_5600" model="account.account">
+        <field name="code">5600</field>
+        <field name="name">AIT on Imports</field>
+        <field name="account_type">expense_direct_cost</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_5700" model="account.account">
+        <field name="code">5700</field>
+        <field name="name">Other Landing Costs</field>
+        <field name="account_type">expense_direct_cost</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_5900" model="account.account">
+        <field name="code">5900</field>
+        <field name="name">Closing Stock</field>
+        <field name="account_type">expense_direct_cost</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- EXPENSES (6000-6999)                      -->
+    <!-- ========================================== -->
+    
+    <!-- 6000-6099: Personnel Expenses -->
+    
+    <record id="account_6000" model="account.account">
+        <field name="code">6000</field>
+        <field name="name">Salaries &amp; Wages</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6010" model="account.account">
+        <field name="code">6010</field>
+        <field name="name">Bonuses</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6020" model="account.account">
+        <field name="code">6020</field>
+        <field name="name">Provident Fund Contribution</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6030" model="account.account">
+        <field name="code">6030</field>
+        <field name="name">Staff Welfare</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <!-- 6100-6199: Logistics Expenses -->
+    
+    <record id="account_6100" model="account.account">
+        <field name="code">6100</field>
+        <field name="name">Freight Outward</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6110" model="account.account">
+        <field name="code">6110</field>
+        <field name="name">Delivery Charges</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6120" model="account.account">
+        <field name="code">6120</field>
+        <field name="name">Warehouse Expenses</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <!-- 6200-6299: Administrative Expenses -->
+    
+    <record id="account_6200" model="account.account">
+        <field name="code">6200</field>
+        <field name="name">Rent</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6210" model="account.account">
+        <field name="code">6210</field>
+        <field name="name">Utilities</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6220" model="account.account">
+        <field name="code">6220</field>
+        <field name="name">Communication</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6230" model="account.account">
+        <field name="code">6230</field>
+        <field name="name">Office Supplies</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6240" model="account.account">
+        <field name="code">6240</field>
+        <field name="name">Professional Fees</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <!-- 6300-6399: Banking & LC Charges -->
+    
+    <record id="account_6300" model="account.account">
+        <field name="code">6300</field>
+        <field name="name">Bank Charges</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6310" model="account.account">
+        <field name="code">6310</field>
+        <field name="name">LC Opening Commission</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6320" model="account.account">
+        <field name="code">6320</field>
+        <field name="name">LC Amendment Fees</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6330" model="account.account">
+        <field name="code">6330</field>
+        <field name="name">SWIFT Charges</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <record id="account_6340" model="account.account">
+        <field name="code">6340</field>
+        <field name="name">Interest Expense</field>
+        <field name="account_type">expense</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+    <!-- 6700: Depreciation Expense -->
+    
+    <record id="account_6700" model="account.account">
+        <field name="code">6700</field>
+        <field name="name">Depreciation Expense</field>
+        <field name="account_type">expense_depreciation</field>
+        <field name="reconcile" eval="False"/>
+    </record>
+
+</odoo>

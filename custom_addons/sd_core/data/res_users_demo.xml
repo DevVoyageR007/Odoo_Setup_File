@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+    Smart Distribution - Test Users
+    ===============================
+    Demo users for testing security roles (Phase 4)
+    These users are created only in demo mode for testing purposes.
+    -->
+
+    <!-- ==================== FINANCE USERS ==================== -->
+
+    <!-- Finance Director -->
+    <record id="user_sd_finance_director" model="res.users">
+        <field name="name">SD Finance Director</field>
+        <field name="login">sd_finance_director</field>
+        <field name="email">finance.director@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_finance_director'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Accounts Manager -->
+    <record id="user_sd_accounts_manager" model="res.users">
+        <field name="name">SD Accounts Manager</field>
+        <field name="login">sd_accounts_manager</field>
+        <field name="email">accounts.manager@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_accounts_manager'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Accountant -->
+    <record id="user_sd_accountant" model="res.users">
+        <field name="name">SD Accountant</field>
+        <field name="login">sd_accountant</field>
+        <field name="email">accountant@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_accountant'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== LC MANAGEMENT USERS ==================== -->
+
+    <!-- LC Administrator -->
+    <record id="user_sd_lc_admin" model="res.users">
+        <field name="name">SD LC Administrator</field>
+        <field name="login">sd_lc_admin</field>
+        <field name="email">lc.admin@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_lc_admin'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- LC Officer -->
+    <record id="user_sd_lc_officer" model="res.users">
+        <field name="name">SD LC Officer</field>
+        <field name="login">sd_lc_officer</field>
+        <field name="email">lc.officer@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_lc_officer'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== CREDIT CONTROL USERS ==================== -->
+
+    <!-- Credit Manager -->
+    <record id="user_sd_credit_manager" model="res.users">
+        <field name="name">SD Credit Manager</field>
+        <field name="login">sd_credit_manager</field>
+        <field name="email">credit.manager@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_credit_manager'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Credit Officer -->
+    <record id="user_sd_credit_officer" model="res.users">
+        <field name="name">SD Credit Officer</field>
+        <field name="login">sd_credit_officer</field>
+        <field name="email">credit.officer@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_credit_officer'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== SALES USERS ==================== -->
+
+    <!-- Sales Manager -->
+    <record id="user_sd_sales_manager" model="res.users">
+        <field name="name">SD Sales Manager</field>
+        <field name="login">sd_sales_manager</field>
+        <field name="email">sales.manager@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_sales_manager'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Sales Officer -->
+    <record id="user_sd_sales_officer" model="res.users">
+        <field name="name">SD Sales Officer</field>
+        <field name="login">sd_sales_officer</field>
+        <field name="email">sales.officer@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_sales_officer'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== INVENTORY USERS ==================== -->
+
+    <!-- Warehouse Manager -->
+    <record id="user_sd_warehouse_manager" model="res.users">
+        <field name="name">SD Warehouse Manager</field>
+        <field name="login">sd_warehouse_manager</field>
+        <field name="email">warehouse.manager@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_warehouse_manager'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Warehouse Staff -->
+    <record id="user_sd_warehouse_staff" model="res.users">
+        <field name="name">SD Warehouse Staff</field>
+        <field name="login">sd_warehouse_staff</field>
+        <field name="email">warehouse.staff@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_warehouse_staff'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== PRODUCTION USER ==================== -->
+
+    <!-- Production Manager -->
+    <record id="user_sd_production_manager" model="res.users">
+        <field name="name">SD Production Manager</field>
+        <field name="login">sd_production_manager</field>
+        <field name="email">production.manager@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_production_manager'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== HR USERS ==================== -->
+
+    <!-- HR Manager -->
+    <record id="user_sd_hr_manager" model="res.users">
+        <field name="name">SD HR Manager</field>
+        <field name="login">sd_hr_manager</field>
+        <field name="email">hr.manager@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_hr_manager'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- HR Officer -->
+    <record id="user_sd_hr_officer" model="res.users">
+        <field name="name">SD HR Officer</field>
+        <field name="login">sd_hr_officer</field>
+        <field name="email">hr.officer@smartdistribution.bd</field>
+        <field name="groups_id" eval="[(4, ref('sd_core.group_sd_hr_officer'))]"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    Smart Distribution - Company Default Accounts
+    =============================================
+    Default account mappings for company accounting settings
+    -->
+
+
+    <!-- Account Fiscal Position for Bangladesh (local) -->
+    <record id="fiscal_position_bd_local" model="account.fiscal.position">
+        <field name="name">Bangladesh - Local</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Account Fiscal Position for Foreign (import/export) -->
+    <record id="fiscal_position_bd_foreign" model="account.fiscal.position">
+        <field name="name">Bangladesh - Foreign (Import/Export)</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

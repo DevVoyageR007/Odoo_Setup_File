@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    Smart Distribution - Account Groups
+    ==================================
+    Account groups for Balance Sheet and P&L reporting
+    Hierarchical structure for Bangladesh Chart of Accounts
+    
+    Note: In Odoo 19, code_prefix is split into code_prefix_start and code_prefix_end
+    -->
+    
+    <!-- ROOT GROUPS -->
+    
+    <record id="account_group_assets" model="account.group">
+        <field name="name">Assets</field>
+        <field name="code_prefix_start">1</field>
+        <field name="code_prefix_end">1</field>
+    </record>
+
+    <record id="account_group_liabilities" model="account.group">
+        <field name="name">Liabilities</field>
+        <field name="code_prefix_start">2</field>
+        <field name="code_prefix_end">2</field>
+    </record>
+
+    <record id="account_group_equity" model="account.group">
+        <field name="name">Equity</field>
+        <field name="code_prefix_start">3</field>
+        <field name="code_prefix_end">3</field>
+    </record>
+
+    <record id="account_group_revenue" model="account.group">
+        <field name="name">Revenue</field>
+        <field name="code_prefix_start">4</field>
+        <field name="code_prefix_end">4</field>
+    </record>
+
+    <record id="account_group_cogs" model="account.group">
+        <field name="name">Cost of Goods Sold</field>
+        <field name="code_prefix_start">5</field>
+        <field name="code_prefix_end">5</field>
+    </record>
+
+    <record id="account_group_expenses" model="account.group">
+        <field name="name">Expenses</field>
+        <field name="code_prefix_start">6</field>
+        <field name="code_prefix_end">6</field>
+    </record>
+
+    <!-- ASSET SUB-GROUPS -->
+    
+    <record id="account_group_cash_bank" model="account.group">
+        <field name="name">Cash &amp; Bank Accounts</field>
+        <field name="code_prefix_start">100</field>
+        <field name="code_prefix_end">109</field>
+    </record>
+
+    <record id="account_group_receivables" model="account.group">
+        <field name="name">Accounts Receivable</field>
+        <field name="code_prefix_start">110</field>
+        <field name="code_prefix_end">119</field>
+    </record>
+
+    <record id="account_group_inventory" model="account.group">
+        <field name="name">Inventory</field>
+        <field name="code_prefix_start">120</field>
+        <field name="code_prefix_end">129</field>
+    </record>
+
+    <record id="account_group_advances" model="account.group">
+        <field name="name">Advances &amp; Prepayments</field>
+        <field name="code_prefix_start">130</field>
+        <field name="code_prefix_end">139</field>
+    </record>
+
+    <record id="account_group_fixed_assets" model="account.group">
+        <field name="name">Fixed Assets</field>
+        <field name="code_prefix_start">150</field>
+        <field name="code_prefix_end">159</field>
+    </record>
+
+    <record id="account_group_accum_depreciation" model="account.group">
+        <field name="name">Accumulated Depreciation</field>
+        <field name="code_prefix_start">160</field>
+        <field name="code_prefix_end">169</field>
+    </record>
+
+    <!-- LIABILITY SUB-GROUPS -->
+
+    <record id="account_group_payables" model="account.group">
+        <field name="name">Accounts Payable</field>
+        <field name="code_prefix_start">200</field>
+        <field name="code_prefix_end">209</field>
+    </record>
+
+    <record id="account_group_tax_liabilities" model="account.group">
+        <field name="name">Tax Liabilities</field>
+        <field name="code_prefix_start">210</field>
+        <field name="code_prefix_end">219</field>
+    </record>
+
+    <record id="account_group_lc_liabilities" model="account.group">
+        <field name="name">LC Liabilities</field>
+        <field name="code_prefix_start">220</field>
+        <field name="code_prefix_end">229</field>
+    </record>
+
+    <record id="account_group_other_liabilities" model="account.group">
+        <field name="name">Other Liabilities</field>
+        <field name="code_prefix_start">230</field>
+        <field name="code_prefix_end">239</field>
+    </record>
+
+    <!-- EQUITY SUB-GROUPS -->
+
+    <record id="account_group_share_capital" model="account.group">
+        <field name="name">Share Capital</field>
+        <field name="code_prefix_start">300</field>
+        <field name="code_prefix_end">309</field>
+    </record>
+
+    <record id="account_group_retained_earnings" model="account.group">
+        <field name="name">Retained Earnings</field>
+        <field name="code_prefix_start">310</field>
+        <field name="code_prefix_end">319</field>
+    </record>
+
+    <record id="account_group_current_profit" model="account.group">
+        <field name="name">Current Year Profit/Loss</field>
+        <field name="code_prefix_start">320</field>
+        <field name="code_prefix_end">329</field>
+    </record>
+
+    <record id="account_group_reserves" model="account.group">
+        <field name="name">Reserves</field>
+        <field name="code_prefix_start">330</field>
+        <field name="code_prefix_end">339</field>
+    </record>
+
+    <!-- REVENUE SUB-GROUPS -->
+
+    <record id="account_group_sales_revenue" model="account.group">
+        <field name="name">Sales Revenue</field>
+        <field name="code_prefix_start">400</field>
+        <field name="code_prefix_end">409</field>
+    </record>
+
+    <record id="account_group_ecommerce_sales" model="account.group">
+        <field name="name">E-Commerce Sales</field>
+        <field name="code_prefix_start">410</field>
+        <field name="code_prefix_end">419</field>
+    </record>
+
+    <record id="account_group_sales_returns" model="account.group">
+        <field name="name">Sales Returns &amp; Discounts</field>
+        <field name="code_prefix_start">420</field>
+        <field name="code_prefix_end">429</field>
+    </record>
+
+    <record id="account_group_other_income" model="account.group">
+        <field name="name">Other Income</field>
+        <field name="code_prefix_start">490</field>
+        <field name="code_prefix_end">499</field>
+    </record>
+
+    <!-- COGS SUB-GROUPS -->
+
+    <record id="account_group_stock" model="account.group">
+        <field name="name">Stock Movements</field>
+        <field name="code_prefix_start">510</field>
+        <field name="code_prefix_end">519</field>
+    </record>
+
+    <record id="account_group_purchases" model="account.group">
+        <field name="name">Purchases</field>
+        <field name="code_prefix_start">520</field>
+        <field name="code_prefix_end">529</field>
+    </record>
+
+    <record id="account_group_landing_costs" model="account.group">
+        <field name="name">Landing Costs</field>
+        <field name="code_prefix_start">530</field>
+        <field name="code_prefix_end">599</field>
+    </record>
+
+    <!-- EXPENSE SUB-GROUPS -->
+
+    <record id="account_group_personnel_expenses" model="account.group">
+        <field name="name">Personnel Expenses</field>
+        <field name="code_prefix_start">600</field>
+        <field name="code_prefix_end">609</field>
+    </record>
+
+    <record id="account_group_logistics_expenses" model="account.group">
+        <field name="name">Logistics Expenses</field>
+        <field name="code_prefix_start">610</field>
+        <field name="code_prefix_end">619</field>
+    </record>
+
+    <record id="account_group_admin_expenses" model="account.group">
+        <field name="name">Administrative Expenses</field>
+        <field name="code_prefix_start">620</field>
+        <field name="code_prefix_end">629</field>
+    </record>
+
+    <record id="account_group_banking_expenses" model="account.group">
+        <field name="name">Banking &amp; LC Charges</field>
+        <field name="code_prefix_start">630</field>
+        <field name="code_prefix_end">639</field>
+    </record>
+
+    <record id="account_group_depreciation_expense" model="account.group">
+        <field name="name">Depreciation Expense</field>
+        <field name="code_prefix_start">670</field>
+        <field name="code_prefix_end">679</field>
+    </record>
+
+</odoo>

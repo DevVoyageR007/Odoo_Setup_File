@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Smart Distribution Configuration Settings -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sd.core</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="100"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Smart Distribution" string="Smart Distribution" name="sd_core" groups="sd_core.group_sd_user">
+                    <block title="Company Information" name="company_info_setting_container">
+                        <setting string="Tax Identification Number" company_dependent="1" help="Company TIN for tax purposes">
+                            <field name="sd_company_tin"/>
+                        </setting>
+                        <setting string="Business Identification Number" company_dependent="1" help="Company BIN (VAT registration)">
+                            <field name="sd_company_bin"/>
+                        </setting>
+                    </block>
+                    <block title="Tax Rates" name="tax_rates_setting_container">
+                        <setting string="Standard VAT Rate" company_dependent="1" help="Standard VAT rate as decimal (e.g., 0.15 for 15%)">
+                            <field name="sd_vat_standard_rate"/>
+                        </setting>
+                    </block>
+                    <block title="AIT Rates" name="ait_rates_setting_container">
+                        <setting string="AIT Rate (Goods with TIN)" company_dependent="1" help="AIT rate for goods from suppliers with TIN">
+                            <field name="sd_ait_goods_with_tin"/>
+                        </setting>
+                        <setting string="AIT Rate (Goods without TIN)" company_dependent="1" help="AIT rate for goods from suppliers without TIN">
+                            <field name="sd_ait_goods_without_tin"/>
+                        </setting>
+                    </block>
+                    <block title="LC Settings" name="lc_setting_container">
+                        <setting string="Default LC Margin" company_dependent="1" help="Default LC margin percentage">
+                            <field name="sd_lc_default_margin"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Action to open settings -->
+    <record id="action_sd_core_settings" model="ir.actions.act_window">
+        <field name="name">Smart Distribution Settings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module' : 'sd_core'}</field>
+    </record>
+</odoo>

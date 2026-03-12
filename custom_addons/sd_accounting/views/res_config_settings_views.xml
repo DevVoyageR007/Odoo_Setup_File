@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    Smart Distribution - Accounting Settings Views
+    ==============================================
+    Configuration view for Bangladesh accounting settings
+    -->
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sd.accounting</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='analytic']" position="after">
+                <h2>Bangladesh Fiscal Settings</h2>
+                <div class="row mt16 o_settings_container" id="bangladesh_settings">
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="bd_vat_registration"/>
+                            <div class="text-muted">
+                                Bangladesh VAT Registration Number (BIN)
+                            </div>
+                            <field name="bd_vat_registration"/>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="bd_tax_identification_number"/>
+                            <div class="text-muted">
+                                Tax Identification Number for income tax
+                            </div>
+                            <field name="bd_tax_identification_number"/>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="bd_fiscal_year_start_month"/>
+                            <div class="text-muted">
+                                Month number (1-12). Bangladesh fiscal year starts in July (7)
+                            </div>
+                            <field name="bd_fiscal_year_start_month"/>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="bd_circle"/>
+                            <div class="text-muted">
+                                Tax circle/jurisdiction
+                            </div>
+                            <field name="bd_circle"/>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane">
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="bd_zone"/>
+                            <div class="text-muted">
+                                Tax zone
+                            </div>
+                            <field name="bd_zone"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,152 @@
+/**
+ * Smart Distribution Core - SCSS Styles
+ * 
+ * This file contains core styling for Smart Distribution modules.
+ */
+
+// Status Badge Colors
+.sd-status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    
+    &.draft {
+        background-color: #f0f0f0;
+        color: #666666;
+    }
+    
+    &.submitted {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+    
+    &.approved {
+        background-color: #d4edda;
+        color: #155724;
+    }
+    
+    &.rejected {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+    
+    &.cancelled {
+        background-color: #e2e3e5;
+        color: #383d41;
+    }
+    
+    &.done {
+        background-color: #cce5ff;
+        color: #004085;
+    }
+}
+
+// Card Component
+.sd-card {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    margin-bottom: 16px;
+    background-color: #ffffff;
+    
+    .sd-card-header {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .sd-card-body {
+        font-size: 13px;
+    }
+}
+
+// Section Header
+.sd-section-header {
+    font-size: 16px;
+    font-weight: 600;
+    color: #4c4c4c;
+    margin: 16px 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #7c7bad;
+}
+
+// Highlight Row
+.sd-highlight-row {
+    background-color: #fff9e6 !important;
+    
+    &:hover {
+        background-color: #fff3cc !important;
+    }
+}
+
+// Amount Display
+.sd-amount {
+    font-family: 'Courier New', monospace;
+    font-weight: 500;
+    text-align: right;
+    
+    &.positive {
+        color: #28a745;
+    }
+    
+    &.negative {
+        color: #dc3545;
+    }
+    
+    &.zero {
+        color: #6c757d;
+    }
+}
+
+// Bangladesh Flag Colors for Special Indicators
+.sd-bd-indicator {
+    background: linear-gradient(135deg, #006a4e 50%, #f42a41 50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+// Document Status Bar
+.sd-status-bar {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    
+    .sd-status-step {
+        flex: 1;
+        text-align: center;
+        padding: 8px;
+        
+        &.active {
+            font-weight: 600;
+            color: #7c7bad;
+        }
+        
+        &.completed {
+            color: #28a745;
+        }
+        
+        &.pending {
+            color: #6c757d;
+        }
+    }
+    
+    .sd-status-connector {
+        width: 40px;
+        height: 2px;
+        background-color: #dee2e6;
+        
+        &.completed {
+            background-color: #28a745;
+        }
+    }
+}

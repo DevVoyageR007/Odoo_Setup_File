@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    Smart Distribution - Accounting Menu
+    ====================================
+    Menu items for Smart Distribution accounting module
+    -->
+
+    <!-- Menu item already inherited from account module -->
+    <!-- Additional Smart Distribution specific menu items can be added here -->
+
+</odoo>

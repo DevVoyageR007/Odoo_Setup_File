@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    Smart Distribution - Accounting Journals
+    ========================================
+    Journal configuration for Smart Distribution ERP
+    -->
+
+    <!-- Sales Journal -->
+    <record id="journal_sales" model="account.journal">
+        <field name="name">Sales Journal</field>
+        <field name="code">SAL</field>
+        <field name="type">sale</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="default_account_id" ref="account_4000"/>
+        <field name="show_on_dashboard" eval="True"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <!-- Purchase Journal -->
+    <record id="journal_purchase" model="account.journal">
+        <field name="name">Purchase Journal</field>
+        <field name="code">PUR</field>
+        <field name="type">purchase</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="default_account_id" ref="account_5200"/>
+        <field name="show_on_dashboard" eval="True"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- Bank Journal - SCB -->
+    <record id="journal_bank_scb" model="account.journal">
+        <field name="name">SCB Bank - USD</field>
+        <field name="code">SCB</field>
+        <field name="type">bank</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="default_account_id" ref="account_1010"/>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="show_on_dashboard" eval="True"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- Bank Journal - DBBL -->
+    <record id="journal_bank_dbbl" model="account.journal">
+        <field name="name">DBBL Bank - BDT</field>
+        <field name="code">DBBL</field>
+        <field name="type">bank</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="default_account_id" ref="account_1011"/>
+        <field name="show_on_dashboard" eval="True"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <!-- Bank Journal - BRAC -->
+    <record id="journal_bank_brac" model="account.journal">
+        <field name="name">BRAC Bank - BDT</field>
+        <field name="code">BRAC</field>
+        <field name="type">bank</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="default_account_id" ref="account_1012"/>
+        <field name="show_on_dashboard" eval="True"/>
+        <field name="sequence">50</field>
+    </record>
+
+    <!-- Cash Journal -->
+    <record id="journal_cash" model="account.journal">
+        <field name="name">Cash Journal</field>
+        <field name="code">CSH</field>
+        <field name="type">cash</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="default_account_id" ref="account_1001"/>
+        <field name="show_on_dashboard" eval="True"/>
+        <field name="sequence">60</field>
+    </record>
+
+    <!-- LC Journal -->
+    <record id="journal_lc" model="account.journal">
+        <field name="name">LC Operations</field>
+        <field name="code">LC</field>
+        <field name="type">general</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="show_on_dashboard" eval="True"/>
+        <field name="sequence">80</field>
+    </record>
+
+    <!-- Exchange Rate Difference Journal -->
+    <record id="journal_exchange_diff" model="account.journal">
+        <field name="name">Exchange Rate Difference</field>
+        <field name="code">USLEXCH</field>
+        <field name="type">general</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="show_on_dashboard" eval="False"/>
+        <field name="sequence">90</field>
+    </record>
+
+</odoo>

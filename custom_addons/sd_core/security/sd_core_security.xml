@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    Smart Distribution - Security Groups Configuration
+    Phase 4: User Security & Access Control
+    NOTE: Odoo 19 uses privilege_id instead of category_id for res.groups
+    -->
+
+    <!-- ==================== MODULE CATEGORIES ==================== -->
+
+    <record id="module_category_sd" model="ir.module.category">
+        <field name="name">Smart Distribution</field>
+        <field name="sequence">100</field>
+        <field name="description">Smart Distribution ERP Application</field>
+    </record>
+
+    <record id="module_category_sd_finance" model="ir.module.category">
+        <field name="name">Finance</field>
+        <field name="parent_id" ref="module_category_sd"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="module_category_sd_lc" model="ir.module.category">
+        <field name="name">LC Management</field>
+        <field name="parent_id" ref="module_category_sd"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="module_category_sd_credit" model="ir.module.category">
+        <field name="name">Credit Control</field>
+        <field name="parent_id" ref="module_category_sd"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="module_category_sd_sales" model="ir.module.category">
+        <field name="name">Sales</field>
+        <field name="parent_id" ref="module_category_sd"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="module_category_sd_inventory" model="ir.module.category">
+        <field name="name">Inventory</field>
+        <field name="parent_id" ref="module_category_sd"/>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="module_category_sd_production" model="ir.module.category">
+        <field name="name">Production</field>
+        <field name="parent_id" ref="module_category_sd"/>
+        <field name="sequence">55</field>
+    </record>
+
+    <record id="module_category_sd_hr" model="ir.module.category">
+        <field name="name">Human Resources</field>
+        <field name="parent_id" ref="module_category_sd"/>
+        <field name="sequence">60</field>
+    </record>
+
+    <!-- ==================== PRIVILEGES (Odoo 19) ==================== -->
+
+    <record id="privilege_sd" model="res.groups.privilege">
+        <field name="name">Smart Distribution</field>
+        <field name="category_id" ref="module_category_sd"/>
+        <field name="sequence">100</field>
+    </record>
+
+    <record id="privilege_sd_finance" model="res.groups.privilege">
+        <field name="name">Finance</field>
+        <field name="category_id" ref="module_category_sd_finance"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="privilege_sd_lc" model="res.groups.privilege">
+        <field name="name">LC Management</field>
+        <field name="category_id" ref="module_category_sd_lc"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="privilege_sd_credit" model="res.groups.privilege">
+        <field name="name">Credit Control</field>
+        <field name="category_id" ref="module_category_sd_credit"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="privilege_sd_sales" model="res.groups.privilege">
+        <field name="name">Sales</field>
+        <field name="category_id" ref="module_category_sd_sales"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="privilege_sd_inventory" model="res.groups.privilege">
+        <field name="name">Inventory</field>
+        <field name="category_id" ref="module_category_sd_inventory"/>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="privilege_sd_production" model="res.groups.privilege">
+        <field name="name">Production</field>
+        <field name="category_id" ref="module_category_sd_production"/>
+        <field name="sequence">55</field>
+    </record>
+
+    <record id="privilege_sd_hr" model="res.groups.privilege">
+        <field name="name">Human Resources</field>
+        <field name="category_id" ref="module_category_sd_hr"/>
+        <field name="sequence">60</field>
+    </record>
+
+    <!-- ==================== SECURITY GROUPS ==================== -->
+
+    <!-- SD Administrator -->
+    <record id="group_sd_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="privilege_id" ref="privilege_sd"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_system'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Finance: Accountant -->
+    <record id="group_sd_accountant" model="res.groups">
+        <field name="name">Accountant</field>
+        <field name="privilege_id" ref="privilege_sd_finance"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Finance: Accounts Manager -->
+    <record id="group_sd_accounts_manager" model="res.groups">
+        <field name="name">Accounts Manager</field>
+        <field name="privilege_id" ref="privilege_sd_finance"/>
+        <field name="implied_ids" eval="[(4, ref('group_sd_accountant'))]"/>
+    </record>
+
+    <!-- Finance: Finance Director -->
+    <record id="group_sd_finance_director" model="res.groups">
+        <field name="name">Finance Director</field>
+        <field name="privilege_id" ref="privilege_sd_finance"/>
+        <field name="implied_ids" eval="[(4, ref('group_sd_accounts_manager'))]"/>
+    </record>
+
+    <!-- LC: LC Officer -->
+    <record id="group_sd_lc_officer" model="res.groups">
+        <field name="name">LC Officer</field>
+        <field name="privilege_id" ref="privilege_sd_lc"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- LC: LC Administrator -->
+    <record id="group_sd_lc_admin" model="res.groups">
+        <field name="name">LC Administrator</field>
+        <field name="privilege_id" ref="privilege_sd_lc"/>
+        <field name="implied_ids" eval="[(4, ref('group_sd_lc_officer'))]"/>
+    </record>
+
+    <!-- Credit: Credit Officer -->
+    <record id="group_sd_credit_officer" model="res.groups">
+        <field name="name">Credit Officer</field>
+        <field name="privilege_id" ref="privilege_sd_credit"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Credit: Credit Manager -->
+    <record id="group_sd_credit_manager" model="res.groups">
+        <field name="name">Credit Manager</field>
+        <field name="privilege_id" ref="privilege_sd_credit"/>
+        <field name="implied_ids" eval="[(4, ref('group_sd_credit_officer'))]"/>
+    </record>
+
+    <!-- Sales: Sales Officer -->
+    <record id="group_sd_sales_officer" model="res.groups">
+        <field name="name">Sales Officer</field>
+        <field name="privilege_id" ref="privilege_sd_sales"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Sales: Sales Manager -->
+    <record id="group_sd_sales_manager" model="res.groups">
+        <field name="name">Sales Manager</field>
+        <field name="privilege_id" ref="privilege_sd_sales"/>
+        <field name="implied_ids" eval="[(4, ref('group_sd_sales_officer'))]"/>
+    </record>
+
+    <!-- Inventory: Warehouse Staff -->
+    <record id="group_sd_warehouse_staff" model="res.groups">
+        <field name="name">Warehouse Staff</field>
+        <field name="privilege_id" ref="privilege_sd_inventory"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Inventory: Warehouse Manager -->
+    <record id="group_sd_warehouse_manager" model="res.groups">
+        <field name="name">Warehouse Manager</field>
+        <field name="privilege_id" ref="privilege_sd_inventory"/>
+        <field name="implied_ids" eval="[(4, ref('group_sd_warehouse_staff'))]"/>
+    </record>
+
+    <!-- Production: Production Manager -->
+    <record id="group_sd_production_manager" model="res.groups">
+        <field name="name">Production Manager</field>
+        <field name="privilege_id" ref="privilege_sd_production"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- HR: HR Officer -->
+    <record id="group_sd_hr_officer" model="res.groups">
+        <field name="name">HR Officer</field>
+        <field name="privilege_id" ref="privilege_sd_hr"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- HR: HR Manager -->
+    <record id="group_sd_hr_manager" model="res.groups">
+        <field name="name">HR Manager</field>
+        <field name="privilege_id" ref="privilege_sd_hr"/>
+        <field name="implied_ids" eval="[(4, ref('group_sd_hr_officer'))]"/>
+    </record>
+
+    <!-- ==================== RECORD RULES ==================== -->
+
+    <record id="rule_sd_company" model="ir.rule">
+        <field name="name">Smart Distribution: Multi-Company Rule</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="domain_force">[('id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+</odoo>

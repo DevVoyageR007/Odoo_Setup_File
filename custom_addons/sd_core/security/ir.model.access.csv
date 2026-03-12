@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sd_approval_reject_wizard_user,sd.approval.reject.wizard.user,sd_core.model_sd_approval_reject_wizard,sd_core.group_sd_admin,1,1,1,0
+access_sd_approval_reject_wizard_manager,sd.approval.reject.wizard.manager,sd_core.model_sd_approval_reject_wizard,sd_core.group_sd_accounts_manager,1,1,1,1
