@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+    Smart Distribution - Units of Measure
+    =====================================
+    Custom UoM for FMCG distribution
+    Phase 5: Master Data Configuration
+
+    Note: Odoo 19 uses a hierarchical UoM system without categories.
+    Units are related through relative_uom_id (parent reference unit).
+    -->
+
+    <!-- ==================== PRODUCT UNITS (Count/Pieces) ==================== -->
+
+    <!-- Piece - Base unit for products (reference unit) -->
+    <record id="uom_product_piece" model="uom.uom">
+        <field name="name">Pieces</field>
+        <field name="relative_factor" eval="1.0"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Pack of 10 -->
+    <record id="uom_product_pack_10" model="uom.uom">
+        <field name="name">Pack (10 pcs)</field>
+        <field name="relative_factor" eval="10.0"/>
+        <field name="relative_uom_id" ref="uom_product_piece"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Pack of 20 -->
+    <record id="uom_product_pack_20" model="uom.uom">
+        <field name="name">Pack (20 pcs)</field>
+        <field name="relative_factor" eval="20.0"/>
+        <field name="relative_uom_id" ref="uom_product_piece"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Carton -->
+    <record id="uom_product_carton" model="uom.uom">
+        <field name="name">Carton</field>
+        <field name="relative_factor" eval="50.0"/>
+        <field name="relative_uom_id" ref="uom_product_piece"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Master Carton -->
+    <record id="uom_product_master_carton" model="uom.uom">
+        <field name="name">Master Carton</field>
+        <field name="relative_factor" eval="100.0"/>
+        <field name="relative_uom_id" ref="uom_product_piece"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Roll (for tissues/wipes) - reference unit -->
+    <record id="uom_product_roll" model="uom.uom">
+        <field name="name">Roll</field>
+        <field name="relative_factor" eval="1.0"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Box - reference unit -->
+    <record id="uom_product_box" model="uom.uom">
+        <field name="name">Box</field>
+        <field name="relative_factor" eval="1.0"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Bottle - reference unit -->
+    <record id="uom_product_bottle" model="uom.uom">
+        <field name="name">Bottle</field>
+        <field name="relative_factor" eval="1.0"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Tube - reference unit -->
+    <record id="uom_product_tube" model="uom.uom">
+        <field name="name">Tube</field>
+        <field name="relative_factor" eval="1.0"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Pouch - reference unit -->
+    <record id="uom_product_pouch" model="uom.uom">
+        <field name="name">Pouch</field>
+        <field name="relative_factor" eval="1.0"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Can - reference unit -->
+    <record id="uom_product_can" model="uom.uom">
+        <field name="name">Can</field>
+        <field name="relative_factor" eval="1.0"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== WEIGHT UNITS ==================== -->
+    <!-- Using Odoo's built-in weight units: uom.product_uom_gram, uom.product_uom_kgm -->
+
+    <!-- Metric Ton (based on Odoo's kg) -->
+    <record id="uom_weight_ton" model="uom.uom">
+        <field name="name">Metric Ton</field>
+        <field name="relative_factor" eval="1000.0"/>
+        <field name="relative_uom_id" ref="uom.product_uom_kgm"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== VOLUME UNITS ==================== -->
+    <!-- Using Odoo's built-in volume units: uom.product_uom_litre, uom.product_uom_milliliter -->
+
+    <!-- Gallon (based on Odoo's liter) -->
+    <record id="uom_volume_gallon" model="uom.uom">
+        <field name="name">Gallon (US)</field>
+        <field name="relative_factor" eval="3.78541"/>
+        <field name="relative_uom_id" ref="uom.product_uom_litre"/>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

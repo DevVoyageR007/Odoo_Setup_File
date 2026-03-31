@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+    Smart Distribution - Partner Categories
+    =======================================
+    Customer and vendor classification for FMCG distribution
+    Phase 5: Master Data Configuration
+    -->
+
+    <!-- ==================== CUSTOMER CATEGORIES ==================== -->
+
+    <record id="partner_category_customer" model="res.partner.category">
+        <field name="name">Customer</field>
+        <field name="parent_id" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Customer Types -->
+    <record id="partner_category_distributor" model="res.partner.category">
+        <field name="name">Distributor</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_wholesaler" model="res.partner.category">
+        <field name="name">Wholesaler</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_retailer" model="res.partner.category">
+        <field name="name">Retailer</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_supermarket" model="res.partner.category">
+        <field name="name">Supermarket</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_ecommerce" model="res.partner.category">
+        <field name="name">E-Commerce</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_hospital" model="res.partner.category">
+        <field name="name">Hospital/Healthcare</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_pharmacy" model="res.partner.category">
+        <field name="name">Pharmacy</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Customer Regions -->
+    <record id="partner_category_region_dhaka" model="res.partner.category">
+        <field name="name">Dhaka Region</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_region_chittagong" model="res.partner.category">
+        <field name="name">Chittagong Region</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_region_sylhet" model="res.partner.category">
+        <field name="name">Sylhet Region</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_region_khulna" model="res.partner.category">
+        <field name="name">Khulna Region</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_region_rajshahi" model="res.partner.category">
+        <field name="name">Rajshahi Region</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_region_barisal" model="res.partner.category">
+        <field name="name">Barisal Region</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_region_rangpur" model="res.partner.category">
+        <field name="name">Rangpur Region</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_region_mymensingh" model="res.partner.category">
+        <field name="name">Mymensingh Region</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Credit Rating Categories -->
+    <record id="partner_category_credit_aaa" model="res.partner.category">
+        <field name="name">Credit Rating: AAA (Excellent)</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_credit_aa" model="res.partner.category">
+        <field name="name">Credit Rating: AA (Very Good)</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_credit_a" model="res.partner.category">
+        <field name="name">Credit Rating: A (Good)</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_credit_b" model="res.partner.category">
+        <field name="name">Credit Rating: B (Fair)</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_credit_c" model="res.partner.category">
+        <field name="name">Credit Rating: C (Limited)</field>
+        <field name="parent_id" ref="partner_category_customer"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== VENDOR CATEGORIES ==================== -->
+
+    <record id="partner_category_vendor" model="res.partner.category">
+        <field name="name">Vendor</field>
+        <field name="parent_id" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_supplier_international" model="res.partner.category">
+        <field name="name">International Supplier</field>
+        <field name="parent_id" ref="partner_category_vendor"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_supplier_local" model="res.partner.category">
+        <field name="name">Local Supplier</field>
+        <field name="parent_id" ref="partner_category_vendor"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_supplier_manufacturer" model="res.partner.category">
+        <field name="name">Manufacturer</field>
+        <field name="parent_id" ref="partner_category_vendor"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_supplier_service" model="res.partner.category">
+        <field name="name">Service Provider</field>
+        <field name="parent_id" ref="partner_category_vendor"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Vendor by Country -->
+    <record id="partner_category_supplier_cyprus" model="res.partner.category">
+        <field name="name">Supplier - Cyprus</field>
+        <field name="parent_id" ref="partner_category_supplier_international"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_supplier_turkey" model="res.partner.category">
+        <field name="name">Supplier - Turkey</field>
+        <field name="parent_id" ref="partner_category_supplier_international"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_supplier_malaysia" model="res.partner.category">
+        <field name="name">Supplier - Malaysia</field>
+        <field name="parent_id" ref="partner_category_supplier_international"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_supplier_indonesia" model="res.partner.category">
+        <field name="name">Supplier - Indonesia</field>
+        <field name="parent_id" ref="partner_category_supplier_international"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="partner_category_supplier_china" model="res.partner.category">
+        <field name="name">Supplier - China</field>
+        <field name="parent_id" ref="partner_category_supplier_international"/>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,973 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+    Smart Distribution - Partner Master Data
+    =========================================
+    Comprehensive customer and vendor data for FMCG distribution
+    Phase 5: Master Data Configuration
+    -->
+
+    <!-- ==================== INTERNATIONAL SUPPLIERS ==================== -->
+
+    <!-- Nannys - Cyprus (Baby Care Products) -->
+    <record id="partner_supplier_nannys" model="res.partner">
+        <field name="name">Nannys Baby Care Products Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="customer_rank">0</field>
+        <field name="street">Industrial Area, Block A</field>
+        <field name="street2">Plot 45-48</field>
+        <field name="city">Nicosia</field>
+        <field name="zip">1000</field>
+        <field name="country_id" ref="base.cy"/>
+        <field name="phone">+357 22 456789</field>
+        <field name="email">export@nannys.com.cy</field>
+        <field name="website">www.nannys.com.cy</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Tender/Freshlife - Turkey (Adult Care) -->
+    <record id="partner_supplier_tender" model="res.partner">
+        <field name="name">Tender Hygiene Products A.S.</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="customer_rank">0</field>
+        <field name="street">Organize Sanayi Bolgesi</field>
+        <field name="street2">1. Cadde No: 25</field>
+        <field name="city">Istanbul</field>
+        <field name="zip">34000</field>
+        <field name="country_id" ref="base.tr"/>
+        <field name="phone">+90 212 555 1234</field>
+        <field name="email">exports@tenderhygiene.com.tr</field>
+        <field name="website">www.tenderhygiene.com.tr</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- SMART Products - Turkey (Household) -->
+    <record id="partner_supplier_smart_turkey" model="res.partner">
+        <field name="name">SMART Household Products Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="customer_rank">0</field>
+        <field name="street">Kucukcekmece Organize Sanayi</field>
+        <field name="city">Istanbul</field>
+        <field name="zip">34000</field>
+        <field name="country_id" ref="base.tr"/>
+        <field name="phone">+90 212 555 7890</field>
+        <field name="email">export@smarthousehold.com.tr</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Top Glove - Malaysia (Medical Gloves) -->
+    <record id="partner_supplier_topglove" model="res.partner">
+        <field name="name">Top Glove Corporation Bhd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="customer_rank">0</field>
+        <field name="street">Menara Top Glove, Persiaran Tengku Ampuan</field>
+        <field name="city">Shah Alam, Selangor</field>
+        <field name="zip">40000</field>
+        <field name="country_id" ref="base.my"/>
+        <field name="phone">+60 3 5569 8888</field>
+        <field name="email">export@topglove.com.my</field>
+        <field name="website">www.topglove.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Formula - Indonesia (Oral Care) -->
+    <record id="partner_supplier_formula" model="res.partner">
+        <field name="name">PT Formula Oral Care Indonesia</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="customer_rank">0</field>
+        <field name="street">Jl. Industri Raya No. 45</field>
+        <field name="city">Jakarta</field>
+        <field name="zip">12345</field>
+        <field name="country_id" ref="base.id"/>
+        <field name="phone">+62 21 555 6789</field>
+        <field name="email">export@formula.co.id</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Supplier - China -->
+    <record id="partner_supplier_china_gloves" model="res.partner">
+        <field name="name">China Medical Supplies Co. Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="customer_rank">0</field>
+        <field name="street">Guangzhou Economic Development Zone</field>
+        <field name="city">Guangzhou</field>
+        <field name="zip">510000</field>
+        <field name="country_id" ref="base.cn"/>
+        <field name="phone">+86 20 8555 8888</field>
+        <field name="email">sales@chinamedical.com.cn</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- ==================== LOCAL SUPPLIERS ==================== -->
+
+    <!-- Local Packaging Supplier -->
+    <record id="partner_supplier_local_packaging" model="res.partner">
+        <field name="name">BD Packaging Solutions Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="customer_rank">0</field>
+        <field name="street">Industrial Area, Tongi</field>
+        <field name="city">Gazipur</field>
+        <field name="zip">1700</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 17 9999 8888</field>
+        <field name="email">sales@bdpackaging.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Local Logistics Provider -->
+    <record id="partner_supplier_local_logistics" model="res.partner">
+        <field name="name">Speed Logistics BD</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="customer_rank">0</field>
+        <field name="street">89 Tejgaon Industrial Area</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1208</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 18 7777 6666</field>
+        <field name="email">info@speedlogisticsbd.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Local Raw Materials Supplier -->
+    <record id="partner_supplier_local_chemicals" model="res.partner">
+        <field name="name">Bangladesh Chemical Industries Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="customer_rank">0</field>
+        <field name="street">Industrial Area, Narayanganj</field>
+        <field name="city">Narayanganj</field>
+        <field name="zip">1400</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 17 1234 5678</field>
+        <field name="email">sales@bdchemical.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Local Label Supplier -->
+    <record id="partner_supplier_local_labels" model="res.partner">
+        <field name="name">Perfect Print &amp; Labels</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="customer_rank">0</field>
+        <field name="street">56 Mirpur Industrial Area</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1216</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 19 8888 7777</field>
+        <field name="email">info@perfectprint.com.bd</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Local Transport Provider -->
+    <record id="partner_supplier_local_transport" model="res.partner">
+        <field name="name">Dhaka Transport Services Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="customer_rank">0</field>
+        <field name="street">123 Syedabad Bus Terminal</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1204</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 17 6666 5555</field>
+        <field name="email">booking@dhakatransport.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Local C&F Agent -->
+    <record id="partner_supplier_local_cnf" model="res.partner">
+        <field name="name">National C&amp;F Services Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="customer_rank">0</field>
+        <field name="street">34 Custom House Area</field>
+        <field name="city">Chittagong</field>
+        <field name="zip">4000</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 31 2345678</field>
+        <field name="email">info@nationalcnf.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- ==================== BANK PARTNERS ==================== -->
+
+    <!-- Bank Partner for LC -->
+    <record id="partner_bank_standard_chartered" model="res.partner">
+        <field name="name">Standard Chartered Bank</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">0</field>
+        <field name="street">67 Gulshan Avenue</field>
+        <field name="street2">Gulshan 2</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1212</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 2 8833000</field>
+        <field name="email">trade.services@sc.com</field>
+        <field name="website">www.standardchartered.com/bd</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_bank_dbbl" model="res.partner">
+        <field name="name">Dutch Bangla Bank Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">0</field>
+        <field name="street">Senaka Paribesh, 1 DIT Avenue</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1000</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 2 9555555</field>
+        <field name="email">corporate@dbbl.com.bd</field>
+        <field name="website">www.dutchbanglabank.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_bank_brac" model="res.partner">
+        <field name="name">BRAC Bank Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">0</field>
+        <field name="street">1 Gulshan Avenue</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1212</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 2 8833666</field>
+        <field name="email">sme@bracbank.com</field>
+        <field name="website">www.bracbank.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- ==================== CUSTOMERS - DHAKA REGION ==================== -->
+
+    <!-- Distributor 1 -->
+    <record id="partner_customer_dhaka_distributor_1" model="res.partner">
+        <field name="name">Dhaka Distribution House</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">78 Kawran Bazar</field>
+        <field name="street2">2nd Floor</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1215</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 17 1234 5678</field>
+        <field name="email">info@dhakadistribution.com</field>
+        <field name="vat">1234567890</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_distributor"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Distributor 2 -->
+    <record id="partner_customer_dhaka_distributor_2" model="res.partner">
+        <field name="name">Metro Distributors BD</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">45 Motijheel Commercial Area</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1000</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 18 2222 3333</field>
+        <field name="email">sales@metrodistributors.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_distributor"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Distributor 3 -->
+    <record id="partner_customer_dhaka_distributor_3" model="res.partner">
+        <field name="name">North Bengal Distribution Co.</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">12 Uttara Sector 7</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1230</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 19 3333 4444</field>
+        <field name="email">info@northbengaldist.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_distributor"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Wholesaler 1 -->
+    <record id="partner_customer_dhaka_wholesaler_1" model="res.partner">
+        <field name="name">Rahim Wholesale Trading</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">233 Islampur Road</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1100</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 18 9876 5432</field>
+        <field name="email">rahim@wholesalebd.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_wholesaler"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Wholesaler 2 -->
+    <record id="partner_customer_dhaka_wholesaler_2" model="res.partner">
+        <field name="name">Karim &amp; Brothers Wholesale</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">78 Nawabpur Road</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1100</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 17 1234 8765</field>
+        <field name="email">karimbrothers@gmail.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_wholesaler"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Wholesaler 3 -->
+    <record id="partner_customer_dhaka_wholesaler_3" model="res.partner">
+        <field name="name">Bangla Wholesale Market</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">156 Sutrapur</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1100</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 16 1111 2222</field>
+        <field name="email">banglawholesale@gmail.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_wholesaler"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Supermarket 1 -->
+    <record id="partner_customer_dhaka_supermarket_1" model="res.partner">
+        <field name="name">Shwapno Superstore</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">House 12, Road 5</field>
+        <field name="street2">Dhanmondi</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1205</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 19 5555 1234</field>
+        <field name="email">procurement@shwapno.com</field>
+        <field name="website">www.shwapno.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Supermarket 2 -->
+    <record id="partner_customer_dhaka_supermarket_2" model="res.partner">
+        <field name="name">Agora Supermarket</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">House 6, Road 4</field>
+        <field name="street2">Gulshan 1</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1212</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 17 6666 7777</field>
+        <field name="email">purchasing@agora.com.bd</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Supermarket 3 -->
+    <record id="partner_customer_dhaka_supermarket_3" model="res.partner">
+        <field name="name">Meena Bazar</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">House 34, Road 27</field>
+        <field name="street2">Banani</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1213</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 18 8888 9999</field>
+        <field name="email">supply@meenabazar.com.bd</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- E-Commerce -->
+    <record id="partner_customer_ecommerce_rokomari" model="res.partner">
+        <field name="name">Rokomari.com</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">House 74, Road 11A</field>
+        <field name="street2">Dhanmondi</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1205</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 17 0000 0000</field>
+        <field name="email">vendor@rokomari.com</field>
+        <field name="website">www.rokomari.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_ecommerce"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_ecommerce_daraz" model="res.partner">
+        <field name="name">Daraz Bangladesh</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Gulshan Avenue</field>
+        <field name="street2">Gulshan 2</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1212</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 960 9999999</field>
+        <field name="email">sellers@daraz.com.bd</field>
+        <field name="website">www.daraz.com.bd</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_ecommerce"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_ecommerce_chaldal" model="res.partner">
+        <field name="name">Chaldal Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">House 2, Road 5</field>
+        <field name="street2">Dhanmondi</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1205</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 17 1111 2222</field>
+        <field name="email">vendors@chaldal.com</field>
+        <field name="website">www.chaldal.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_ecommerce"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Healthcare/Hospitals -->
+    <record id="partner_customer_dhaka_hospital_1" model="res.partner">
+        <field name="name">Square Hospital Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">18/F West Panthapath</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1205</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 2 8159456</field>
+        <field name="email">procurement@squarehospital.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_healthcare"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_dhaka_hospital_2" model="res.partner">
+        <field name="name">Apollo Hospitals Dhaka</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Plot 81, Block E</field>
+        <field name="street2">Bashundhara R/A</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1229</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 2 8401661</field>
+        <field name="email">purchase@apollodhaka.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_healthcare"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_dhaka_hospital_3" model="res.partner">
+        <field name="name">Labaid Hospital</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">House 1, Road 4</field>
+        <field name="street2">Dhanmondi</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1205</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 2 8610793</field>
+        <field name="email">info@labaidhospital.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_healthcare"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Pharmacies -->
+    <record id="partner_customer_dhaka_pharmacy_1" model="res.partner">
+        <field name="name">Lazz Pharma Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">House 12, Road 10</field>
+        <field name="street2">Mirpur DOHS</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1216</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 17 1122 3344</field>
+        <field name="email">order@lazzpharma.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_dhaka_pharmacy_2" model="res.partner">
+        <field name="name">Popular Pharma</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">23 Nayabazar</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1100</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 18 2233 4455</field>
+        <field name="email">popularpharma@gmail.com</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- Retailers -->
+    <record id="partner_customer_dhaka_retailer_1" model="res.partner">
+        <field name="name">Corner Shop - Dhanmondi</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Road 8, Satmasjid Road</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1205</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 19 1234 5678</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_dhaka_retailer_2" model="res.partner">
+        <field name="name">Family Needs Store</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">House 5, Road 3</field>
+        <field name="street2">Uttara Sector 4</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1230</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 16 9876 5432</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_dhaka_retailer_3" model="res.partner">
+        <field name="name">Daily Needs - Mirpur</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Section 10, Main Road</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1216</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 17 5555 6666</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- ==================== CUSTOMERS - CHITTAGONG REGION ==================== -->
+
+    <record id="partner_customer_ctg_distributor_1" model="res.partner">
+        <field name="name">Chittagong Trading Corporation</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">45 Station Road</field>
+        <field name="city">Chittagong</field>
+        <field name="zip">4000</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 31 1234567</field>
+        <field name="email">info@ctgtrading.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_distributor"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_ctg_distributor_2" model="res.partner">
+        <field name="name">Port City Distributors</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Agrabad Commercial Area</field>
+        <field name="city">Chittagong</field>
+        <field name="zip">4100</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 31 2345678</field>
+        <field name="email">sales@portcitydist.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_distributor"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_ctg_wholesaler_1" model="res.partner">
+        <field name="name">Reazuddin Bazar Wholesale</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Reazuddin Bazar</field>
+        <field name="city">Chittagong</field>
+        <field name="zip">4000</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 31 3456789</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_wholesaler"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_ctg_supermarket_1" model="res.partner">
+        <field name="name">Love Shop Superstore - CTG</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">GEC Circle</field>
+        <field name="city">Chittagong</field>
+        <field name="zip">4000</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 31 4567890</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_ctg_hospital_1" model="res.partner">
+        <field name="name">Chittagong Medical Center</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Airport Road</field>
+        <field name="city">Chittagong</field>
+        <field name="zip">4000</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 31 5678901</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_healthcare"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- ==================== CUSTOMERS - SYLHET REGION ==================== -->
+
+    <record id="partner_customer_sylhet_distributor_1" model="res.partner">
+        <field name="name">Sylhet Enterprise</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Zindabazar Point</field>
+        <field name="city">Sylhet</field>
+        <field name="zip">3100</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 821 123456</field>
+        <field name="email">sylhetenterprise@gmail.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_distributor"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_sylhet_wholesaler_1" model="res.partner">
+        <field name="name">Surma Wholesale</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Kazir Bazar</field>
+        <field name="city">Sylhet</field>
+        <field name="zip">3100</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 821 234567</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_wholesaler"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_sylhet_hospital_1" model="res.partner">
+        <field name="name">Sylhet Women's Medical College Hospital</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Mirabazar</field>
+        <field name="city">Sylhet</field>
+        <field name="zip">3100</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 821 345678</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_healthcare"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- ==================== CUSTOMERS - KHULNA REGION ==================== -->
+
+    <record id="partner_customer_khulna_distributor_1" model="res.partner">
+        <field name="name">Khulna Distribution Services</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Shibbari More</field>
+        <field name="city">Khulna</field>
+        <field name="zip">9000</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 41 123456</field>
+        <field name="email">khnadist@gmail.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_distributor"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_khulna_wholesaler_1" model="res.partner">
+        <field name="name">Delta Wholesale - Khulna</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Railway Market</field>
+        <field name="city">Khulna</field>
+        <field name="zip">9000</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 41 234567</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_wholesaler"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- ==================== CUSTOMERS - RAJSHAHI REGION ==================== -->
+
+    <record id="partner_customer_rajshahi_distributor_1" model="res.partner">
+        <field name="name">Rajshahi Distribution House</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Shaheb Bazar</field>
+        <field name="city">Rajshahi</field>
+        <field name="zip">6000</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 721 123456</field>
+        <field name="email">rajdisthouse@gmail.com</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_distributor"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_rajshahi_wholesaler_1" model="res.partner">
+        <field name="name">Padma Wholesale - Rajshahi</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">New Market Area</field>
+        <field name="city">Rajshahi</field>
+        <field name="zip">6000</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 721 234567</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_wholesaler"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- ==================== CUSTOMERS - BARISAL REGION ==================== -->
+
+    <record id="partner_customer_barisal_distributor_1" model="res.partner">
+        <field name="name">Barisal Trading Co.</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Natun Bazar</field>
+        <field name="city">Barisal</field>
+        <field name="zip">8200</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 431 123456</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_distributor"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- ==================== CUSTOMERS - RANGPUR REGION ==================== -->
+
+    <record id="partner_customer_rangpur_distributor_1" model="res.partner">
+        <field name="name">Rangpur Enterprise</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Station Road</field>
+        <field name="city">Rangpur</field>
+        <field name="zip">5400</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 521 123456</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_distributor"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- ==================== CUSTOMERS - MYMENSINGH REGION ==================== -->
+
+    <record id="partner_customer_mymensingh_distributor_1" model="res.partner">
+        <field name="name">Mymensingh Distribution Co.</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Ganak Bari Road</field>
+        <field name="city">Mymensingh</field>
+        <field name="zip">2200</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 91 123456</field>
+        <field name="property_product_pricelist" ref="pricelist_sd_distributor"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <!-- ==================== ADDITIONAL DHAKA RETAILERS ==================== -->
+
+    <record id="partner_customer_dhaka_retailer_4" model="res.partner">
+        <field name="name">Convenience Store - Gulshan</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Gulshan 2 Circle</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1212</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 17 2222 3333</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_dhaka_retailer_5" model="res.partner">
+        <field name="name">Quick Mart - Banani</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Road 11, Banani</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1213</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 18 3333 4444</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_dhaka_retailer_6" model="res.partner">
+        <field name="name">Daily Fresh - Mohammadpur</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Town Hall Market</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1207</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 19 4444 5555</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_dhaka_retailer_7" model="res.partner">
+        <field name="name">Family Mart - Wari</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Wari Area</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1200</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 16 5555 6666</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+    <record id="partner_customer_dhaka_retailer_8" model="res.partner">
+        <field name="name">Super Mart - Jatrabari</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">0</field>
+        <field name="customer_rank">1</field>
+        <field name="street">Jatrabari Market</field>
+        <field name="city">Dhaka</field>
+        <field name="zip">1204</field>
+        <field name="country_id" ref="base.bd"/>
+        <field name="phone">+880 17 6666 7777</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="group_rfq">default</field>
+        <field name="group_on">default</field>
+    </record>
+
+</odoo>

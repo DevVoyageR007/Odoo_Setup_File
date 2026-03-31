@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+    Smart Distribution - Price Lists
+    =================================
+    Pricing configuration for FMCG distribution
+    Phase 5: Master Data Configuration
+    -->
+
+    <!-- ==================== BDT PRICE LISTS ==================== -->
+
+    <!-- Default Sales Pricelist (BDT) -->
+    <record id="pricelist_sd_bdt" model="product.pricelist">
+        <field name="name">Smart Distribution - BDT</field>
+        <field name="currency_id" ref="base.BDT"/>
+        <field name="active" eval="True"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Distributor Pricelist (BDT) - Special rates -->
+    <record id="pricelist_sd_distributor" model="product.pricelist">
+        <field name="name">Distributor Price - BDT</field>
+        <field name="currency_id" ref="base.BDT"/>
+        <field name="active" eval="True"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Wholesaler Pricelist (BDT) -->
+    <record id="pricelist_sd_wholesaler" model="product.pricelist">
+        <field name="name">Wholesaler Price - BDT</field>
+        <field name="currency_id" ref="base.BDT"/>
+        <field name="active" eval="True"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Retail Pricelist (BDT) - MRP -->
+    <record id="pricelist_sd_retail" model="product.pricelist">
+        <field name="name">Retail Price (MRP) - BDT</field>
+        <field name="currency_id" ref="base.BDT"/>
+        <field name="active" eval="True"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- E-Commerce Pricelist (BDT) -->
+    <record id="pricelist_sd_ecommerce" model="product.pricelist">
+        <field name="name">E-Commerce Price - BDT</field>
+        <field name="currency_id" ref="base.BDT"/>
+        <field name="active" eval="True"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Hospital/Healthcare Pricelist (BDT) -->
+    <record id="pricelist_sd_healthcare" model="product.pricelist">
+        <field name="name">Healthcare Price - BDT</field>
+        <field name="currency_id" ref="base.BDT"/>
+        <field name="active" eval="True"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- ==================== FOREIGN CURRENCY PRICE LISTS ==================== -->
+
+    <!-- USD Purchase Pricelist (for imports) -->
+    <record id="pricelist_sd_purchase_usd" model="product.pricelist">
+        <field name="name">Purchase Price - USD</field>
+        <field name="currency_id" ref="base.USD"/>
+        <field name="active" eval="True"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- EUR Purchase Pricelist (for EU suppliers) -->
+    <record id="pricelist_sd_purchase_eur" model="product.pricelist">
+        <field name="name">Purchase Price - EUR</field>
+        <field name="currency_id" ref="base.EUR"/>
+        <field name="active" eval="True"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- ==================== PRICELIST ITEMS - DISTRIBUTOR DISCOUNT ==================== -->
+
+    <!-- Distributor gets 15% off retail price -->
+    <record id="pricelist_item_distributor_discount" model="product.pricelist.item">
+        <field name="pricelist_id" ref="pricelist_sd_distributor"/>
+        <field name="applied_on">3_global</field>
+        <field name="compute_price">percentage</field>
+        <field name="percent_price">15</field>
+        <field name="base_pricelist_id" ref="pricelist_sd_retail"/>
+        <field name="min_quantity">1</field>
+    </record>
+
+    <!-- Wholesaler gets 10% off retail price -->
+    <record id="pricelist_item_wholesaler_discount" model="product.pricelist.item">
+        <field name="pricelist_id" ref="pricelist_sd_wholesaler"/>
+        <field name="applied_on">3_global</field>
+        <field name="compute_price">percentage</field>
+        <field name="percent_price">10</field>
+        <field name="base_pricelist_id" ref="pricelist_sd_retail"/>
+        <field name="min_quantity">1</field>
+    </record>
+
+    <!-- E-Commerce gets 5% off retail price -->
+    <record id="pricelist_item_ecommerce_discount" model="product.pricelist.item">
+        <field name="pricelist_id" ref="pricelist_sd_ecommerce"/>
+        <field name="applied_on">3_global</field>
+        <field name="compute_price">percentage</field>
+        <field name="percent_price">5</field>
+        <field name="base_pricelist_id" ref="pricelist_sd_retail"/>
+        <field name="min_quantity">1</field>
+    </record>
+
+    <!-- Healthcare gets 12% off retail price -->
+    <record id="pricelist_item_healthcare_discount" model="product.pricelist.item">
+        <field name="pricelist_id" ref="pricelist_sd_healthcare"/>
+        <field name="applied_on">3_global</field>
+        <field name="compute_price">percentage</field>
+        <field name="percent_price">12</field>
+        <field name="base_pricelist_id" ref="pricelist_sd_retail"/>
+        <field name="min_quantity">1</field>
+    </record>
+
+    <!-- ==================== VOLUME DISCOUNT PRICELIST ITEMS ==================== -->
+
+    <!-- Volume discount on default pricelist - 50+ units -->
+    <record id="pricelist_item_volume_50" model="product.pricelist.item">
+        <field name="pricelist_id" ref="pricelist_sd_bdt"/>
+        <field name="applied_on">3_global</field>
+        <field name="compute_price">percentage</field>
+        <field name="percent_price">5</field>
+        <field name="base_pricelist_id" ref="pricelist_sd_retail"/>
+        <field name="min_quantity">50</field>
+    </record>
+
+    <!-- Volume discount on default pricelist - 100+ units -->
+    <record id="pricelist_item_volume_100" model="product.pricelist.item">
+        <field name="pricelist_id" ref="pricelist_sd_bdt"/>
+        <field name="applied_on">3_global</field>
+        <field name="compute_price">percentage</field>
+        <field name="percent_price">8</field>
+        <field name="base_pricelist_id" ref="pricelist_sd_retail"/>
+        <field name="min_quantity">100</field>
+    </record>
+
+    <!-- Volume discount on default pricelist - 500+ units -->
+    <record id="pricelist_item_volume_500" model="product.pricelist.item">
+        <field name="pricelist_id" ref="pricelist_sd_bdt"/>
+        <field name="applied_on">3_global</field>
+        <field name="compute_price">percentage</field>
+        <field name="percent_price">12</field>
+        <field name="base_pricelist_id" ref="pricelist_sd_retail"/>
+        <field name="min_quantity">500</field>
+    </record>
+
+</odoo>

@@ -27,11 +27,22 @@
         'base',
         'mail',
         'web',
+        'uom',
+        'stock',
+        'purchase_stock',
     ],
     'data': [
         'security/sd_core_security.xml',
         'security/ir.model.access.csv',
         'data/ir_config_parameter.xml',
+        # Phase 5: Master Data Configuration
+        'data/res_partner_category.xml',
+        'data/product_category.xml',
+        'data/product_attribute.xml',
+        'data/uom_uom.xml',
+        'data/product_pricelist.xml',
+        'data/product_product.xml',
+        'data/res_partner.xml',
         'views/res_config_settings_views.xml',
     ],
     'demo': [

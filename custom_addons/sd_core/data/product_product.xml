@@ -1,0 +1,1258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+    Smart Distribution - Product Master Data
+    ========================================
+    135+ SKUs for FMCG distribution
+    Phase 5: Master Data Configuration
+    -->
+
+    <!-- ==================== BABY DIAPERS - NANNYS BRAND ==================== -->
+    <record id="product_nannys_diaper_newborn" model="product.template">
+        <field name="name">Nannys Baby Diaper - Newborn (Up to 5kg)</field>
+        <field name="default_code">NNY-DIA-NB</field>
+        <field name="barcode">8901234567001</field>
+        <field name="categ_id" ref="product_category_brand_nannys"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="description_sale">Nannys Baby Diapers - Newborn size, suitable for babies up to 5kg. Soft cotton-like feel with wetness indicator.</field>
+        <field name="description_purchase">Nannys Baby Diapers - Newborn, pack of 72 pieces</field>
+        <field name="list_price">850.00</field>
+        <field name="standard_price">620.00</field>
+        <field name="weight">0.05</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_nannys_diaper_small" model="product.template">
+        <field name="name">Nannys Baby Diaper - Small (4-8kg)</field>
+        <field name="default_code">NNY-DIA-S</field>
+        <field name="barcode">8901234567002</field>
+        <field name="categ_id" ref="product_category_brand_nannys"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">920.00</field>
+        <field name="standard_price">680.00</field>
+        <field name="weight">0.06</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_nannys_diaper_medium" model="product.template">
+        <field name="name">Nannys Baby Diaper - Medium (6-11kg)</field>
+        <field name="default_code">NNY-DIA-M</field>
+        <field name="barcode">8901234567003</field>
+        <field name="categ_id" ref="product_category_brand_nannys"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">980.00</field>
+        <field name="standard_price">720.00</field>
+        <field name="weight">0.07</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_nannys_diaper_large" model="product.template">
+        <field name="name">Nannys Baby Diaper - Large (9-14kg)</field>
+        <field name="default_code">NNY-DIA-L</field>
+        <field name="barcode">8901234567004</field>
+        <field name="categ_id" ref="product_category_brand_nannys"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1050.00</field>
+        <field name="standard_price">780.00</field>
+        <field name="weight">0.08</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_nannys_diaper_xlarge" model="product.template">
+        <field name="name">Nannys Baby Diaper - X-Large (12-17kg)</field>
+        <field name="default_code">NNY-DIA-XL</field>
+        <field name="barcode">8901234567005</field>
+        <field name="categ_id" ref="product_category_brand_nannys"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1150.00</field>
+        <field name="standard_price">850.00</field>
+        <field name="weight">0.09</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_nannys_diaper_xxlarge" model="product.template">
+        <field name="name">Nannys Baby Diaper - XX-Large (15-25kg)</field>
+        <field name="default_code">NNY-DIA-XXL</field>
+        <field name="barcode">8901234567006</field>
+        <field name="categ_id" ref="product_category_brand_nannys"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1250.00</field>
+        <field name="standard_price">920.00</field>
+        <field name="weight">0.10</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Nannys Pants Diapers -->
+    <record id="product_nannys_pants_medium" model="product.template">
+        <field name="name">Nannys Pants Diaper - Medium (6-11kg)</field>
+        <field name="default_code">NNY-PNT-M</field>
+        <field name="barcode">8901234567010</field>
+        <field name="categ_id" ref="product_category_brand_nannys"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1100.00</field>
+        <field name="standard_price">820.00</field>
+        <field name="weight">0.07</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_nannys_pants_large" model="product.template">
+        <field name="name">Nannys Pants Diaper - Large (9-14kg)</field>
+        <field name="default_code">NNY-PNT-L</field>
+        <field name="barcode">8901234567011</field>
+        <field name="categ_id" ref="product_category_brand_nannys"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1180.00</field>
+        <field name="standard_price">880.00</field>
+        <field name="weight">0.08</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_nannys_pants_xlarge" model="product.template">
+        <field name="name">Nannys Pants Diaper - X-Large (12-17kg)</field>
+        <field name="default_code">NNY-PNT-XL</field>
+        <field name="barcode">8901234567012</field>
+        <field name="categ_id" ref="product_category_brand_nannys"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1250.00</field>
+        <field name="standard_price">940.00</field>
+        <field name="weight">0.09</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== BABY WIPES - NANNYS/SMARTCARE ==================== -->
+
+    <record id="product_nannys_wipes_72" model="product.template">
+        <field name="name">Nannys Baby Wipes - 72 Pieces</field>
+        <field name="default_code">NNY-WIP-72</field>
+        <field name="barcode">8901234567020</field>
+        <field name="categ_id" ref="product_category_brand_nannys"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">280.00</field>
+        <field name="standard_price">195.00</field>
+        <field name="weight">0.45</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_nannys_wipes_100" model="product.template">
+        <field name="name">Nannys Baby Wipes - 100 Pieces</field>
+        <field name="default_code">NNY-WIP-100</field>
+        <field name="barcode">8901234567021</field>
+        <field name="categ_id" ref="product_category_brand_nannys"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">350.00</field>
+        <field name="standard_price">250.00</field>
+        <field name="weight">0.60</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- SmartCare Wet Wipes (In-house manufacturing) -->
+    <record id="product_smartcare_wipes_80" model="product.template">
+        <field name="name">SmartCare Wet Wipes - 80 Pieces</field>
+        <field name="default_code">SMC-WIP-80</field>
+        <field name="barcode">8901234568080</field>
+        <field name="categ_id" ref="product_category_brand_smartcare"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">220.00</field>
+        <field name="standard_price">85.00</field>
+        <field name="weight">0.50</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_smartcare_wipes_50" model="product.template">
+        <field name="name">SmartCare Wet Wipes - 50 Pieces</field>
+        <field name="default_code">SMC-WIP-50</field>
+        <field name="barcode">8901234568050</field>
+        <field name="categ_id" ref="product_category_brand_smartcare"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">150.00</field>
+        <field name="standard_price">55.00</field>
+        <field name="weight">0.32</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_smartcare_wipes_travel" model="product.template">
+        <field name="name">SmartCare Travel Wipes - 20 Pieces</field>
+        <field name="default_code">SMC-WIP-20</field>
+        <field name="barcode">8901234568020</field>
+        <field name="categ_id" ref="product_category_brand_smartcare"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">80.00</field>
+        <field name="standard_price">30.00</field>
+        <field name="weight">0.15</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== BABY TOILETRIES ==================== -->
+
+    <record id="product_nannys_powder" model="product.template">
+        <field name="name">Nannys Baby Powder - 200g</field>
+        <field name="default_code">NNY-PWD-200</field>
+        <field name="barcode">8901234567030</field>
+        <field name="categ_id" ref="product_category_baby_toiletries"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">180.00</field>
+        <field name="standard_price">125.00</field>
+        <field name="weight">0.22</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_nannys_lotion" model="product.template">
+        <field name="name">Nannys Baby Lotion - 300ml</field>
+        <field name="default_code">NNY-LOT-300</field>
+        <field name="barcode">8901234567031</field>
+        <field name="categ_id" ref="product_category_baby_toiletries"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">320.00</field>
+        <field name="standard_price">235.00</field>
+        <field name="weight">0.35</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_nannys_cream" model="product.template">
+        <field name="name">Nannys Diaper Rash Cream - 100g</field>
+        <field name="default_code">NNY-CRM-100</field>
+        <field name="barcode">8901234567032</field>
+        <field name="categ_id" ref="product_category_baby_toiletries"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">280.00</field>
+        <field name="standard_price">195.00</field>
+        <field name="weight">0.12</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== ADULT DIAPERS - TENDER BRAND ==================== -->
+
+    <record id="product_tender_adult_small" model="product.template">
+        <field name="name">Tender Adult Diaper - Small</field>
+        <field name="default_code">TDR-AD-S</field>
+        <field name="barcode">8901234568001</field>
+        <field name="categ_id" ref="product_category_brand_tender"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">950.00</field>
+        <field name="standard_price">700.00</field>
+        <field name="weight">0.08</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_tender_adult_medium" model="product.template">
+        <field name="name">Tender Adult Diaper - Medium</field>
+        <field name="default_code">TDR-AD-M</field>
+        <field name="barcode">8901234568002</field>
+        <field name="categ_id" ref="product_category_brand_tender"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1050.00</field>
+        <field name="standard_price">780.00</field>
+        <field name="weight">0.10</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_tender_adult_large" model="product.template">
+        <field name="name">Tender Adult Diaper - Large</field>
+        <field name="default_code">TDR-AD-L</field>
+        <field name="barcode">8901234568003</field>
+        <field name="categ_id" ref="product_category_brand_tender"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1150.00</field>
+        <field name="standard_price">850.00</field>
+        <field name="weight">0.12</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_tender_adult_xlarge" model="product.template">
+        <field name="name">Tender Adult Diaper - X-Large</field>
+        <field name="default_code">TDR-AD-XL</field>
+        <field name="barcode">8901234568004</field>
+        <field name="categ_id" ref="product_category_brand_tender"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1250.00</field>
+        <field name="standard_price">920.00</field>
+        <field name="weight">0.14</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_tender_adult_xxl" model="product.template">
+        <field name="name">Tender Adult Diaper - XX-Large</field>
+        <field name="default_code">TDR-AD-XXL</field>
+        <field name="barcode">8901234568005</field>
+        <field name="categ_id" ref="product_category_brand_tender"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1350.00</field>
+        <field name="standard_price">1000.00</field>
+        <field name="weight">0.16</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== ADULT DIAPERS - FRESHLIFE BRAND ==================== -->
+
+    <record id="product_freshlife_adult_small" model="product.template">
+        <field name="name">Freshlife Adult Diaper - Small</field>
+        <field name="default_code">FRL-AD-S</field>
+        <field name="barcode">8901234568101</field>
+        <field name="categ_id" ref="product_category_brand_freshlife"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">900.00</field>
+        <field name="standard_price">660.00</field>
+        <field name="weight">0.08</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_freshlife_adult_medium" model="product.template">
+        <field name="name">Freshlife Adult Diaper - Medium</field>
+        <field name="default_code">FRL-AD-M</field>
+        <field name="barcode">8901234568102</field>
+        <field name="categ_id" ref="product_category_brand_freshlife"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1000.00</field>
+        <field name="standard_price">740.00</field>
+        <field name="weight">0.10</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_freshlife_adult_large" model="product.template">
+        <field name="name">Freshlife Adult Diaper - Large</field>
+        <field name="default_code">FRL-AD-L</field>
+        <field name="barcode">8901234568103</field>
+        <field name="categ_id" ref="product_category_brand_freshlife"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1100.00</field>
+        <field name="standard_price">810.00</field>
+        <field name="weight">0.12</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_freshlife_adult_xlarge" model="product.template">
+        <field name="name">Freshlife Adult Diaper - X-Large</field>
+        <field name="default_code">FRL-AD-XL</field>
+        <field name="barcode">8901234568104</field>
+        <field name="categ_id" ref="product_category_brand_freshlife"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1200.00</field>
+        <field name="standard_price">880.00</field>
+        <field name="weight">0.14</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== INCONTINENCE PADS ==================== -->
+
+    <record id="product_tender_pad_regular" model="product.template">
+        <field name="name">Tender Incontinence Pad - Regular</field>
+        <field name="default_code">TDR-PAD-R</field>
+        <field name="barcode">8901234568025</field>
+        <field name="categ_id" ref="product_category_adult_incontinence"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">450.00</field>
+        <field name="standard_price">320.00</field>
+        <field name="weight">0.03</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_tender_pad_extra" model="product.template">
+        <field name="name">Tender Incontinence Pad - Extra Absorbent</field>
+        <field name="default_code">TDR-PAD-X</field>
+        <field name="barcode">8901234568021</field>
+        <field name="categ_id" ref="product_category_adult_incontinence"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">550.00</field>
+        <field name="standard_price">400.00</field>
+        <field name="weight">0.04</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== AIR FRESHENERS - SMART/ERMANI BRAND ==================== -->
+
+    <!-- SMART Air Fresheners -->
+    <record id="product_smart_air_freshener_lavender" model="product.template">
+        <field name="name">SMART Air Freshener - Lavender 400ml</field>
+        <field name="default_code">SMT-AF-LAV</field>
+        <field name="barcode">8901234569001</field>
+        <field name="categ_id" ref="product_category_brand_smart"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">320.00</field>
+        <field name="standard_price">220.00</field>
+        <field name="weight">0.45</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_smart_air_freshener_jasmine" model="product.template">
+        <field name="name">SMART Air Freshener - Jasmine 400ml</field>
+        <field name="default_code">SMT-AF-JAS</field>
+        <field name="barcode">8901234569002</field>
+        <field name="categ_id" ref="product_category_brand_smart"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">320.00</field>
+        <field name="standard_price">220.00</field>
+        <field name="weight">0.45</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_smart_air_freshener_ocean" model="product.template">
+        <field name="name">SMART Air Freshener - Ocean Fresh 400ml</field>
+        <field name="default_code">SMT-AF-OCN</field>
+        <field name="barcode">8901234569003</field>
+        <field name="categ_id" ref="product_category_brand_smart"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">320.00</field>
+        <field name="standard_price">220.00</field>
+        <field name="weight">0.45</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_smart_air_freshener_rose" model="product.template">
+        <field name="name">SMART Air Freshener - Rose 400ml</field>
+        <field name="default_code">SMT-AF-ROS</field>
+        <field name="barcode">8901234569004</field>
+        <field name="categ_id" ref="product_category_brand_smart"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">320.00</field>
+        <field name="standard_price">220.00</field>
+        <field name="weight">0.45</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_smart_air_freshener_citrus" model="product.template">
+        <field name="name">SMART Air Freshener - Citrus 400ml</field>
+        <field name="default_code">SMT-AF-CIT</field>
+        <field name="barcode">8901234569005</field>
+        <field name="categ_id" ref="product_category_brand_smart"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">320.00</field>
+        <field name="standard_price">220.00</field>
+        <field name="weight">0.45</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Ermani Air Fresheners (In-house manufacturing) -->
+    <record id="product_ermani_air_freshener_lavender" model="product.template">
+        <field name="name">Ermani Air Freshener - Lavender 300ml</field>
+        <field name="default_code">ERM-AF-LAV</field>
+        <field name="barcode">8901234569101</field>
+        <field name="categ_id" ref="product_category_brand_ermani"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">280.00</field>
+        <field name="standard_price">95.00</field>
+        <field name="weight">0.35</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_ermani_air_freshener_jasmine" model="product.template">
+        <field name="name">Ermani Air Freshener - Jasmine 300ml</field>
+        <field name="default_code">ERM-AF-JAS</field>
+        <field name="barcode">8901234569102</field>
+        <field name="categ_id" ref="product_category_brand_ermani"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">280.00</field>
+        <field name="standard_price">95.00</field>
+        <field name="weight">0.35</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_ermani_air_freshener_ocean" model="product.template">
+        <field name="name">Ermani Air Freshener - Ocean Fresh 300ml</field>
+        <field name="default_code">ERM-AF-OCN</field>
+        <field name="barcode">8901234569103</field>
+        <field name="categ_id" ref="product_category_brand_ermani"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">280.00</field>
+        <field name="standard_price">95.00</field>
+        <field name="weight">0.35</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_ermani_air_freshener_sandal" model="product.template">
+        <field name="name">Ermani Air Freshener - Sandalwood 300ml</field>
+        <field name="default_code">ERM-AF-SND</field>
+        <field name="barcode">8901234569104</field>
+        <field name="categ_id" ref="product_category_brand_ermani"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">320.00</field>
+        <field name="standard_price">110.00</field>
+        <field name="weight">0.35</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== MEDICAL GLOVES - TOP GLOVE BRAND ==================== -->
+
+    <!-- Latex Gloves -->
+    <record id="product_topglove_latex_s" model="product.template">
+        <field name="name">Top Glove Latex Examination Gloves - Small</field>
+        <field name="default_code">TG-LTX-S</field>
+        <field name="barcode">8901234560001</field>
+        <field name="categ_id" ref="product_category_brand_topglove"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">850.00</field>
+        <field name="standard_price">600.00</field>
+        <field name="weight">0.12</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_topglove_latex_m" model="product.template">
+        <field name="name">Top Glove Latex Examination Gloves - Medium</field>
+        <field name="default_code">TG-LTX-M</field>
+        <field name="barcode">8901234560002</field>
+        <field name="categ_id" ref="product_category_brand_topglove"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">850.00</field>
+        <field name="standard_price">600.00</field>
+        <field name="weight">0.12</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_topglove_latex_l" model="product.template">
+        <field name="name">Top Glove Latex Examination Gloves - Large</field>
+        <field name="default_code">TG-LTX-L</field>
+        <field name="barcode">8901234560003</field>
+        <field name="categ_id" ref="product_category_brand_topglove"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">850.00</field>
+        <field name="standard_price">600.00</field>
+        <field name="weight">0.12</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_topglove_latex_xl" model="product.template">
+        <field name="name">Top Glove Latex Examination Gloves - X-Large</field>
+        <field name="default_code">TG-LTX-XL</field>
+        <field name="barcode">8901234560004</field>
+        <field name="categ_id" ref="product_category_brand_topglove"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">850.00</field>
+        <field name="standard_price">600.00</field>
+        <field name="weight">0.12</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Nitrile Gloves -->
+    <record id="product_topglove_nitrile_s" model="product.template">
+        <field name="name">Top Glove Nitrile Examination Gloves - Small</field>
+        <field name="default_code">TG-NTR-S</field>
+        <field name="barcode">8901234560011</field>
+        <field name="categ_id" ref="product_category_brand_topglove"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">950.00</field>
+        <field name="standard_price">680.00</field>
+        <field name="weight">0.10</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_topglove_nitrile_m" model="product.template">
+        <field name="name">Top Glove Nitrile Examination Gloves - Medium</field>
+        <field name="default_code">TG-NTR-M</field>
+        <field name="barcode">8901234560012</field>
+        <field name="categ_id" ref="product_category_brand_topglove"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">950.00</field>
+        <field name="standard_price">680.00</field>
+        <field name="weight">0.10</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_topglove_nitrile_l" model="product.template">
+        <field name="name">Top Glove Nitrile Examination Gloves - Large</field>
+        <field name="default_code">TG-NTR-L</field>
+        <field name="barcode">8901234560013</field>
+        <field name="categ_id" ref="product_category_brand_topglove"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">950.00</field>
+        <field name="standard_price">680.00</field>
+        <field name="weight">0.10</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_topglove_nitrile_xl" model="product.template">
+        <field name="name">Top Glove Nitrile Examination Gloves - X-Large</field>
+        <field name="default_code">TG-NTR-XL</field>
+        <field name="barcode">8901234560014</field>
+        <field name="categ_id" ref="product_category_brand_topglove"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">950.00</field>
+        <field name="standard_price">680.00</field>
+        <field name="weight">0.10</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Vinyl Gloves -->
+    <record id="product_topglove_vinyl_m" model="product.template">
+        <field name="name">Top Glove Vinyl Examination Gloves - Medium</field>
+        <field name="default_code">TG-VNL-M</field>
+        <field name="barcode">8901234560021</field>
+        <field name="categ_id" ref="product_category_brand_topglove"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">650.00</field>
+        <field name="standard_price">450.00</field>
+        <field name="weight">0.08</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_topglove_vinyl_l" model="product.template">
+        <field name="name">Top Glove Vinyl Examination Gloves - Large</field>
+        <field name="default_code">TG-VNL-L</field>
+        <field name="barcode">8901234560022</field>
+        <field name="categ_id" ref="product_category_brand_topglove"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">650.00</field>
+        <field name="standard_price">450.00</field>
+        <field name="weight">0.08</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Surgical Gloves -->
+    <record id="product_topglove_surgical_m" model="product.template">
+        <field name="name">Top Glove Surgical Gloves - Medium (Sterile)</field>
+        <field name="default_code">TG-SUR-M</field>
+        <field name="barcode">8901234560031</field>
+        <field name="categ_id" ref="product_category_brand_topglove"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1200.00</field>
+        <field name="standard_price">880.00</field>
+        <field name="weight">0.05</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_topglove_surgical_l" model="product.template">
+        <field name="name">Top Glove Surgical Gloves - Large (Sterile)</field>
+        <field name="default_code">TG-SUR-L</field>
+        <field name="barcode">8901234560032</field>
+        <field name="categ_id" ref="product_category_brand_topglove"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">1200.00</field>
+        <field name="standard_price">880.00</field>
+        <field name="weight">0.05</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== ORAL CARE - FORMULA BRAND ==================== -->
+
+    <!-- Toothpaste -->
+    <record id="product_formula_toothpaste_100" model="product.template">
+        <field name="name">Formula Toothpaste - 100g (Mint)</field>
+        <field name="default_code">FRM-TP-100</field>
+        <field name="barcode">8901234565001</field>
+        <field name="categ_id" ref="product_category_brand_formula"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">120.00</field>
+        <field name="standard_price">85.00</field>
+        <field name="weight">0.12</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_formula_toothpaste_150" model="product.template">
+        <field name="name">Formula Toothpaste - 150g (Mint)</field>
+        <field name="default_code">FRM-TP-150</field>
+        <field name="barcode">8901234565002</field>
+        <field name="categ_id" ref="product_category_brand_formula"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">165.00</field>
+        <field name="standard_price">118.00</field>
+        <field name="weight">0.17</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_formula_toothpaste_herbal" model="product.template">
+        <field name="name">Formula Toothpaste - 100g (Herbal)</field>
+        <field name="default_code">FRM-TP-HRB</field>
+        <field name="barcode">8901234565003</field>
+        <field name="categ_id" ref="product_category_brand_formula"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">135.00</field>
+        <field name="standard_price">95.00</field>
+        <field name="weight">0.12</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_formula_toothpaste_kids" model="product.template">
+        <field name="name">Formula Kids Toothpaste - 50g (Strawberry)</field>
+        <field name="default_code">FRM-TP-KD</field>
+        <field name="barcode">8901234565004</field>
+        <field name="categ_id" ref="product_category_brand_formula"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">75.00</field>
+        <field name="standard_price">52.00</field>
+        <field name="weight">0.06</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Toothbrush -->
+    <record id="product_formula_toothbrush_soft" model="product.template">
+        <field name="name">Formula Toothbrush - Soft</field>
+        <field name="default_code">FRM-TB-S</field>
+        <field name="barcode">8901234565011</field>
+        <field name="categ_id" ref="product_category_brand_formula"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">85.00</field>
+        <field name="standard_price">58.00</field>
+        <field name="weight">0.02</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_formula_toothbrush_medium" model="product.template">
+        <field name="name">Formula Toothbrush - Medium</field>
+        <field name="default_code">FRM-TB-M</field>
+        <field name="barcode">8901234565012</field>
+        <field name="categ_id" ref="product_category_brand_formula"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">85.00</field>
+        <field name="standard_price">58.00</field>
+        <field name="weight">0.02</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_formula_toothbrush_kids" model="product.template">
+        <field name="name">Formula Kids Toothbrush</field>
+        <field name="default_code">FRM-TB-KD</field>
+        <field name="barcode">8901234565013</field>
+        <field name="categ_id" ref="product_category_brand_formula"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">65.00</field>
+        <field name="standard_price">45.00</field>
+        <field name="weight">0.015</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Mouthwash -->
+    <record id="product_formula_mouthwash_250" model="product.template">
+        <field name="name">Formula Mouthwash - 250ml (Mint)</field>
+        <field name="default_code">FRM-MW-250</field>
+        <field name="barcode">8901234565021</field>
+        <field name="categ_id" ref="product_category_brand_formula"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">220.00</field>
+        <field name="standard_price">155.00</field>
+        <field name="weight">0.28</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_formula_mouthwash_500" model="product.template">
+        <field name="name">Formula Mouthwash - 500ml (Mint)</field>
+        <field name="default_code">FRM-MW-500</field>
+        <field name="barcode">8901234565022</field>
+        <field name="categ_id" ref="product_category_brand_formula"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">380.00</field>
+        <field name="standard_price">270.00</field>
+        <field name="weight">0.55</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== FOOD & BEVERAGE - MOUSSY BRAND ==================== -->
+
+    <record id="product_moussy_drink_chocolate" model="product.template">
+        <field name="name">Moussy Chocolate Drink - 250ml</field>
+        <field name="default_code">MSY-CHK-250</field>
+        <field name="barcode">8901234564001</field>
+        <field name="categ_id" ref="product_category_brand_moussy"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">45.00</field>
+        <field name="standard_price">32.00</field>
+        <field name="weight">0.28</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_moussy_drink_strawberry" model="product.template">
+        <field name="name">Moussy Strawberry Drink - 250ml</field>
+        <field name="default_code">MSY-STR-250</field>
+        <field name="barcode">8901234564002</field>
+        <field name="categ_id" ref="product_category_brand_moussy"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">45.00</field>
+        <field name="standard_price">32.00</field>
+        <field name="weight">0.28</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_moussy_drink_vanilla" model="product.template">
+        <field name="name">Moussy Vanilla Drink - 250ml</field>
+        <field name="default_code">MSY-VNL-250</field>
+        <field name="barcode">8901234564003</field>
+        <field name="categ_id" ref="product_category_brand_moussy"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">45.00</field>
+        <field name="standard_price">32.00</field>
+        <field name="weight">0.28</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_moussy_drink_mango" model="product.template">
+        <field name="name">Moussy Mango Drink - 250ml</field>
+        <field name="default_code">MSY-MNG-250</field>
+        <field name="barcode">8901234564004</field>
+        <field name="categ_id" ref="product_category_brand_moussy"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">45.00</field>
+        <field name="standard_price">32.00</field>
+        <field name="weight">0.28</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== TISSUES & PAPER PRODUCTS ==================== -->
+
+    <record id="product_smart_facial_tissue" model="product.template">
+        <field name="name">SMART Facial Tissues - 100 Sheets</field>
+        <field name="default_code">SMT-FT-100</field>
+        <field name="barcode">8901234569050</field>
+        <field name="categ_id" ref="product_category_tissues"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">85.00</field>
+        <field name="standard_price">58.00</field>
+        <field name="weight">0.15</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_smart_kitchen_roll" model="product.template">
+        <field name="name">SMART Kitchen Roll - 2 Rolls</field>
+        <field name="default_code">SMT-KR-2</field>
+        <field name="barcode">8901234569051</field>
+        <field name="categ_id" ref="product_category_tissues"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">120.00</field>
+        <field name="standard_price">82.00</field>
+        <field name="weight">0.25</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_smart_toilet_roll" model="product.template">
+        <field name="name">SMART Toilet Roll - 4 Rolls</field>
+        <field name="default_code">SMT-TR-4</field>
+        <field name="barcode">8901234569052</field>
+        <field name="categ_id" ref="product_category_tissues"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">140.00</field>
+        <field name="standard_price">95.00</field>
+        <field name="weight">0.40</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== PPE PRODUCTS ==================== -->
+
+    <record id="product_ppe_face_mask_3ply" model="product.template">
+        <field name="name">3-Ply Disposable Face Mask - Box of 50</field>
+        <field name="default_code">PPE-FM-50</field>
+        <field name="barcode">8901234563001</field>
+        <field name="categ_id" ref="product_category_ppe"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">250.00</field>
+        <field name="standard_price">175.00</field>
+        <field name="weight">0.15</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_ppe_face_shield" model="product.template">
+        <field name="name">Face Shield - Clear</field>
+        <field name="default_code">PPE-FS-CLR</field>
+        <field name="barcode">8901234563002</field>
+        <field name="categ_id" ref="product_category_ppe"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">150.00</field>
+        <field name="standard_price">105.00</field>
+        <field name="weight">0.05</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_ppe_isolation_gown" model="product.template">
+        <field name="name">Disposable Isolation Gown</field>
+        <field name="default_code">PPE-IG-01</field>
+        <field name="barcode">8901234563003</field>
+        <field name="categ_id" ref="product_category_ppe"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">180.00</field>
+        <field name="standard_price">125.00</field>
+        <field name="weight">0.08</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_ppe_shoe_cover" model="product.template">
+        <field name="name">Disposable Shoe Covers - Pack of 100</field>
+        <field name="default_code">PPE-SC-100</field>
+        <field name="barcode">8901234563004</field>
+        <field name="categ_id" ref="product_category_ppe"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">200.00</field>
+        <field name="standard_price">140.00</field>
+        <field name="weight">0.20</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== CLEANING PRODUCTS ==================== -->
+
+    <record id="product_smart_dishwash_liquid" model="product.template">
+        <field name="name">SMART Dishwash Liquid - 500ml (Lemon)</field>
+        <field name="default_code">SMT-DW-500</field>
+        <field name="barcode">8901234569060</field>
+        <field name="categ_id" ref="product_category_cleaning"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">95.00</field>
+        <field name="standard_price">65.00</field>
+        <field name="weight">0.55</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_smart_floor_cleaner" model="product.template">
+        <field name="name">SMART Floor Cleaner - 1L (Pine)</field>
+        <field name="default_code">SMT-FC-1L</field>
+        <field name="barcode">8901234569061</field>
+        <field name="categ_id" ref="product_category_cleaning"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">180.00</field>
+        <field name="standard_price">125.00</field>
+        <field name="weight">1.10</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_smart_glass_cleaner" model="product.template">
+        <field name="name">SMART Glass Cleaner - 500ml</field>
+        <field name="default_code">SMT-GC-500</field>
+        <field name="barcode">8901234569062</field>
+        <field name="categ_id" ref="product_category_cleaning"/>
+        <field name="type">consu</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">130.00</field>
+        <field name="standard_price">90.00</field>
+        <field name="weight">0.55</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== LOGISTICS SERVICES ==================== -->
+
+    <record id="product_service_delivery_dhaka" model="product.template">
+        <field name="name">Delivery Service - Dhaka Metro</field>
+        <field name="default_code">SVC-DEL-DHK</field>
+        <field name="categ_id" ref="product_category_services_logistics"/>
+        <field name="type">service</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">50.00</field>
+        <field name="standard_price">0.00</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_service_delivery_outside" model="product.template">
+        <field name="name">Delivery Service - Outside Dhaka</field>
+        <field name="default_code">SVC-DEL-OUT</field>
+        <field name="categ_id" ref="product_category_services_logistics"/>
+        <field name="type">service</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">120.00</field>
+        <field name="standard_price">0.00</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_service_lc_processing" model="product.template">
+        <field name="name">LC Processing Fee</field>
+        <field name="default_code">SVC-LC-PROC</field>
+        <field name="categ_id" ref="product_category_services"/>
+        <field name="type">service</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">0.00</field>
+        <field name="standard_price">5000.00</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="product_service_customs_clearance" model="product.template">
+        <field name="name">Customs Clearance Service</field>
+        <field name="default_code">SVC-CUS-CLR</field>
+        <field name="categ_id" ref="product_category_services_logistics"/>
+        <field name="type">service</field>
+        <field name="tracking">lot</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">0.00</field>
+        <field name="standard_price">15000.00</field>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

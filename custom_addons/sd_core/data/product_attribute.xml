@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+    Smart Distribution - Product Attributes
+    =======================================
+    Product variant attributes for FMCG products
+    Phase 5: Master Data Configuration
+    -->
+
+    <!-- ==================== DIAPER SIZE ATTRIBUTE ==================== -->
+
+    <record id="product_attribute_diaper_size" model="product.attribute">
+        <field name="name">Diaper Size</field>
+        <field name="display_type">select</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <!-- Diaper Size Values -->
+    <record id="product_attribute_value_size_newborn" model="product.attribute.value">
+        <field name="name">Newborn (Up to 5kg)</field>
+        <field name="attribute_id" ref="product_attribute_diaper_size"/>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="product_attribute_value_size_small" model="product.attribute.value">
+        <field name="name">Small (4-8kg)</field>
+        <field name="attribute_id" ref="product_attribute_diaper_size"/>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="product_attribute_value_size_medium" model="product.attribute.value">
+        <field name="name">Medium (6-11kg)</field>
+        <field name="attribute_id" ref="product_attribute_diaper_size"/>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="product_attribute_value_size_large" model="product.attribute.value">
+        <field name="name">Large (9-14kg)</field>
+        <field name="attribute_id" ref="product_attribute_diaper_size"/>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="product_attribute_value_size_xlarge" model="product.attribute.value">
+        <field name="name">X-Large (12-17kg)</field>
+        <field name="attribute_id" ref="product_attribute_diaper_size"/>
+        <field name="sequence">5</field>
+    </record>
+
+    <record id="product_attribute_value_size_xxlarge" model="product.attribute.value">
+        <field name="name">XX-Large (15-25kg)</field>
+        <field name="attribute_id" ref="product_attribute_diaper_size"/>
+        <field name="sequence">6</field>
+    </record>
+
+    <!-- ==================== ADULT DIAPER SIZE ATTRIBUTE ==================== -->
+
+    <record id="product_attribute_adult_size" model="product.attribute">
+        <field name="name">Adult Size</field>
+        <field name="display_type">select</field>
+        <field name="sequence">15</field>
+    </record>
+
+    <!-- Adult Size Values -->
+    <record id="product_attribute_value_adult_s" model="product.attribute.value">
+        <field name="name">S (Small)</field>
+        <field name="attribute_id" ref="product_attribute_adult_size"/>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="product_attribute_value_adult_m" model="product.attribute.value">
+        <field name="name">M (Medium)</field>
+        <field name="attribute_id" ref="product_attribute_adult_size"/>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="product_attribute_value_adult_l" model="product.attribute.value">
+        <field name="name">L (Large)</field>
+        <field name="attribute_id" ref="product_attribute_adult_size"/>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="product_attribute_value_adult_xl" model="product.attribute.value">
+        <field name="name">XL (Extra Large)</field>
+        <field name="attribute_id" ref="product_attribute_adult_size"/>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="product_attribute_value_adult_xxl" model="product.attribute.value">
+        <field name="name">XXL (Double Extra Large)</field>
+        <field name="attribute_id" ref="product_attribute_adult_size"/>
+        <field name="sequence">5</field>
+    </record>
+
+    <!-- ==================== PACK SIZE ATTRIBUTE ==================== -->
+
+    <record id="product_attribute_pack_size" model="product.attribute">
+        <field name="name">Pack Size</field>
+        <field name="display_type">select</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- Pack Size Values -->
+    <record id="product_attribute_value_pack_10" model="product.attribute.value">
+        <field name="name">10 Pieces</field>
+        <field name="attribute_id" ref="product_attribute_pack_size"/>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="product_attribute_value_pack_20" model="product.attribute.value">
+        <field name="name">20 Pieces</field>
+        <field name="attribute_id" ref="product_attribute_pack_size"/>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="product_attribute_value_pack_30" model="product.attribute.value">
+        <field name="name">30 Pieces</field>
+        <field name="attribute_id" ref="product_attribute_pack_size"/>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="product_attribute_value_pack_50" model="product.attribute.value">
+        <field name="name">50 Pieces</field>
+        <field name="attribute_id" ref="product_attribute_pack_size"/>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="product_attribute_value_pack_72" model="product.attribute.value">
+        <field name="name">72 Pieces</field>
+        <field name="attribute_id" ref="product_attribute_pack_size"/>
+        <field name="sequence">5</field>
+    </record>
+
+    <record id="product_attribute_value_pack_100" model="product.attribute.value">
+        <field name="name">100 Pieces</field>
+        <field name="attribute_id" ref="product_attribute_pack_size"/>
+        <field name="sequence">6</field>
+    </record>
+
+    <!-- ==================== FLAVOR/FRAGRANCE ATTRIBUTE ==================== -->
+
+    <record id="product_attribute_fragrance" model="product.attribute">
+        <field name="name">Fragrance</field>
+        <field name="display_type">select</field>
+        <field name="sequence">25</field>
+    </record>
+
+    <!-- Fragrance Values -->
+    <record id="product_attribute_value_fragrance_lavender" model="product.attribute.value">
+        <field name="name">Lavender</field>
+        <field name="attribute_id" ref="product_attribute_fragrance"/>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="product_attribute_value_fragrance_jasmine" model="product.attribute.value">
+        <field name="name">Jasmine</field>
+        <field name="attribute_id" ref="product_attribute_fragrance"/>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="product_attribute_value_fragrance_rose" model="product.attribute.value">
+        <field name="name">Rose</field>
+        <field name="attribute_id" ref="product_attribute_fragrance"/>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="product_attribute_value_fragrance_ocean" model="product.attribute.value">
+        <field name="name">Ocean Fresh</field>
+        <field name="attribute_id" ref="product_attribute_fragrance"/>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="product_attribute_value_fragrance_citrus" model="product.attribute.value">
+        <field name="name">Citrus</field>
+        <field name="attribute_id" ref="product_attribute_fragrance"/>
+        <field name="sequence">5</field>
+    </record>
+
+    <record id="product_attribute_value_fragrance_unscented" model="product.attribute.value">
+        <field name="name">Unscented</field>
+        <field name="attribute_id" ref="product_attribute_fragrance"/>
+        <field name="sequence">6</field>
+    </record>
+
+    <!-- ==================== GLOVE SIZE ATTRIBUTE ==================== -->
+
+    <record id="product_attribute_glove_size" model="product.attribute">
+        <field name="name">Glove Size</field>
+        <field name="display_type">select</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- Glove Size Values -->
+    <record id="product_attribute_value_glove_s" model="product.attribute.value">
+        <field name="name">S (Small)</field>
+        <field name="attribute_id" ref="product_attribute_glove_size"/>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="product_attribute_value_glove_m" model="product.attribute.value">
+        <field name="name">M (Medium)</field>
+        <field name="attribute_id" ref="product_attribute_glove_size"/>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="product_attribute_value_glove_l" model="product.attribute.value">
+        <field name="name">L (Large)</field>
+        <field name="attribute_id" ref="product_attribute_glove_size"/>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="product_attribute_value_glove_xl" model="product.attribute.value">
+        <field name="name">XL (Extra Large)</field>
+        <field name="attribute_id" ref="product_attribute_glove_size"/>
+        <field name="sequence">4</field>
+    </record>
+
+    <!-- ==================== GLOVE TYPE ATTRIBUTE ==================== -->
+
+    <record id="product_attribute_glove_type" model="product.attribute">
+        <field name="name">Glove Type</field>
+        <field name="display_type">select</field>
+        <field name="sequence">35</field>
+    </record>
+
+    <!-- Glove Type Values -->
+    <record id="product_attribute_value_glove_latex" model="product.attribute.value">
+        <field name="name">Latex</field>
+        <field name="attribute_id" ref="product_attribute_glove_type"/>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="product_attribute_value_glove_nitrile" model="product.attribute.value">
+        <field name="name">Nitrile</field>
+        <field name="attribute_id" ref="product_attribute_glove_type"/>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="product_attribute_value_glove_vinyl" model="product.attribute.value">
+        <field name="name">Vinyl</field>
+        <field name="attribute_id" ref="product_attribute_glove_type"/>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="product_attribute_value_glove_powdered" model="product.attribute.value">
+        <field name="name">Powdered</field>
+        <field name="attribute_id" ref="product_attribute_glove_type"/>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="product_attribute_value_glove_powder_free" model="product.attribute.value">
+        <field name="name">Powder Free</field>
+        <field name="attribute_id" ref="product_attribute_glove_type"/>
+        <field name="sequence">5</field>
+    </record>
+
+    <!-- ==================== PACKAGING TYPE ATTRIBUTE ==================== -->
+
+    <record id="product_attribute_packaging" model="product.attribute">
+        <field name="name">Packaging Type</field>
+        <field name="display_type">select</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <!-- Packaging Values -->
+    <record id="product_attribute_value_pack_tube" model="product.attribute.value">
+        <field name="name">Tube Pack</field>
+        <field name="attribute_id" ref="product_attribute_packaging"/>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="product_attribute_value_pack_flip" model="product.attribute.value">
+        <field name="name">Flip-Top</field>
+        <field name="attribute_id" ref="product_attribute_packaging"/>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="product_attribute_value_pack_soft" model="product.attribute.value">
+        <field name="name">Soft Pack</field>
+        <field name="attribute_id" ref="product_attribute_packaging"/>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="product_attribute_value_pack_box" model="product.attribute.value">
+        <field name="name">Box Pack</field>
+        <field name="attribute_id" ref="product_attribute_packaging"/>
+        <field name="sequence">4</field>
+    </record>
+
+</odoo>

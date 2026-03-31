@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+    Smart Distribution - Product Categories
+    =======================================
+    FMCG product categories for distribution
+    Phase 5: Master Data Configuration
+    -->
+
+    <!-- ==================== ROOT CATEGORY ==================== -->
+
+    <record id="product_category_sd" model="product.category">
+        <field name="name">Smart Distribution Products</field>
+        <field name="parent_id" eval="False"/>
+    </record>
+
+    <!-- ==================== MAIN PRODUCT CATEGORIES ==================== -->
+
+    <!-- Baby Care -->
+    <record id="product_category_baby_care" model="product.category">
+        <field name="name">Baby Care</field>
+        <field name="parent_id" ref="product_category_sd"/>
+    </record>
+
+    <!-- Adult Care -->
+    <record id="product_category_adult_care" model="product.category">
+        <field name="name">Adult Care</field>
+        <field name="parent_id" ref="product_category_sd"/>
+    </record>
+
+    <!-- Household -->
+    <record id="product_category_household" model="product.category">
+        <field name="name">Household</field>
+        <field name="parent_id" ref="product_category_sd"/>
+    </record>
+
+    <!-- Food & Beverage -->
+    <record id="product_category_food_beverage" model="product.category">
+        <field name="name">Food &amp; Beverage</field>
+        <field name="parent_id" ref="product_category_sd"/>
+    </record>
+
+    <!-- Oral Care -->
+    <record id="product_category_oral_care" model="product.category">
+        <field name="name">Oral Care</field>
+        <field name="parent_id" ref="product_category_sd"/>
+    </record>
+
+    <!-- Medical -->
+    <record id="product_category_medical" model="product.category">
+        <field name="name">Medical</field>
+        <field name="parent_id" ref="product_category_sd"/>
+    </record>
+
+    <!-- ==================== BABY CARE SUBCATEGORIES ==================== -->
+
+    <record id="product_category_baby_diapers" model="product.category">
+        <field name="name">Baby Diapers</field>
+        <field name="parent_id" ref="product_category_baby_care"/>
+    </record>
+
+    <record id="product_category_baby_wipes" model="product.category">
+        <field name="name">Baby Wipes</field>
+        <field name="parent_id" ref="product_category_baby_care"/>
+    </record>
+
+    <record id="product_category_baby_toiletries" model="product.category">
+        <field name="name">Baby Toiletries</field>
+        <field name="parent_id" ref="product_category_baby_care"/>
+    </record>
+
+    <!-- ==================== ADULT CARE SUBCATEGORIES ==================== -->
+
+    <record id="product_category_adult_diapers" model="product.category">
+        <field name="name">Adult Diapers</field>
+        <field name="parent_id" ref="product_category_adult_care"/>
+    </record>
+
+    <record id="product_category_adult_incontinence" model="product.category">
+        <field name="name">Incontinence Products</field>
+        <field name="parent_id" ref="product_category_adult_care"/>
+    </record>
+
+    <!-- ==================== HOUSEHOLD SUBCATEGORIES ==================== -->
+
+    <record id="product_category_air_freshener" model="product.category">
+        <field name="name">Air Fresheners</field>
+        <field name="parent_id" ref="product_category_household"/>
+    </record>
+
+    <record id="product_category_cleaning" model="product.category">
+        <field name="name">Cleaning Products</field>
+        <field name="parent_id" ref="product_category_household"/>
+    </record>
+
+    <record id="product_category_tissues" model="product.category">
+        <field name="name">Tissues &amp; Paper Products</field>
+        <field name="parent_id" ref="product_category_household"/>
+    </record>
+
+    <!-- ==================== FOOD & BEVERAGE SUBCATEGORIES ==================== -->
+
+    <record id="product_category_beverages" model="product.category">
+        <field name="name">Beverages</field>
+        <field name="parent_id" ref="product_category_food_beverage"/>
+    </record>
+
+    <record id="product_category_food_items" model="product.category">
+        <field name="name">Food Items</field>
+        <field name="parent_id" ref="product_category_food_beverage"/>
+    </record>
+
+    <!-- ==================== ORAL CARE SUBCATEGORIES ==================== -->
+
+    <record id="product_category_toothpaste" model="product.category">
+        <field name="name">Toothpaste</field>
+        <field name="parent_id" ref="product_category_oral_care"/>
+    </record>
+
+    <record id="product_category_toothbrush" model="product.category">
+        <field name="name">Toothbrush</field>
+        <field name="parent_id" ref="product_category_oral_care"/>
+    </record>
+
+    <record id="product_category_mouthwash" model="product.category">
+        <field name="name">Mouthwash</field>
+        <field name="parent_id" ref="product_category_oral_care"/>
+    </record>
+
+    <!-- ==================== MEDICAL SUBCATEGORIES ==================== -->
+
+    <record id="product_category_gloves" model="product.category">
+        <field name="name">Medical Gloves</field>
+        <field name="parent_id" ref="product_category_medical"/>
+    </record>
+
+    <record id="product_category_ppe" model="product.category">
+        <field name="name">PPE</field>
+        <field name="parent_id" ref="product_category_medical"/>
+    </record>
+
+    <!-- ==================== SERVICES CATEGORY ==================== -->
+
+    <record id="product_category_services" model="product.category">
+        <field name="name">Services</field>
+        <field name="parent_id" ref="product_category_sd"/>
+    </record>
+
+    <record id="product_category_services_logistics" model="product.category">
+        <field name="name">Logistics Services</field>
+        <field name="parent_id" ref="product_category_services"/>
+    </record>
+
+    <!-- ==================== BRANDS AS INTERNAL CATEGORIES ==================== -->
+
+    <record id="product_category_brand_nannys" model="product.category">
+        <field name="name">Brand: Nannys</field>
+        <field name="parent_id" ref="product_category_baby_care"/>
+    </record>
+
+    <record id="product_category_brand_tender" model="product.category">
+        <field name="name">Brand: Tender</field>
+        <field name="parent_id" ref="product_category_adult_care"/>
+    </record>
+
+    <record id="product_category_brand_freshlife" model="product.category">
+        <field name="name">Brand: Freshlife</field>
+        <field name="parent_id" ref="product_category_adult_care"/>
+    </record>
+
+    <record id="product_category_brand_smart" model="product.category">
+        <field name="name">Brand: SMART</field>
+        <field name="parent_id" ref="product_category_household"/>
+    </record>
+
+    <record id="product_category_brand_topglove" model="product.category">
+        <field name="name">Brand: TOP GLOVE</field>
+        <field name="parent_id" ref="product_category_medical"/>
+    </record>
+
+    <record id="product_category_brand_moussy" model="product.category">
+        <field name="name">Brand: MOUSSY</field>
+        <field name="parent_id" ref="product_category_food_beverage"/>
+    </record>
+
+    <record id="product_category_brand_formula" model="product.category">
+        <field name="name">Brand: Formula</field>
+        <field name="parent_id" ref="product_category_oral_care"/>
+    </record>
+
+    <record id="product_category_brand_smartcare" model="product.category">
+        <field name="name">Brand: SmartCare</field>
+        <field name="parent_id" ref="product_category_baby_care"/>
+    </record>
+
+    <record id="product_category_brand_ermani" model="product.category">
+        <field name="name">Brand: Ermani</field>
+        <field name="parent_id" ref="product_category_household"/>
+    </record>
+
+</odoo>
