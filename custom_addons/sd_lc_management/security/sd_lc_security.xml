@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ── LC User (extends sd_core group_sd_lc_officer) ──────── -->
+        <record id="group_lc_user" model="res.groups">
+            <field name="name">LC User</field>
+            <field name="privilege_id" ref="sd_core.privilege_sd_lc"/>
+            <field name="implied_ids" eval="[(4, ref('sd_core.group_sd_lc_officer'))]"/>
+        </record>
+
+        <!-- ── LC Manager (extends sd_core group_sd_lc_admin) ─────── -->
+        <record id="group_lc_manager" model="res.groups">
+            <field name="name">LC Manager</field>
+            <field name="privilege_id" ref="sd_core.privilege_sd_lc"/>
+            <field name="implied_ids" eval="[(4, ref('sd_core.group_sd_lc_admin'))]"/>
+        </record>
+
+        <!-- ── LC Approval - PM ───────────────────────────────────── -->
+        <record id="group_lc_pm" model="res.groups">
+            <field name="name">PM Approver</field>
+            <field name="privilege_id" ref="sd_core.privilege_sd_lc"/>
+            <field name="implied_ids" eval="[(4, ref('group_lc_user'))]"/>
+        </record>
+
+        <!-- ── LC Approval - FD ───────────────────────────────────── -->
+        <record id="group_lc_fd" model="res.groups">
+            <field name="name">FD Approver</field>
+            <field name="privilege_id" ref="sd_core.privilege_sd_lc"/>
+            <field name="implied_ids" eval="[(4, ref('group_lc_pm'))]"/>
+        </record>
+
+        <!-- ── LC Approval - MD ───────────────────────────────────── -->
+        <record id="group_lc_md" model="res.groups">
+            <field name="name">MD Approver</field>
+            <field name="privilege_id" ref="sd_core.privilege_sd_lc"/>
+            <field name="implied_ids" eval="[(4, ref('group_lc_fd'))]"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_lc_document_form" model="ir.ui.view">
+        <field name="name">sd.lc.document.form</field>
+        <field name="model">sd.lc.document</field>
+        <field name="arch" type="xml">
+            <form string="LC Document">
+                <header>
+                    <button name="action_mark_received" string="Mark Received" type="object"
+                        class="oe_highlight" invisible="state != 'pending'"/>
+                    <button name="action_verify" string="Verify" type="object"
+                        class="oe_highlight" invisible="state != 'received'"/>
+                    <button name="action_mark_discrepant" string="Mark Discrepant" type="object"
+                        invisible="state not in ('received', 'verified')"/>
+                    <button name="action_waive" string="Waive Discrepancy" type="object"
+                        invisible="state != 'discrepant'"/>
+                    <button name="action_reset_to_pending" string="Reset" type="object"
+                        invisible="state == 'pending'"/>
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="pending,received,verified"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Document Details">
+                            <field name="name" readonly="1"/>
+                            <field name="lc_master_id"/>
+                            <field name="document_type_id"/>
+                            <field name="document_number"/>
+                            <field name="document_date"/>
+                            <field name="issuer"/>
+                            <field name="number_of_copies"/>
+                            <field name="is_required"/>
+                        </group>
+                        <group string="Verification">
+                            <field name="is_received"/>
+                            <field name="received_date"/>
+                            <field name="is_verified"/>
+                            <field name="verified_by"/>
+                            <field name="verified_date"/>
+                            <field name="has_discrepancy"/>
+                            <field name="discrepancy_notes"
+                                invisible="not has_discrepancy"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Document description..."/>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lc_document_tree" model="ir.ui.view">
+        <field name="name">sd.lc.document.tree</field>
+        <field name="model">sd.lc.document</field>
+        <field name="arch" type="xml">
+            <list string="LC Documents"
+                decoration-success="state == 'verified'"
+                decoration-danger="state == 'discrepant'"
+                decoration-warning="state == 'received'">
+                <field name="document_type_id"/>
+                <field name="name"/>
+                <field name="lc_master_id"/>
+                <field name="document_number"/>
+                <field name="document_date"/>
+                <field name="is_required"/>
+                <field name="is_received"/>
+                <field name="is_verified"/>
+                <field name="has_discrepancy"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_lc_document" model="ir.actions.act_window">
+        <field name="name">LC Documents</field>
+        <field name="res_model">sd.lc.document</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

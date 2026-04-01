@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- Bangladesh Ports -->
+        <record id="lc_port_chittagong" model="sd.lc.port">
+            <field name="name">Chittagong</field>
+            <field name="code">BDCGP</field>
+            <field name="country_id" ref="base.bd"/>
+            <field name="port_type">sea</field>
+            <field name="city">Chittagong</field>
+            <field name="is_loading" eval="False"/>
+            <field name="is_discharge" eval="True"/>
+        </record>
+
+        <record id="lc_port_mongla" model="sd.lc.port">
+            <field name="name">Mongla</field>
+            <field name="code">BDMGL</field>
+            <field name="country_id" ref="base.bd"/>
+            <field name="port_type">sea</field>
+            <field name="city">Mongla</field>
+            <field name="is_loading" eval="False"/>
+            <field name="is_discharge" eval="True"/>
+        </record>
+
+        <record id="lc_port_dhaka_air" model="sd.lc.port">
+            <field name="name">Hazrat Shahjalal International Airport</field>
+            <field name="code">BDDAC</field>
+            <field name="country_id" ref="base.bd"/>
+            <field name="port_type">air</field>
+            <field name="city">Dhaka</field>
+            <field name="is_loading" eval="False"/>
+            <field name="is_discharge" eval="True"/>
+        </record>
+
+        <!-- China Ports -->
+        <record id="lc_port_shanghai" model="sd.lc.port">
+            <field name="name">Shanghai</field>
+            <field name="code">CNSHA</field>
+            <field name="country_id" ref="base.cn"/>
+            <field name="port_type">sea</field>
+            <field name="city">Shanghai</field>
+            <field name="is_loading" eval="True"/>
+            <field name="is_discharge" eval="False"/>
+        </record>
+
+        <record id="lc_port_shenzhen" model="sd.lc.port">
+            <field name="name">Shenzhen</field>
+            <field name="code">CNSZX</field>
+            <field name="country_id" ref="base.cn"/>
+            <field name="port_type">sea</field>
+            <field name="city">Shenzhen</field>
+            <field name="is_loading" eval="True"/>
+            <field name="is_discharge" eval="False"/>
+        </record>
+
+        <record id="lc_port_ningbo" model="sd.lc.port">
+            <field name="name">Ningbo</field>
+            <field name="code">CNNGB</field>
+            <field name="country_id" ref="base.cn"/>
+            <field name="port_type">sea</field>
+            <field name="city">Ningbo</field>
+            <field name="is_loading" eval="True"/>
+            <field name="is_discharge" eval="False"/>
+        </record>
+
+        <record id="lc_port_guangzhou" model="sd.lc.port">
+            <field name="name">Guangzhou</field>
+            <field name="code">CNGZG</field>
+            <field name="country_id" ref="base.cn"/>
+            <field name="port_type">sea</field>
+            <field name="city">Guangzhou</field>
+            <field name="is_loading" eval="True"/>
+            <field name="is_discharge" eval="False"/>
+        </record>
+
+        <!-- India Ports -->
+        <record id="lc_port_mumbai" model="sd.lc.port">
+            <field name="name">Mumbai (Nhava Sheva)</field>
+            <field name="code">INNSA</field>
+            <field name="country_id" ref="base.in"/>
+            <field name="port_type">sea</field>
+            <field name="city">Mumbai</field>
+            <field name="is_loading" eval="True"/>
+            <field name="is_discharge" eval="True"/>
+        </record>
+
+        <record id="lc_port_kolkata" model="sd.lc.port">
+            <field name="name">Kolkata</field>
+            <field name="code">INCCU</field>
+            <field name="country_id" ref="base.in"/>
+            <field name="port_type">sea</field>
+            <field name="city">Kolkata</field>
+            <field name="is_loading" eval="True"/>
+            <field name="is_discharge" eval="True"/>
+        </record>
+
+        <!-- Singapore -->
+        <record id="lc_port_singapore" model="sd.lc.port">
+            <field name="name">Singapore</field>
+            <field name="code">SGSIN</field>
+            <field name="country_id" ref="base.sg"/>
+            <field name="port_type">sea</field>
+            <field name="city">Singapore</field>
+            <field name="is_loading" eval="True"/>
+            <field name="is_discharge" eval="True"/>
+        </record>
+
+        <!-- UAE -->
+        <record id="lc_port_dubai" model="sd.lc.port">
+            <field name="name">Jebel Ali (Dubai)</field>
+            <field name="code">AEJEA</field>
+            <field name="country_id" ref="base.ae"/>
+            <field name="port_type">sea</field>
+            <field name="city">Dubai</field>
+            <field name="is_loading" eval="True"/>
+            <field name="is_discharge" eval="True"/>
+        </record>
+
+        <!-- Malaysia -->
+        <record id="lc_port_klang" model="sd.lc.port">
+            <field name="name">Port Klang</field>
+            <field name="code">MYPKG</field>
+            <field name="country_id" ref="base.my"/>
+            <field name="port_type">sea</field>
+            <field name="city">Klang</field>
+            <field name="is_loading" eval="True"/>
+            <field name="is_discharge" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

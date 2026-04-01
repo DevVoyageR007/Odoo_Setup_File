@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_lc_alert_form" model="ir.ui.view">
+        <field name="name">sd.lc.alert.form</field>
+        <field name="model">sd.lc.alert</field>
+        <field name="arch" type="xml">
+            <form string="LC Alert">
+                <header>
+                    <button name="action_resolve" string="Resolve" type="object"
+                        class="oe_highlight" invisible="is_resolved"/>
+                    <button name="action_reopen" string="Reopen" type="object"
+                        invisible="not is_resolved"/>
+                    <field name="is_resolved" widget="boolean_button"
+                        options='{"terminology": {"string_true": "Resolved", "string_false": "Active"}}'
+                        invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="lc_master_id"/>
+                            <field name="alert_type"/>
+                            <field name="severity"/>
+                            <field name="alert_date"/>
+                            <field name="due_date"/>
+                            <field name="assigned_to"/>
+                        </group>
+                        <group>
+                            <field name="is_resolved"/>
+                            <field name="resolved_date"
+                                invisible="not is_resolved"/>
+                            <field name="resolved_by"
+                                invisible="not is_resolved"/>
+                            <field name="resolution_notes"
+                                invisible="not is_resolved"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lc_alert_tree" model="ir.ui.view">
+        <field name="name">sd.lc.alert.tree</field>
+        <field name="model">sd.lc.alert</field>
+        <field name="arch" type="xml">
+            <list string="LC Alerts"
+                decoration-danger="severity == 'critical' and not is_resolved"
+                decoration-warning="severity == 'warning' and not is_resolved"
+                decoration-success="is_resolved"
+                decoration-muted="is_resolved">
+                <field name="name"/>
+                <field name="lc_master_id"/>
+                <field name="alert_type"/>
+                <field name="severity"/>
+                <field name="alert_date"/>
+                <field name="due_date"/>
+                <field name="assigned_to"/>
+                <field name="is_resolved"/>
+                <field name="resolved_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_lc_alert_search" model="ir.ui.view">
+        <field name="name">sd.lc.alert.search</field>
+        <field name="model">sd.lc.alert</field>
+        <field name="arch" type="xml">
+            <search string="Search Alerts">
+                <field name="name"/>
+                <field name="lc_master_id"/>
+                <separator/>
+                <filter name="filter_unresolved" string="Unresolved"
+                    domain="[('is_resolved','=',False)]"/>
+                <filter name="filter_resolved" string="Resolved"
+                    domain="[('is_resolved','=',True)]"/>
+                <separator/>
+                <filter name="filter_critical" string="Critical"
+                    domain="[('severity','=','critical')]"/>
+                <filter name="filter_warning" string="Warning"
+                    domain="[('severity','=','warning')]"/>
+                <group>
+                    <filter name="groupby_type" string="Type" context="{'group_by': 'alert_type'}"/>
+                    <filter name="groupby_severity" string="Severity" context="{'group_by': 'severity'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_lc_alert" model="ir.actions.act_window">
+        <field name="name">LC Alerts</field>
+        <field name="res_model">sd.lc.alert</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_lc_alert_search"/>
+        <field name="context">{'search_default_filter_unresolved': 1}</field>
+    </record>
+
+</odoo>

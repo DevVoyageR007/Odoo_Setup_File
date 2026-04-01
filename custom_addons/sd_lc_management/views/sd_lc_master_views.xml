@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- LC Master - Form View                                      -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <record id="view_lc_master_form" model="ir.ui.view">
+        <field name="name">sd.lc.master.form</field>
+        <field name="model">sd.lc.master</field>
+        <field name="arch" type="xml">
+            <form string="Letter of Credit">
+                <header>
+                    <button name="action_submit" string="Submit" type="object"
+                        class="oe_highlight" invisible="state != 'draft'"
+                        confirm="Submit this LC for approval?"/>
+                    <button name="action_pm_approve" string="PM Approve" type="object"
+                        class="oe_highlight" invisible="state != 'submitted'"
+                        groups="sd_lc_management.group_lc_pm"/>
+                    <button name="action_fd_approve" string="FD Approve" type="object"
+                        class="oe_highlight" invisible="state != 'pm_approved'"
+                        groups="sd_lc_management.group_lc_fd"/>
+                    <button name="action_md_approve" string="MD Approve" type="object"
+                        class="oe_highlight" invisible="state != 'fd_approved'"
+                        groups="sd_lc_management.group_lc_md"/>
+                    <button name="action_bank_submit" string="Submit to Bank" type="object"
+                        class="oe_highlight" invisible="state != 'md_approved'"/>
+                    <button name="action_open" string="Open LC" type="object"
+                        class="oe_highlight" invisible="state != 'bank_submitted'"/>
+                    <button name="action_mark_shipped" string="Mark Shipped" type="object"
+                        class="oe_highlight" invisible="state != 'opened'"/>
+                    <button name="action_docs_received" string="Docs Received" type="object"
+                        class="oe_highlight" invisible="state != 'shipped'"/>
+                    <button name="action_accept" string="Accept" type="object"
+                        class="oe_highlight" invisible="state != 'docs_received'"/>
+                    <button name="action_settle" string="Settle" type="object"
+                        class="oe_highlight" invisible="state != 'accepted'"/>
+                    <button name="action_close" string="Close" type="object"
+                        class="oe_highlight" invisible="state != 'settled'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                        invisible="state in ('settled', 'closed', 'cancelled')"/>
+                    <button name="action_reset_to_draft" string="Reset to Draft" type="object"
+                        invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="draft,submitted,pm_approved,fd_approved,md_approved,bank_submitted,opened,shipped,docs_received,accepted,settled,closed"/>
+                </header>
+                <sheet>
+                    <!-- Smart Buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_view_amendments"
+                            icon="fa-pencil-square-o" type="object">
+                            <field name="amendment_count" widget="statinfo" string="Amendments"/>
+                        </button>
+                        <button class="oe_stat_button" name="action_view_shipments"
+                            icon="fa-ship" type="object">
+                            <field name="shipment_count" widget="statinfo" string="Shipments"/>
+                        </button>
+                        <button class="oe_stat_button" name="action_view_documents"
+                            icon="fa-file-text" type="object">
+                            <field name="document_count" widget="statinfo" string="Documents"/>
+                        </button>
+                        <button class="oe_stat_button" name="action_view_payments"
+                            icon="fa-money" type="object">
+                            <field name="payment_total" widget="statinfo" string="Payments"/>
+                        </button>
+                    </div>
+
+                    <!-- Title -->
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <h3>
+                            <field name="reference" placeholder="External Reference..."
+                                invisible="state == 'draft'"/>
+                        </h3>
+                    </div>
+
+                    <!-- Main Content -->
+                    <group>
+                        <group string="LC Details">
+                            <field name="lc_type"/>
+                            <field name="lc_category"/>
+                            <field name="currency_id"/>
+                            <field name="lc_amount"/>
+                            <field name="lc_amount_available"/>
+                            <field name="margin_percentage"/>
+                            <field name="margin_amount"/>
+                            <field name="exchange_rate"/>
+                            <field name="purchase_order_id"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="application_date"/>
+                            <field name="issue_date"/>
+                            <field name="expiry_date"/>
+                            <field name="days_to_expiry"/>
+                            <field name="latest_shipment_date"/>
+                            <field name="maturity_date"
+                                invisible="lc_type not in ('usance', 'deferred')"/>
+                            <field name="usance_days"
+                                invisible="lc_type not in ('usance', 'deferred')"/>
+                        </group>
+                    </group>
+
+                    <!-- Parties -->
+                    <group string="Parties">
+                        <group>
+                            <field name="applicant_id"/>
+                            <field name="beneficiary_id"/>
+                            <field name="issuing_bank_id"/>
+                        </group>
+                        <group>
+                            <field name="advising_bank_id"/>
+                            <field name="confirming_bank_id"/>
+                            <field name="reimbursing_bank_id"/>
+                        </group>
+                    </group>
+
+                    <!-- Terms -->
+                    <group string="Shipment &amp; Terms">
+                        <group>
+                            <field name="shipment_port_id"/>
+                            <field name="destination_port_id"/>
+                            <field name="incoterm_id"/>
+                            <field name="partial_shipment"/>
+                            <field name="transshipment"/>
+                        </group>
+                        <group>
+                            <field name="tolerance_plus"/>
+                            <field name="tolerance_minus"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+
+                    <!-- Tabs -->
+                    <notebook>
+                        <page string="Goods &amp; Instructions">
+                            <group>
+                                <field name="goods_description" placeholder="Description of goods..."/>
+                                <field name="documents_required" placeholder="Required documents as per LC terms..."/>
+                                <field name="special_instructions" placeholder="Special instructions..."/>
+                                <field name="bank_terms" placeholder="Bank terms and conditions..."/>
+                            </group>
+                        </page>
+                        <page string="Amendments">
+                            <field name="amendment_ids" readonly="state in ('settled', 'closed')"/>
+                        </page>
+                        <page string="Shipments">
+                            <field name="shipment_ids" readonly="state in ('settled', 'closed')"/>
+                        </page>
+                        <page string="Documents">
+                            <field name="document_ids" readonly="state in ('settled', 'closed')"/>
+                        </page>
+                        <page string="Bank Charges">
+                            <field name="bank_charge_ids"/>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="bank_charge_total" widget="monetary"/>
+                            </group>
+                        </page>
+                        <page string="Payments">
+                            <field name="payment_ids"/>
+                        </page>
+                        <page string="Alerts">
+                            <field name="alert_ids"/>
+                        </page>
+                        <page string="Internal Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- LC Master - Tree View                                      -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <record id="view_lc_master_tree" model="ir.ui.view">
+        <field name="name">sd.lc.master.tree</field>
+        <field name="model">sd.lc.master</field>
+        <field name="arch" type="xml">
+            <list string="Letters of Credit"
+                decoration-info="state == 'draft'"
+                decoration-warning="state in ('submitted','pm_approved','fd_approved','md_approved','bank_submitted')"
+                decoration-success="state in ('opened','shipped','docs_received','accepted')"
+                decoration-muted="state in ('settled','closed')"
+                decoration-danger="state == 'cancelled'">
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="lc_type"/>
+                <field name="beneficiary_id"/>
+                <field name="issuing_bank_id"/>
+                <field name="currency_id"/>
+                <field name="lc_amount"/>
+                <field name="lc_amount_available"/>
+                <field name="issue_date"/>
+                <field name="expiry_date"/>
+                <field name="days_to_expiry"/>
+                <field name="state"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- LC Master - Search View                                    -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <record id="view_lc_master_search" model="ir.ui.view">
+        <field name="name">sd.lc.master.search</field>
+        <field name="model">sd.lc.master</field>
+        <field name="arch" type="xml">
+            <search string="Search LC">
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="beneficiary_id"/>
+                <field name="issuing_bank_id"/>
+                <field name="purchase_order_id"/>
+                <separator/>
+                <filter name="filter_draft" string="Draft"
+                    domain="[('state','=','draft')]"/>
+                <filter name="filter_approval" string="In Approval"
+                    domain="[('state_group','=','approval')]"/>
+                <filter name="filter_active" string="Active"
+                    domain="[('state_group','=','active')]"/>
+                <filter name="filter_completed" string="Completed"
+                    domain="[('state_group','=','completed')]"/>
+                <separator/>
+                <filter name="filter_sight" string="Sight"
+                    domain="[('lc_type','=','sight')]"/>
+                <filter name="filter_usance" string="Usance"
+                    domain="[('lc_type','=','usance')]"/>
+                <separator/>
+                <group>
+                    <filter name="groupby_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="groupby_type" string="LC Type" context="{'group_by': 'lc_type'}"/>
+                    <filter name="groupby_beneficiary" string="Beneficiary" context="{'group_by': 'beneficiary_id'}"/>
+                    <filter name="groupby_issuing_bank" string="Issuing Bank" context="{'group_by': 'issuing_bank_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- LC Master - Kanban View                                    -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <record id="view_lc_master_kanban" model="ir.ui.view">
+        <field name="name">sd.lc.master.kanban</field>
+        <field name="model">sd.lc.master</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="lc_type"/>
+                <field name="beneficiary_id"/>
+                <field name="currency_id"/>
+                <field name="lc_amount"/>
+                <field name="expiry_date"/>
+                <field name="state"/>
+                <field name="days_to_expiry"/>
+                <field name="is_expiry_warning"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div>
+                                    <strong><field name="name"/></strong>
+                                    <span class="text-muted"> - <field name="lc_type"/></span>
+                                </div>
+                                <div><field name="beneficiary_id"/></div>
+                                <div>
+                                    <span class="text-success"><field name="lc_amount" widget="monetary"/></span>
+                                </div>
+                                <div>
+                                    <span>Expiry: </span>
+                                    <field name="expiry_date"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- LC Master - Action Window                                  -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <record id="action_lc_master" model="ir.actions.act_window">
+        <field name="name">Letters of Credit</field>
+        <field name="res_model">sd.lc.master</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_lc_master_search"/>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Letter of Credit
+            </p>
+        </field>
+    </record>
+
+</odoo>

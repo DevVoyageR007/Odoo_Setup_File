@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="lc_doc_type_bl" model="sd.lc.document.type">
+            <field name="name">Bill of Lading</field>
+            <field name="code">BL</field>
+            <field name="sequence">10</field>
+            <field name="is_required" eval="True"/>
+            <field name="description">Full set of clean on board ocean Bill of Lading</field>
+        </record>
+
+        <record id="lc_doc_type_ci" model="sd.lc.document.type">
+            <field name="name">Commercial Invoice</field>
+            <field name="code">CI</field>
+            <field name="sequence">20</field>
+            <field name="is_required" eval="True"/>
+            <field name="description">Signed commercial invoice in triplicate</field>
+        </record>
+
+        <record id="lc_doc_type_pl" model="sd.lc.document.type">
+            <field name="name">Packing List</field>
+            <field name="code">PL</field>
+            <field name="sequence">30</field>
+            <field name="is_required" eval="True"/>
+            <field name="description">Detailed packing list</field>
+        </record>
+
+        <record id="lc_doc_type_co" model="sd.lc.document.type">
+            <field name="name">Certificate of Origin</field>
+            <field name="code">CO</field>
+            <field name="sequence">40</field>
+            <field name="is_required" eval="True"/>
+            <field name="description">Certificate of origin issued by Chamber of Commerce</field>
+        </record>
+
+        <record id="lc_doc_type_insurance" model="sd.lc.document.type">
+            <field name="name">Insurance Certificate</field>
+            <field name="code">INS</field>
+            <field name="sequence">50</field>
+            <field name="is_required" eval="True"/>
+            <field name="description">Marine insurance certificate or policy</field>
+        </record>
+
+        <record id="lc_doc_type_inspection" model="sd.lc.document.type">
+            <field name="name">Inspection Certificate</field>
+            <field name="code">IC</field>
+            <field name="sequence">60</field>
+            <field name="is_required" eval="False"/>
+            <field name="description">Pre-shipment inspection certificate (SGS or equivalent)</field>
+        </record>
+
+        <record id="lc_doc_type_customs" model="sd.lc.document.type">
+            <field name="name">Customs Declaration</field>
+            <field name="code">CD</field>
+            <field name="sequence">70</field>
+            <field name="is_required" eval="False"/>
+            <field name="description">Export customs declaration from beneficiary country</field>
+        </record>
+
+        <record id="lc_doc_type_draft" model="sd.lc.document.type">
+            <field name="name">Bill of Exchange / Draft</field>
+            <field name="code">BE</field>
+            <field name="sequence">80</field>
+            <field name="is_required" eval="True"/>
+            <field name="description">Sight or usance draft drawn on the issuing bank</field>
+        </record>
+
+        <record id="lc_doc_type_beneficiary_cert" model="sd.lc.document.type">
+            <field name="name">Beneficiary Certificate</field>
+            <field name="code">BC</field>
+            <field name="sequence">90</field>
+            <field name="is_required" eval="False"/>
+            <field name="description">Certificate from beneficiary as per LC terms</field>
+        </record>
+
+        <record id="lc_doc_type_shipping_advice" model="sd.lc.document.type">
+            <field name="name">Shipping Advice</field>
+            <field name="code">SA</field>
+            <field name="sequence">100</field>
+            <field name="is_required" eval="False"/>
+            <field name="description">Shipping advice sent to applicant after shipment</field>
+        </record>
+
+    </data>
+</odoo>

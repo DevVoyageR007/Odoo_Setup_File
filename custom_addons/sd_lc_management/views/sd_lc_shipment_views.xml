@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_lc_shipment_form" model="ir.ui.view">
+        <field name="name">sd.lc.shipment.form</field>
+        <field name="model">sd.lc.shipment</field>
+        <field name="arch" type="xml">
+            <form string="LC Shipment">
+                <header>
+                    <button name="action_mark_shipped" string="Mark Shipped" type="object"
+                        class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_mark_in_transit" string="In Transit" type="object"
+                        class="oe_highlight" invisible="state != 'shipped'"/>
+                    <button name="action_mark_arrived" string="Arrived" type="object"
+                        class="oe_highlight" invisible="state != 'in_transit'"/>
+                    <button name="action_mark_cleared" string="Customs Cleared" type="object"
+                        class="oe_highlight" invisible="state != 'arrived'"/>
+                    <button name="action_mark_delivered" string="Delivered" type="object"
+                        class="oe_highlight" invisible="state != 'cleared'"/>
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="draft,shipped,in_transit,arrived,cleared,delivered"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Shipment Details">
+                            <field name="lc_master_id"/>
+                            <field name="shipment_date"/>
+                            <field name="eta_date"/>
+                            <field name="actual_arrival_date"/>
+                            <field name="shipment_type"/>
+                        </group>
+                        <group string="Transport">
+                            <field name="vessel_name"/>
+                            <field name="bl_number"/>
+                            <field name="bl_date"/>
+                            <field name="container_numbers"/>
+                            <field name="shipping_line"/>
+                            <field name="awb_number"
+                                invisible="shipment_type != 'air'"/>
+                        </group>
+                    </group>
+                    <group string="Ports">
+                        <group>
+                            <field name="loading_port_id"/>
+                            <field name="discharge_port_id"/>
+                        </group>
+                        <group>
+                            <field name="number_of_containers"/>
+                            <field name="gross_weight"/>
+                            <field name="net_weight"/>
+                            <field name="volume"/>
+                        </group>
+                    </group>
+                    <group string="Financial">
+                        <group>
+                            <field name="shipment_value"/>
+                            <field name="freight_amount"/>
+                            <field name="insurance_amount"/>
+                        </group>
+                        <group>
+                            <field name="marks_and_numbers"/>
+                            <field name="goods_description"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="purchase_order_id"/>
+                            <field name="picking_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_lc_shipment_tree" model="ir.ui.view">
+        <field name="name">sd.lc.shipment.tree</field>
+        <field name="model">sd.lc.shipment</field>
+        <field name="arch" type="xml">
+            <list string="LC Shipments"
+                decoration-info="state == 'draft'"
+                decoration-warning="state in ('shipped','in_transit')"
+                decoration-success="state in ('arrived','cleared','delivered')">
+                <field name="name"/>
+                <field name="lc_master_id"/>
+                <field name="shipment_date"/>
+                <field name="vessel_name"/>
+                <field name="bl_number"/>
+                <field name="loading_port_id"/>
+                <field name="discharge_port_id"/>
+                <field name="shipment_value"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_lc_shipment" model="ir.actions.act_window">
+        <field name="name">LC Shipments</field>
+        <field name="res_model">sd.lc.shipment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
