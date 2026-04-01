@@ -1,8 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_sd_lc_document_type_user,lc.document.type.user,model_sd_lc_document_type,group_lc_user,1,0,0,0
-access_sd_lc_document_type_manager,lc.document.type.manager,model_sd_lc_document_type,group_lc_manager,1,1,1,0
-access_sd_lc_port_user,lc.port.user,model_sd_lc_port,group_lc_user,1,0,0,0
-access_sd_lc_port_manager,lc.port.manager,model_sd_lc_port,group_lc_manager,1,1,1,0
 access_sd_lc_master_user,lc.master.user,model_sd_lc_master,group_lc_user,1,1,1,0
 access_sd_lc_master_manager,lc.master.manager,model_sd_lc_master,group_lc_manager,1,1,1,1
 access_sd_lc_amendment_user,lc.amendment.user,model_sd_lc_amendment,group_lc_user,1,1,1,0
@@ -11,9 +7,13 @@ access_sd_lc_shipment_user,lc.shipment.user,model_sd_lc_shipment,group_lc_user,1
 access_sd_lc_shipment_manager,lc.shipment.manager,model_sd_lc_shipment,group_lc_manager,1,1,1,1
 access_sd_lc_document_user,lc.document.user,model_sd_lc_document,group_lc_user,1,1,1,0
 access_sd_lc_document_manager,lc.document.manager,model_sd_lc_document,group_lc_manager,1,1,1,1
-access_sd_lc_bank_charge_user,lc.bank.charge.user,model_sd_lc_bank_charge,group_lc_user,1,1,1,0
-access_sd_lc_bank_charge_manager,lc.bank.charge.manager,model_sd_lc_bank_charge,group_lc_manager,1,1,1,1
-access_sd_lc_payment_user,lc.payment.user,model_sd_lc_payment,group_lc_user,1,1,1,0
-access_sd_lc_payment_manager,lc.payment.manager,model_sd_lc_payment,group_lc_manager,1,1,1,1
 access_sd_lc_alert_user,lc.alert.user,model_sd_lc_alert,group_lc_user,1,1,1,0
 access_sd_lc_alert_manager,lc.alert.manager,model_sd_lc_alert,group_lc_manager,1,1,1,1
+access_sd_lc_payment_user,lc.payment.user,model_sd_lc_payment,group_lc_user,1,0,0,0
+access_sd_lc_payment_manager,lc.payment.manager,model_sd_lc_payment,group_lc_manager,1,1,1,1
+access_sd_lc_bank_charge_user,lc.bank.charge.user,model_sd_lc_bank_charge,group_lc_user,1,0,0,0
+access_sd_lc_bank_charge_manager,lc.bank.charge.manager,model_sd_lc_bank_charge,group_lc_manager,1,1,1,1
+access_sd_lc_document_type_user,lc.document.type.user,model_sd_lc_document_type,group_lc_user,1,0,0,0
+access_sd_lc_document_type_manager,lc.document.type.manager,model_sd_lc_document_type,group_lc_manager,1,1,1,0
+access_sd_lc_port_user,lc.port.user,model_sd_lc_port,group_lc_user,1,0,0,0
+access_sd_lc_port_manager,lc.port.manager,model_sd_lc_port,group_lc_manager,1,1,1,0

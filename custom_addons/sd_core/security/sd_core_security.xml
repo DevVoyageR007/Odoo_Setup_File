@@ -137,17 +137,18 @@
         <field name="implied_ids" eval="[(4, ref('group_sd_accounts_manager'))]"/>
     </record>
 
-    <!-- LC: LC Officer -->
+    <!-- LC: LC Officer (internal base group — not shown in settings UI) -->
+    <!-- Selectable LC roles are in sd_lc_management: LC User / LC Manager -->
     <record id="group_sd_lc_officer" model="res.groups">
         <field name="name">LC Officer</field>
-        <field name="privilege_id" ref="privilege_sd_lc"/>
+        <field name="privilege_id" eval="False"/>
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
 
-    <!-- LC: LC Administrator -->
+    <!-- LC: LC Administrator (internal base group — not shown in settings UI) -->
     <record id="group_sd_lc_admin" model="res.groups">
         <field name="name">LC Administrator</field>
-        <field name="privilege_id" ref="privilege_sd_lc"/>
+        <field name="privilege_id" eval="False"/>
         <field name="implied_ids" eval="[(4, ref('group_sd_lc_officer'))]"/>
     </record>
 

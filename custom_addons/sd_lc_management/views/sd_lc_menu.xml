@@ -2,7 +2,7 @@
 <odoo>
 
     <!-- ══════════════════════════════════════════════════════════ -->
-    <!-- Top-Level Menu                                              -->
+    <!-- Top-Level Menu: visible to LC User and above               -->
     <!-- ══════════════════════════════════════════════════════════ -->
     <menuitem id="menu_lc_root"
         name="LC Management"
@@ -40,16 +40,19 @@
         parent="menu_lc_operations"
         action="action_lc_document"
         sequence="30"/>
+    <!-- Bank Charges & Payments: LC Manager only -->
     <menuitem id="menu_lc_bank_charge"
         name="Bank Charges"
         parent="menu_lc_operations"
         action="action_lc_bank_charge"
-        sequence="40"/>
+        sequence="40"
+        groups="sd_lc_management.group_lc_manager"/>
     <menuitem id="menu_lc_payment"
         name="Payments"
         parent="menu_lc_operations"
         action="action_lc_payment"
-        sequence="50"/>
+        sequence="50"
+        groups="sd_lc_management.group_lc_manager"/>
 
     <!-- ── Alerts ─────────────────────────────────────────────────── -->
     <menuitem id="menu_lc_alert"
@@ -58,7 +61,7 @@
         action="action_lc_alert"
         sequence="30"/>
 
-    <!-- ── Configuration ──────────────────────────────────────────── -->
+    <!-- ── Configuration: LC Manager only ─────────────────────────── -->
     <menuitem id="menu_lc_config"
         name="Configuration"
         parent="menu_lc_root"

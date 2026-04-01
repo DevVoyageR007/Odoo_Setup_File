@@ -10,13 +10,17 @@
                     <button name="action_mark_received" string="Mark Received" type="object"
                         class="oe_highlight" invisible="state != 'pending'"/>
                     <button name="action_verify" string="Verify" type="object"
-                        class="oe_highlight" invisible="state != 'received'"/>
+                        class="oe_highlight" invisible="state != 'received'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_mark_discrepant" string="Mark Discrepant" type="object"
-                        invisible="state not in ('received', 'verified')"/>
+                        invisible="state not in ('received', 'verified')"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_waive" string="Waive Discrepancy" type="object"
-                        invisible="state != 'discrepant'"/>
+                        invisible="state != 'discrepant'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_reset_to_pending" string="Reset" type="object"
-                        invisible="state == 'pending'"/>
+                        invisible="state == 'pending'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <field name="state" widget="statusbar"
                         statusbar_visible="pending,received,verified"/>
                 </header>

@@ -8,9 +8,11 @@
             <form string="LC Bank Charge">
                 <header>
                     <button name="action_confirm" string="Confirm" type="object"
-                        class="oe_highlight" invisible="state != 'draft'"/>
+                        class="oe_highlight" invisible="state != 'draft'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_set_to_draft" string="Set to Draft" type="object"
-                        invisible="state != 'confirmed'"/>
+                        invisible="state != 'confirmed'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,invoiced"/>
                 </header>
                 <sheet>

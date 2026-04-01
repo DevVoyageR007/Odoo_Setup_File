@@ -10,36 +10,50 @@
         <field name="arch" type="xml">
             <form string="Letter of Credit">
                 <header>
+                    <!-- LC User: Submit for approval -->
                     <button name="action_submit" string="Submit" type="object"
                         class="oe_highlight" invisible="state != 'draft'"
                         confirm="Submit this LC for approval?"/>
+                    <!-- LC Manager: PM-level approval -->
                     <button name="action_pm_approve" string="PM Approve" type="object"
                         class="oe_highlight" invisible="state != 'submitted'"
-                        groups="sd_lc_management.group_lc_pm"/>
+                        groups="sd_lc_management.group_lc_manager"/>
+                    <!-- Finance Director: FD-level approval -->
                     <button name="action_fd_approve" string="FD Approve" type="object"
                         class="oe_highlight" invisible="state != 'pm_approved'"
-                        groups="sd_lc_management.group_lc_fd"/>
+                        groups="sd_core.group_sd_finance_director"/>
+                    <!-- Administrator: MD-level approval -->
                     <button name="action_md_approve" string="MD Approve" type="object"
                         class="oe_highlight" invisible="state != 'fd_approved'"
-                        groups="sd_lc_management.group_lc_md"/>
+                        groups="sd_core.group_sd_admin"/>
+                    <!-- LC Manager: Post-approval operations -->
                     <button name="action_bank_submit" string="Submit to Bank" type="object"
-                        class="oe_highlight" invisible="state != 'md_approved'"/>
+                        class="oe_highlight" invisible="state != 'md_approved'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_open" string="Open LC" type="object"
-                        class="oe_highlight" invisible="state != 'bank_submitted'"/>
+                        class="oe_highlight" invisible="state != 'bank_submitted'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_mark_shipped" string="Mark Shipped" type="object"
-                        class="oe_highlight" invisible="state != 'opened'"/>
+                        class="oe_highlight" invisible="state != 'opened'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_docs_received" string="Docs Received" type="object"
-                        class="oe_highlight" invisible="state != 'shipped'"/>
+                        class="oe_highlight" invisible="state != 'shipped'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_accept" string="Accept" type="object"
-                        class="oe_highlight" invisible="state != 'docs_received'"/>
+                        class="oe_highlight" invisible="state != 'docs_received'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_settle" string="Settle" type="object"
-                        class="oe_highlight" invisible="state != 'accepted'"/>
+                        class="oe_highlight" invisible="state != 'accepted'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_close" string="Close" type="object"
-                        class="oe_highlight" invisible="state != 'settled'"/>
+                        class="oe_highlight" invisible="state != 'settled'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_cancel" string="Cancel" type="object"
-                        invisible="state in ('settled', 'closed', 'cancelled')"/>
+                        invisible="state in ('settled', 'closed', 'cancelled')"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_reset_to_draft" string="Reset to Draft" type="object"
-                        invisible="state != 'cancelled'"/>
+                        invisible="state != 'cancelled'"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <field name="state" widget="statusbar"
                         statusbar_visible="draft,submitted,pm_approved,fd_approved,md_approved,bank_submitted,opened,shipped,docs_received,accepted,settled,closed"/>
                 </header>
@@ -150,13 +164,13 @@
                         <page string="Documents">
                             <field name="document_ids" readonly="state in ('settled', 'closed')"/>
                         </page>
-                        <page string="Bank Charges">
+                        <page string="Bank Charges" groups="sd_lc_management.group_lc_manager">
                             <field name="bank_charge_ids"/>
                             <group class="oe_subtotal_footer oe_right">
                                 <field name="bank_charge_total" widget="monetary"/>
                             </group>
                         </page>
-                        <page string="Payments">
+                        <page string="Payments" groups="sd_lc_management.group_lc_manager">
                             <field name="payment_ids"/>
                         </page>
                         <page string="Alerts">
