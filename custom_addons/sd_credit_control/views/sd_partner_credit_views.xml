@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== Partner Credit Info Button Box ==================== -->
+    <record id="res_partner_view_credit_buttons" model="ir.ui.view">
+        <field name="name">res.partner.credit.buttons</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account_financial_risk.res_partner_view_risk"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_credit_hold" type="object"
+                        class="oe_stat_button" icon="fa-lock"
+                        confirm="Place this partner on Credit Hold? All sales will be blocked."
+                        invisible="credit_hold == True">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Credit Hold</span>
+                    </div>
+                </button>
+                <button name="action_release_credit_hold" type="object"
+                        class="oe_stat_button btn-danger" icon="fa-unlock"
+                        confirm="Release Credit Hold for this partner?"
+                        invisible="credit_hold == False">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">On Hold!</span>
+                    </div>
+                </button>
+                <button name="action_send_overdue_reminder" type="object"
+                        class="oe_stat_button" icon="fa-envelope"
+                        invisible="aging_total_overdue == 0">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Send Reminder</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ==================== Partner Credit Tab Extension ==================== -->
+    <record id="res_partner_view_credit_tab" model="ir.ui.view">
+        <field name="name">res.partner.credit.tab</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account_financial_risk.res_partner_view_risk"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='financial_risk']" position="inside">
+                <group string="Credit Control Policy" name="credit_policy_group">
+                    <field name="credit_policy_id"/>
+                    <field name="credit_hold"/>
+                </group>
+                <group string="Payment Behavior Score" name="payment_score_group">
+                    <field name="payment_score" widget="gauge"
+                           options="{'max_field': 'credit_limit', 'label': 'Score'}"/>
+                    <field name="risk_category"/>
+                </group>
+                <group string="Credit Exposure" name="credit_exposure_group">
+                    <field name="pending_so_amount"/>
+                    <field name="total_credit_exposure"/>
+                </group>
+                <group string="Aging Analysis (Overdue)" name="aging_analysis_group">
+                    <field name="aging_0_30"/>
+                    <field name="aging_31_60"/>
+                    <field name="aging_61_90"/>
+                    <field name="aging_90_plus"/>
+                    <field name="aging_total_overdue"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ==================== Credit Dashboard: Partner List View ==================== -->
+    <record id="res_partner_credit_dashboard_view_list" model="ir.ui.view">
+        <field name="name">res.partner.credit.dashboard.list</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="credit_hold" optional="hidden" widget="boolean_toggle"/>
+                <field name="credit_limit" optional="hidden"/>
+                <field name="total_credit_exposure" optional="hidden"/>
+                <field name="payment_score" optional="hidden"/>
+                <field name="risk_category" optional="hidden"
+                       widget="badge"
+                       decoration-success="risk_category == 'low'"
+                       decoration-warning="risk_category == 'medium'"
+                       decoration-danger="risk_category in ['high', 'blocked']"/>
+                <field name="aging_total_overdue" optional="hidden"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ==================== Credit Dashboard Action ==================== -->
+    <record id="action_credit_dashboard" model="ir.actions.act_window">
+        <field name="name">Credit Dashboard</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('customer_rank', '>', 0), ('credit_limit', '>', 0)]</field>
+        <field name="context">{'search_default_risk_exception': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No customers with credit limits configured yet
+            </p>
+            <p>
+                Set credit limits on customer partners to see their
+                credit risk status in this dashboard.
+            </p>
+        </field>
+    </record>
+
+    <!-- ==================== Overdue Partners Action ==================== -->
+    <record id="action_overdue_partners" model="ir.actions.act_window">
+        <field name="name">Overdue Payments</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('customer_rank', '>', 0), ('aging_total_overdue', '>', 0)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No customers with overdue payments
+            </p>
+            <p>
+                Customers with overdue invoice balances will appear here
+                for follow-up and collection actions.
+            </p>
+        </field>
+    </record>
+
+</odoo>

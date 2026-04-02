@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== Top-Level Credit Control Menu ==================== -->
+    <menuitem id="menu_sd_credit_control_root"
+              name="Credit Control"
+              parent="account.menu_finance"
+              sequence="25"/>
+
+    <!-- ==================== Credit Dashboard ==================== -->
+    <menuitem id="menu_credit_dashboard"
+              name="Credit Dashboard"
+              parent="menu_sd_credit_control_root"
+              action="action_credit_dashboard"
+              sequence="10"/>
+
+    <!-- ==================== Overdue Payments ==================== -->
+    <menuitem id="menu_overdue_partners"
+              name="Overdue Payments"
+              parent="menu_sd_credit_control_root"
+              action="action_overdue_partners"
+              sequence="20"/>
+
+    <!-- ==================== Configuration Submenu ==================== -->
+    <menuitem id="menu_sd_credit_config"
+              name="Configuration"
+              parent="menu_sd_credit_control_root"
+              sequence="90"/>
+
+    <!-- ==================== Credit Policies ==================== -->
+    <menuitem id="menu_credit_policies"
+              name="Credit Policies"
+              parent="menu_sd_credit_config"
+              action="sd_credit_policy_action"
+              sequence="10"
+              groups="sd_core.group_sd_credit_manager"/>
+
+</odoo>
