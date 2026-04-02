@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hs_code_form" model="ir.ui.view">
+        <field name="name">sd.hs.code.form</field>
+        <field name="model">sd.hs.code</field>
+        <field name="arch" type="xml">
+            <form string="HS Code">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="code" placeholder="e.g. 3304.99.00"/></h1>
+                    </div>
+                    <group>
+                        <group string="Details">
+                            <field name="name"/>
+                            <field name="chapter"/>
+                            <field name="parent_hs_code_id"/>
+                            <field name="product_category_id"/>
+                            <field name="is_active"/>
+                        </group>
+                        <group string="Duty Rates (%)">
+                            <field name="customs_duty_rate"/>
+                            <field name="regulatory_duty_rate"/>
+                            <field name="supplementary_duty_rate"/>
+                            <field name="vat_rate"/>
+                            <field name="advance_tax_rate"/>
+                            <field name="ait_rate"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" colspan="2" placeholder="Additional notes about this HS code..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hs_code_tree" model="ir.ui.view">
+        <field name="name">sd.hs.code.tree</field>
+        <field name="model">sd.hs.code</field>
+        <field name="arch" type="xml">
+            <list string="HS Codes">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="chapter"/>
+                <field name="customs_duty_rate"/>
+                <field name="regulatory_duty_rate"/>
+                <field name="supplementary_duty_rate"/>
+                <field name="vat_rate"/>
+                <field name="advance_tax_rate"/>
+                <field name="ait_rate"/>
+                <field name="is_active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hs_code_search" model="ir.ui.view">
+        <field name="name">sd.hs.code.search</field>
+        <field name="model">sd.hs.code</field>
+        <field name="arch" type="xml">
+            <search string="Search HS Codes">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="chapter"/>
+                <filter name="filter_active" string="Active" domain="[('is_active', '=', True)]"/>
+                <separator/>
+                <filter name="groupby_chapter" string="Chapter" context="{'group_by': 'chapter'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hs_code" model="ir.actions.act_window">
+        <field name="name">HS Codes</field>
+        <field name="res_model">sd.hs.code</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first HS Code with Bangladesh customs duty rates.
+            </p>
+        </field>
+    </record>
+
+</odoo>

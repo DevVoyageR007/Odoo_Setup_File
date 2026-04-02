@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Top-Level Menu: Landing Cost (under LC Management parent) -->
+    <menuitem id="menu_landing_cost_root"
+              name="Landing Cost"
+              parent="sd_lc_management.menu_lc_root"
+              sequence="20"/>
+
+    <menuitem id="menu_landing_cost"
+              name="Landing Costs"
+              parent="menu_landing_cost_root"
+              action="action_landing_cost"
+              sequence="10"/>
+
+    <menuitem id="menu_hs_code"
+              name="HS Codes"
+              parent="menu_landing_cost_root"
+              action="action_hs_code"
+              sequence="20"
+              groups="sd_landing_cost.group_landing_cost_manager"/>
+
+</odoo>

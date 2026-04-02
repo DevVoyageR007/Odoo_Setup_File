@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sd_hs_code_user,sd.hs.code.user,model_sd_hs_code,group_landing_cost_user,1,1,1,0
+access_sd_hs_code_manager,sd.hs.code.manager,model_sd_hs_code,group_landing_cost_manager,1,1,1,1
+access_sd_landing_cost_user,sd.landing.cost.user,model_sd_landing_cost,group_landing_cost_user,1,1,1,0
+access_sd_landing_cost_manager,sd.landing.cost.manager,model_sd_landing_cost,group_landing_cost_manager,1,1,1,1
+access_sd_landing_cost_line_user,sd.landing.cost.line.user,model_sd_landing_cost_line,group_landing_cost_user,1,1,1,0
+access_sd_landing_cost_line_manager,sd.landing.cost.line.manager,model_sd_landing_cost_line,group_landing_cost_manager,1,1,1,1
+access_sd_landing_cost_import_wizard,sd.landing.cost.import.wizard,model_sd_landing_cost_import_wizard,group_landing_cost_user,1,1,1,1
+access_sd_landing_cost_import_wizard_line,sd.landing.cost.import.wizard.line,model_sd_landing_cost_import_wizard_line,group_landing_cost_user,1,1,1,1

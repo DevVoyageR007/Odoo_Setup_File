@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Landing Cost User: can create and manage landing cost sheets -->
+        <record id="group_landing_cost_user" model="res.groups">
+            <field name="name">LC Cost User</field>
+            <field name="privilege_id" ref="sd_core.privilege_sd_lc"/>
+            <field name="implied_ids" eval="[(4, ref('sd_lc_management.group_lc_user'))]"/>
+            <field name="comment">Can create landing cost sheets and calculate duties.</field>
+        </record>
+
+        <!-- Landing Cost Manager: full control including apply to stock -->
+        <record id="group_landing_cost_manager" model="res.groups">
+            <field name="name">LC Cost Manager</field>
+            <field name="privilege_id" ref="sd_core.privilege_sd_lc"/>
+            <field name="implied_ids" eval="[(4, ref('group_landing_cost_user')), (4, ref('sd_lc_management.group_lc_manager'))]"/>
+            <field name="comment">Full landing cost control: confirm, apply to stock, manage HS codes.</field>
+        </record>
+
+        <!-- Record Rules -->
+        <record id="rule_landing_cost_company" model="ir.rule">
+            <field name="name">Landing Cost: company-based visibility</field>
+            <field name="model_id" ref="model_sd_landing_cost"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('group_landing_cost_user'))]"/>
+        </record>
+
+        <record id="rule_hs_code_company" model="ir.rule">
+            <field name="name">HS Code: company-based visibility</field>
+            <field name="model_id" ref="model_sd_hs_code"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('group_landing_cost_user'))]"/>
+        </record>
+
+    </data>
+</odoo>

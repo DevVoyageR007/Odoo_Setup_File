@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- Landing Cost Form View                                    -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <record id="view_landing_cost_form" model="ir.ui.view">
+        <field name="name">sd.landing.cost.form</field>
+        <field name="model">sd.landing.cost</field>
+        <field name="arch" type="xml">
+            <form string="Landing Cost Sheet">
+                <header>
+                    <button name="action_calculate" string="Calculate" type="object"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_confirm" string="Confirm" type="object"
+                            class="oe_highlight" invisible="state != 'calculated'"/>
+                    <button name="action_apply" string="Apply to Stock" type="object"
+                            class="oe_highlight" invisible="state != 'confirmed'"
+                            groups="sd_landing_cost.group_landing_cost_manager"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state in ('applied', 'cancelled')"/>
+                    <button name="action_reset_to_draft" string="Reset to Draft" type="object"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,calculated,confirmed,applied"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+
+                    <!-- LC / Shipment -->
+                    <group>
+                        <group string="LC / Shipment">
+                            <field name="lc_id"/>
+                            <field name="shipment_id" domain="[('lc_master_id', '=', lc_id)]"/>
+                        </group>
+                        <group string="Supplier / Invoice">
+                            <field name="supplier_id"/>
+                            <field name="supplier_invoice_ref"/>
+                            <field name="supplier_invoice_date"/>
+                        </group>
+                    </group>
+
+                    <!-- Currency & Invoice Values -->
+                    <group>
+                        <group string="Currency">
+                            <field name="invoice_currency_id"/>
+                            <field name="exchange_rate"/>
+                            <field name="rate_date"/>
+                        </group>
+                        <group string="Invoice Values">
+                            <field name="fob_value"/>
+                            <field name="freight_value"/>
+                            <field name="insurance_value"/>
+                            <field name="cif_value"/>
+                            <field name="cif_value_bdt"/>
+                        </group>
+                    </group>
+
+                    <!-- Duty Calculation -->
+                    <group string="Bangladesh Customs Duty Calculation">
+                        <group string="Assessable Value &amp; Rates">
+                            <field name="assessable_value"/>
+                            <field name="customs_duty_rate"/>
+                            <field name="regulatory_duty_rate"/>
+                            <field name="supplementary_duty_rate"/>
+                        </group>
+                        <group string="Calculated Duties (BDT)">
+                            <field name="customs_duty"/>
+                            <field name="value_after_cd"/>
+                            <field name="regulatory_duty"/>
+                            <field name="supplementary_duty"/>
+                            <field name="value_after_sd"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Tax Rates">
+                            <field name="import_vat_rate"/>
+                            <field name="advance_tax_rate"/>
+                            <field name="ait_rate"/>
+                        </group>
+                        <group string="Taxes (BDT)">
+                            <field name="import_vat"/>
+                            <field name="advance_tax"/>
+                            <field name="advance_income_tax"/>
+                        </group>
+                    </group>
+
+                    <!-- Other Charges -->
+                    <group string="Other Charges (BDT)">
+                        <group>
+                            <field name="cnf_charges"/>
+                            <field name="port_charges"/>
+                            <field name="transport_charges"/>
+                            <field name="warehouse_charges"/>
+                        </group>
+                        <group>
+                            <field name="bank_charges"/>
+                            <field name="testing_charges"/>
+                            <field name="other_charges"/>
+                            <field name="other_charges_description"
+                                   invisible="other_charges == 0"/>
+                        </group>
+                    </group>
+
+                    <!-- Totals -->
+                    <group>
+                        <group>
+                            <field name="total_duties"/>
+                            <field name="total_charges"/>
+                        </group>
+                        <group>
+                            <field name="total_landing_cost" class="oe_subtotal_footer_separator"/>
+                            <field name="duty_percentage"/>
+                            <field name="allocation_method"/>
+                        </group>
+                    </group>
+
+                    <!-- Product Lines -->
+                    <notebook>
+                        <page string="Product Lines" name="product_lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="hs_code_id"/>
+                                    <field name="description"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id" groups="uom.group_uom"/>
+                                    <field name="weight"/>
+                                    <field name="volume"/>
+                                    <field name="product_unit_cost"/>
+                                    <field name="product_value"/>
+                                    <field name="product_value_bdt"/>
+                                    <field name="allocated_cif" readonly="1"/>
+                                    <field name="allocated_duty" readonly="1"/>
+                                    <field name="allocated_charges" readonly="1"/>
+                                    <field name="total_allocated" readonly="1"/>
+                                    <field name="unit_landing_cost" readonly="1"/>
+                                    <field name="total_unit_cost" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- Landing Cost Tree View                                    -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <record id="view_landing_cost_tree" model="ir.ui.view">
+        <field name="name">sd.landing.cost.tree</field>
+        <field name="model">sd.landing.cost</field>
+        <field name="arch" type="xml">
+            <list string="Landing Costs" decoration-info="state == 'draft'"
+                  decoration-warning="state == 'calculated'"
+                  decoration-success="state in ('confirmed', 'applied')"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="lc_id"/>
+                <field name="supplier_id"/>
+                <field name="invoice_currency_id"/>
+                <field name="cif_value"/>
+                <field name="cif_value_bdt"/>
+                <field name="total_duties"/>
+                <field name="total_charges"/>
+                <field name="total_landing_cost"/>
+                <field name="duty_percentage"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- Landing Cost Search View                                  -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <record id="view_landing_cost_search" model="ir.ui.view">
+        <field name="name">sd.landing.cost.search</field>
+        <field name="model">sd.landing.cost</field>
+        <field name="arch" type="xml">
+            <search string="Search Landing Costs">
+                <field name="name"/>
+                <field name="lc_id"/>
+                <field name="supplier_id"/>
+                <field name="supplier_invoice_ref"/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_calculated" string="Calculated" domain="[('state', '=', 'calculated')]"/>
+                <filter name="filter_confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="filter_applied" string="Applied" domain="[('state', '=', 'applied')]"/>
+                <separator/>
+                <filter name="filter_my" string="My Landing Costs" domain="[('create_uid', '=', uid)]"/>
+                <separator/>
+                <filter name="groupby_state" string="Status" context="{'group_by': 'state'}"/>
+                <filter name="groupby_supplier" string="Supplier" context="{'group_by': 'supplier_id'}"/>
+                <filter name="groupby_lc" string="LC" context="{'group_by': 'lc_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- Landing Cost Action                                       -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <record id="action_landing_cost" model="ir.actions.act_window">
+        <field name="name">Landing Costs</field>
+        <field name="res_model">sd.landing.cost</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_my': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Landing Cost Sheet to calculate import duties.
+            </p>
+        </field>
+    </record>
+
+</odoo>

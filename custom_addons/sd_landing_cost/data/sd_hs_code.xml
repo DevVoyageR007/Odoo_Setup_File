@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Chapter 33: Essential Oils, Cosmetics, Toiletries -->
+        <record id="hs_code_33049900" model="sd.hs.code">
+            <field name="code">3304.99.00</field>
+            <field name="name">Baby Care Products (Diapers, Wipes, Creams)</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">0.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+        <record id="hs_code_33049910" model="sd.hs.code">
+            <field name="code">3304.99.10</field>
+            <field name="name">Skin Care Products</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">0.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+        <record id="hs_code_33049920" model="sd.hs.code">
+            <field name="code">3304.99.20</field>
+            <field name="name">Oral Care Products (Toothpaste, Mouthwash)</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">0.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+        <record id="hs_code_33079000" model="sd.hs.code">
+            <field name="code">3307.90.00</field>
+            <field name="name">Air Fresheners and Deodorants</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">0.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+        <record id="hs_code_33051000" model="sd.hs.code">
+            <field name="code">3305.10.00</field>
+            <field name="name">Hair Care Products (Shampoos, Conditioners)</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">0.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+        <!-- Chapter 40: Rubber Products (Gloves) -->
+        <record id="hs_code_40151900" model="sd.hs.code">
+            <field name="code">4015.19.00</field>
+            <field name="name">Rubber Gloves (Medical/Examination)</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">0.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+        <!-- Chapter 48: Paper Products (Tissues) -->
+        <record id="hs_code_48182000" model="sd.hs.code">
+            <field name="code">4818.20.00</field>
+            <field name="name">Toilet Paper, Tissues, Paper Towels</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">0.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+        <!-- Chapter 39: Plastics (Wet Wipes containers) -->
+        <record id="hs_code_39249000" model="sd.hs.code">
+            <field name="code">3924.90.00</field>
+            <field name="name">Plastic Household Articles</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">0.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+        <!-- Chapter 22: Beverages -->
+        <record id="hs_code_22029900" model="sd.hs.code">
+            <field name="code">2202.99.00</field>
+            <field name="name">Non-Alcoholic Beverages (Juice, Malt)</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">20.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+        <!-- Chapter 63: Textile Products (Adult Diapers/Pads) -->
+        <record id="hs_code_63079000" model="sd.hs.code">
+            <field name="code">6307.90.00</field>
+            <field name="name">Adult Diapers and Incontinence Products</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">0.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+        <!-- Chapter 3923: Plastic Packaging -->
+        <record id="hs_code_39232100" model="sd.hs.code">
+            <field name="code">3923.21.00</field>
+            <field name="name">Plastic Sacks and Bags (PE)</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">0.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+        <!-- Chapter 3401: Soap and Cleaning Products -->
+        <record id="hs_code_34011100" model="sd.hs.code">
+            <field name="code">3401.11.00</field>
+            <field name="name">Soap and Cleaning Products</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">0.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+        <!-- Chapter 6116: Gloves, Mittens -->
+        <record id="hs_code_61161000" model="sd.hs.code">
+            <field name="code">6116.10.00</field>
+            <field name="name">PPE Gloves (Nitrile/Latex - Textile)</field>
+            <field name="customs_duty_rate">25.0</field>
+            <field name="regulatory_duty_rate">3.0</field>
+            <field name="supplementary_duty_rate">0.0</field>
+            <field name="advance_tax_rate">5.0</field>
+            <field name="ait_rate">5.0</field>
+            <field name="vat_rate">15.0</field>
+        </record>
+
+    </data>
+</odoo>
