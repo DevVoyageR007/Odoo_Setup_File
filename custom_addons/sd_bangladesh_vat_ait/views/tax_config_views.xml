@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tax Configuration Form View -->
+    <record id="view_sd_tax_config_form" model="ir.ui.view">
+        <field name="name">sd.tax.config.form</field>
+        <field name="model">sd.tax.config</field>
+        <field name="arch" type="xml">
+            <form string="Tax Configuration">
+                <header>
+                    <button name="action_apply_rates" type="object"
+                            string="Apply Rates to System" class="oe_highlight"
+                            confirm="This will update system-wide tax rates. Continue?"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-archive"
+                                name="toggle_active" type="object">
+                            <field name="active" widget="boolean_button"
+                                   options='{"terminology": "active"}'/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Configuration Name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Company">
+                            <field name="company_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="VAT Rates" name="vat_rates">
+                            <group>
+                                <group string="VAT Configuration">
+                                    <field name="vat_standard_rate"/>
+                                    <field name="vat_zero_rate"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="AIT Rates" name="ait_rates">
+                            <group>
+                                <group string="Goods">
+                                    <field name="ait_goods_with_tin"/>
+                                    <field name="ait_goods_without_tin"/>
+                                </group>
+                                <group string="Services">
+                                    <field name="ait_services_with_tin"/>
+                                    <field name="ait_services_without_tin"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Account Mapping" name="accounts">
+                            <group>
+                                <group string="VAT Accounts">
+                                    <field name="output_vat_account_id"/>
+                                    <field name="input_vat_account_id"/>
+                                </group>
+                                <group string="AIT Accounts">
+                                    <field name="ait_payable_account_id"/>
+                                    <field name="ait_receivable_account_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Sequences" name="sequences">
+                            <group>
+                                <group>
+                                    <field name="mushak_63_sequence_id"/>
+                                    <field name="mushak_64_sequence_id"/>
+                                    <field name="mushak_65_sequence_id"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tax Configuration List View -->
+    <record id="view_sd_tax_config_list" model="ir.ui.view">
+        <field name="name">sd.tax.config.list</field>
+        <field name="model">sd.tax.config</field>
+        <field name="arch" type="xml">
+            <list string="Tax Configurations">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="vat_standard_rate"/>
+                <field name="ait_goods_with_tin"/>
+                <field name="ait_services_with_tin"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Tax Configuration Action -->
+    <record id="action_sd_tax_config" model="ir.actions.act_window">
+        <field name="name">Tax Configuration</field>
+        <field name="res_model">sd.tax.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Tax Configuration
+            </p>
+            <p>
+                Configure Bangladesh VAT and AIT rates, account mappings,
+                and Mushak form sequences.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sd_tax_config_manager,sd.tax.config.manager,model_sd_tax_config,sd_accounting.group_sd_accounting_manager,1,1,1,1
+access_sd_tax_config_user,sd.tax.config.user,model_sd_tax_config,sd_accounting.group_sd_accounting_user,1,0,0,0
+access_sd_mushak_63_manager,sd.mushak.6.3.manager,model_sd_mushak_6_3,sd_accounting.group_sd_accounting_manager,1,1,1,1
+access_sd_mushak_63_user,sd.mushak.6.3.user,model_sd_mushak_6_3,sd_accounting.group_sd_accounting_user,1,0,0,0
+access_sd_mushak_63_line_manager,sd.mushak.6.3.line.manager,model_sd_mushak_6_3_line,sd_accounting.group_sd_accounting_manager,1,1,1,1
+access_sd_mushak_63_line_user,sd.mushak.6.3.line.user,model_sd_mushak_6_3_line,sd_accounting.group_sd_accounting_user,1,0,0,0
+access_sd_mushak_64_manager,sd.mushak.6.4.manager,model_sd_mushak_6_4,sd_accounting.group_sd_accounting_manager,1,1,1,1
+access_sd_mushak_64_user,sd.mushak.6.4.user,model_sd_mushak_6_4,sd_accounting.group_sd_accounting_user,1,0,0,0
+access_sd_mushak_65_manager,sd.mushak.6.5.manager,model_sd_mushak_6_5,sd_accounting.group_sd_accounting_manager,1,1,1,1
+access_sd_mushak_65_user,sd.mushak.6.5.user,model_sd_mushak_6_5,sd_accounting.group_sd_accounting_user,1,0,0,0
+access_sd_mushak_65_line_manager,sd.mushak.6.5.line.manager,model_sd_mushak_6_5_line,sd_accounting.group_sd_accounting_manager,1,1,1,1
+access_sd_mushak_65_line_user,sd.mushak.6.5.line.user,model_sd_mushak_6_5_line,sd_accounting.group_sd_accounting_user,1,0,0,0
+access_sd_ait_deduction_manager,sd.ait.deduction.manager,model_sd_ait_deduction,sd_accounting.group_sd_accounting_manager,1,1,1,1
+access_sd_ait_deduction_user,sd.ait.deduction.user,model_sd_ait_deduction,sd_accounting.group_sd_accounting_user,1,0,0,0

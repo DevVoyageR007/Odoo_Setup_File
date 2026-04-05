@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_ait_deduction_form" model="ir.ui.view">
+        <field name="name">sd.ait.deduction.form</field>
+        <field name="model">sd.ait.deduction</field>
+        <field name="arch" type="xml">
+            <form string="AIT Deduction">
+                <header>
+                    <button name="action_deduct" type="object" string="Confirm Deduction" class="oe_highlight" invisible="state != 'draft'" />
+                    <button name="action_pay_to_nbr" type="object" string="Paid to NBR" class="oe_highlight" invisible="state != 'deducted'" />
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state not in ('deducted', 'paid', 'cancelled')" />
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'deducted')" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,deducted,paid" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Vendor Details">
+                            <field name="vendor_id" />
+                            <field name="vendor_tin" />
+                            <field name="has_tin" />
+                        </group>
+                        <group string="Transaction">
+                            <field name="deduction_date" />
+                            <field name="transaction_type" />
+                            <field name="invoice_id" />
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Amounts">
+                            <field name="base_amount" />
+                            <field name="ait_rate" />
+                            <field name="ait_amount" />
+                            <field name="net_payable" />
+                        </group>
+                        <group>
+                            <field name="company_id" invisible="1" />
+                            <field name="currency_id" invisible="1" />
+                        </group>
+                    </group>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="view_ait_deduction_list" model="ir.ui.view">
+        <field name="name">sd.ait.deduction.list</field>
+        <field name="model">sd.ait.deduction</field>
+        <field name="arch" type="xml">
+            <list string="AIT Deductions">
+                <field name="name" />
+                <field name="deduction_date" />
+                <field name="vendor_id" />
+                <field name="transaction_type" />
+                <field name="has_tin" />
+                <field name="base_amount" />
+                <field name="ait_rate" />
+                <field name="ait_amount" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+    <record id="action_ait_deduction" model="ir.actions.act_window">
+        <field name="name">AIT Deductions</field>
+        <field name="res_model">sd.ait.deduction</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new AIT Deduction
+            </p>
+            <p>
+                Manage Advance Income Tax deductions at source as per
+                Bangladesh Income Tax Act.
+            </p>
+        </field>
+    </record>
+</odoo>

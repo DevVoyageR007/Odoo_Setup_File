@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mushak_63_form" model="ir.ui.view">
+        <field name="name">sd.mushak.6.3.form</field>
+        <field name="model">sd.mushak.6.3</field>
+        <field name="arch" type="xml">
+            <form string="Mushak 6.3 - VAT Challan">
+                <header>
+                    <button name="action_validate" type="object" string="Validate" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_print" type="object" string="Print Challan" class="oe_highlight" invisible="state != 'validated'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state not in ('validated', 'printed', 'cancelled')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'validated')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,validated,printed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="Invoice Details">
+                            <field name="invoice_id"/>
+                            <field name="invoice_date"/>
+                            <field name="invoice_number"/>
+                            <field name="challan_date"/>
+                        </group>
+                        <group string="Customer">
+                            <field name="customer_id"/>
+                            <field name="customer_name"/>
+                            <field name="customer_bin"/>
+                            <field name="customer_address"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Seller">
+                            <field name="seller_name"/>
+                            <field name="seller_bin"/>
+                            <field name="seller_address"/>
+                        </group>
+                        <group string="Company">
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Line Items" name="lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                    <field name="hs_code"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                    <field name="unit_price"/>
+                                    <field name="taxable_value"/>
+                                    <field name="vat_rate"/>
+                                    <field name="vat_amount"/>
+                                    <field name="sd_rate"/>
+                                    <field name="sd_amount"/>
+                                    <field name="total"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_taxable_value" widget="monetary"/>
+                                <field name="total_vat" widget="monetary"/>
+                                <field name="total_sd" widget="monetary"/>
+                                <field name="total_amount" widget="monetary" class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mushak_63_list" model="ir.ui.view">
+        <field name="name">sd.mushak.6.3.list</field>
+        <field name="model">sd.mushak.6.3</field>
+        <field name="arch" type="xml">
+            <list string="Mushak 6.3 - VAT Challans">
+                <field name="name"/>
+                <field name="challan_date"/>
+                <field name="customer_id"/>
+                <field name="invoice_number"/>
+                <field name="total_taxable_value"/>
+                <field name="total_vat"/>
+                <field name="total_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_mushak_63" model="ir.actions.act_window">
+        <field name="name">Mushak 6.3 - VAT Challans</field>
+        <field name="res_model">sd.mushak.6.3</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a new Mushak 6.3 challan</p>
+            <p>Mushak 6.3 is the Sales VAT Challan as per Bangladesh VAT Act 2012.</p>
+        </field>
+    </record>
+</odoo>

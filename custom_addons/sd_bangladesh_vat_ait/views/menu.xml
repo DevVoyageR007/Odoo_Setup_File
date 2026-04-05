@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top-level Menu under Accounting -->
+    <menuitem id="menu_bd_vat_root"
+              name="Bangladesh VAT/AIT"
+              parent="account.menu_finance"
+              sequence="40"/>
+
+    <!-- Mushak Forms Submenu -->
+    <menuitem id="menu_mushak_forms"
+              name="Mushak Forms"
+              parent="menu_bd_vat_root"
+              sequence="10"/>
+
+    <menuitem id="menu_mushak_63"
+              name="Mushak 6.3 - VAT Challan"
+              parent="menu_mushak_forms"
+              action="action_mushak_63"
+              sequence="10"/>
+
+    <menuitem id="menu_mushak_64"
+              name="Mushak 6.4 - VDS"
+              parent="menu_mushak_forms"
+              action="action_mushak_64"
+              sequence="20"/>
+
+    <menuitem id="menu_mushak_65"
+              name="Mushak 6.5 - Credit Note"
+              parent="menu_mushak_forms"
+              action="action_mushak_65"
+              sequence="30"/>
+
+    <!-- AIT Submenu -->
+    <menuitem id="menu_ait_root"
+              name="AIT Deductions"
+              parent="menu_bd_vat_root"
+              sequence="20"/>
+
+    <menuitem id="menu_ait_deduction"
+              name="AIT Deductions"
+              parent="menu_ait_root"
+              action="action_ait_deduction"
+              sequence="10"/>
+
+    <!-- Configuration Submenu -->
+    <menuitem id="menu_bd_vat_config"
+              name="Configuration"
+              parent="menu_bd_vat_root"
+              sequence="90"/>
+
+    <menuitem id="menu_tax_config"
+              name="Tax Configuration"
+              parent="menu_bd_vat_config"
+              action="action_sd_tax_config"
+              sequence="10"/>
+
+    <!-- Reporting Submenu -->
+    <menuitem id="menu_bd_vat_reporting"
+              name="Reports"
+              parent="menu_bd_vat_root"
+              sequence="50"/>
+
+    <menuitem id="menu_vat_summary_report"
+              name="VAT Summary Report"
+              parent="menu_bd_vat_reporting"
+              action="action_vat_summary_wizard"
+              sequence="10"/>
+
+    <menuitem id="menu_ait_summary_report"
+              name="AIT Summary Report"
+              parent="menu_bd_vat_reporting"
+              action="action_ait_summary_wizard"
+              sequence="20"/>
+</odoo>

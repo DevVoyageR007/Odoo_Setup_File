@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="param_mushak_default_vat_rate" model="ir.config_parameter">
+            <field name="key">sd_mushak.default_vat_rate</field>
+            <field name="value">15.0</field>
+        </record>
+        <record id="param_mushak_default_sd_rate" model="ir.config_parameter">
+            <field name="key">sd_mushak.default_sd_rate</field>
+            <field name="value">0.0</field>
+        </record>
+    </data>
+</odoo>

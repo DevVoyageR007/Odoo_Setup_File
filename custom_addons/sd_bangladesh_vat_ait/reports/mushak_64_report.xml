@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_mushak_64_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Mushak 6.4 - VAT Deduction at Source</h2>
+                        <div class="row mt-4 mb-4">
+                            <div class="col-6">
+                                <p><strong>Challan No:</strong> <span t-esc="doc.name"/></p>
+                                <p><strong>Date:</strong> <span t-esc="doc.deduction_date"/></p>
+                                <p><strong>Type:</strong> <span t-esc="doc.transaction_type"/></p>
+                            </div>
+                            <div class="col-6">
+                                <p><strong>Vendor:</strong> <span t-esc="doc.vendor_id.display_name"/></p>
+                                <p><strong>Vendor TIN:</strong> <span t-esc="doc.vendor_tin"/></p>
+                            </div>
+                        </div>
+                        <table class="table table-sm table-bordered">
+                            <tr>
+                                <td>Base Amount</td>
+                                <td class="text-right"><span t-esc="doc.base_amount"/></td>
+                            </tr>
+                            <tr>
+                                <td>VDS Rate</td>
+                                <td class="text-right"><span t-esc="doc.vat_rate"/>%</td>
+                            </tr>
+                            <tr>
+                                <td>VAT Deducted</td>
+                                <td class="text-right"><strong><span t-esc="doc.vat_deducted"/></strong></td>
+                            </tr>
+                            <tr>
+                                <td>Net Payable</td>
+                                <td class="text-right"><strong><span t-esc="doc.net_payable"/></strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_mushak_64" model="ir.actions.report">
+        <field name="name">Mushak 6.4 Report</field>
+        <field name="model">sd.mushak.6.4</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sd_bangladesh_vat_ait.report_mushak_64_document</field>
+        <field name="report_file">sd_bangladesh_vat_ait.report_mushak_64_document</field>
+        <field name="print_report_name">'Mushak 6.4 - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_sd_mushak_6_4"/>
+        <field name="binding_view_types">form</field>
+    </record>
+</odoo>

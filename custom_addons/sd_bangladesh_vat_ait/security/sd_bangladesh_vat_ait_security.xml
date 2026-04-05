@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Record rules for Mushak and AIT models -->
+    <record id="rule_mushak_63_company" model="ir.rule">
+        <field name="name">Mushak 6.3: Company Rule</field>
+        <field name="model_id" ref="model_sd_mushak_6_3"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_mushak_64_company" model="ir.rule">
+        <field name="name">Mushak 6.4: Company Rule</field>
+        <field name="model_id" ref="model_sd_mushak_6_4"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_mushak_65_company" model="ir.rule">
+        <field name="name">Mushak 6.5: Company Rule</field>
+        <field name="model_id" ref="model_sd_mushak_6_5"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_ait_deduction_company" model="ir.rule">
+        <field name="name">AIT Deduction: Company Rule</field>
+        <field name="model_id" ref="model_sd_ait_deduction"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_tax_config_company" model="ir.rule">
+        <field name="name">Tax Config: Company Rule</field>
+        <field name="model_id" ref="model_sd_tax_config"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

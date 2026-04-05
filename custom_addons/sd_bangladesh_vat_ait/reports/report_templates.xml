@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- VAT Summary Report Template -->
+    <template id="report_vat_summary_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center">VAT Summary Report</h2>
+                    <div class="row mt-2 mb-4">
+                        <div class="col-6">
+                            <p><strong>From:</strong> <span t-esc="docs[0].date_from"/></p>
+                            <p><strong>To:</strong> <span t-esc="docs[0].date_to"/></p>
+                        </div>
+                    </div>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Challan No</th>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th class="text-right">Taxable Value</th>
+                                <th class="text-right">VAT</th>
+                                <th class="text-right">SD</th>
+                                <th class="text-right">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="challans" t-as="c">
+                                <tr>
+                                    <td><span t-esc="c.name"/></td>
+                                    <td><span t-esc="c.challan_date"/></td>
+                                    <td><span t-esc="c.customer_id.display_name"/></td>
+                                    <td class="text-right"><span t-esc="c.total_taxable_value"/></td>
+                                    <td class="text-right"><span t-esc="c.total_vat"/></td>
+                                    <td class="text-right"><span t-esc="c.total_sd"/></td>
+                                    <td class="text-right"><span t-esc="c.total_amount"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <tfoot>
+                            <tr class="fw-bold">
+                                <td colspan="3">Total</td>
+                                <td class="text-right"><span t-esc="total_taxable"/></td>
+                                <td class="text-right"><span t-esc="total_vat"/></td>
+                                <td class="text-right"><span t-esc="total_sd"/></td>
+                                <td class="text-right"><span t-esc="total_amount"/></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_vat_summary" model="ir.actions.report">
+        <field name="name">VAT Summary Report</field>
+        <field name="model">sd.vat.summary.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sd_bangladesh_vat_ait.report_vat_summary_document</field>
+        <field name="report_file">sd_bangladesh_vat_ait.report_vat_summary_document</field>
+    </record>
+
+    <!-- AIT Summary Report Template -->
+    <template id="report_ait_summary_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center">AIT Summary Report</h2>
+                    <div class="row mt-2 mb-4">
+                        <div class="col-6">
+                            <p><strong>From:</strong> <span t-esc="docs[0].date_from"/></p>
+                            <p><strong>To:</strong> <span t-esc="docs[0].date_to"/></p>
+                        </div>
+                    </div>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Date</th>
+                                <th>Vendor</th>
+                                <th>Type</th>
+                                <th class="text-right">Base Amount</th>
+                                <th class="text-right">Rate</th>
+                                <th class="text-right">AIT Amount</th>
+                                <th class="text-right">Net Payable</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="deductions" t-as="d">
+                                <tr>
+                                    <td><span t-esc="d.name"/></td>
+                                    <td><span t-esc="d.deduction_date"/></td>
+                                    <td><span t-esc="d.vendor_id.display_name"/></td>
+                                    <td><span t-esc="d.transaction_type"/></td>
+                                    <td class="text-right"><span t-esc="d.base_amount"/></td>
+                                    <td class="text-right"><span t-esc="d.ait_rate"/>%</td>
+                                    <td class="text-right"><span t-esc="d.ait_amount"/></td>
+                                    <td class="text-right"><span t-esc="d.net_payable"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <tfoot>
+                            <tr class="fw-bold">
+                                <td colspan="4">Total</td>
+                                <td class="text-right"><span t-esc="total_base"/></td>
+                                <td/>
+                                <td class="text-right"><span t-esc="total_ait"/></td>
+                                <td class="text-right"><span t-esc="total_net"/></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_ait_summary" model="ir.actions.report">
+        <field name="name">AIT Summary Report</field>
+        <field name="model">sd.ait.summary.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sd_bangladesh_vat_ait.report_ait_summary_document</field>
+        <field name="report_file">sd_bangladesh_vat_ait.report_ait_summary_document</field>
+    </record>
+</odoo>

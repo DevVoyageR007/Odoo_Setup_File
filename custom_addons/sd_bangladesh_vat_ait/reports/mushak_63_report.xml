@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_mushak_63_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Mushak 6.3 - VAT Challan</h2>
+                        <div class="row mt-4 mb-4">
+                            <div class="col-6">
+                                <strong>Challan No:</strong> <span t-field="doc.name"/><br/>
+                                <strong>Date:</strong> <span t-field="doc.challan_date"/><br/>
+                                <strong>Invoice:</strong> <span t-field="doc.invoice_number"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Seller:</strong> <span t-field="doc.seller_name"/><br/>
+                                <strong>Seller BIN:</strong> <span t-field="doc.seller_bin"/><br/>
+                                <strong>Customer:</strong> <span t-field="doc.customer_name"/><br/>
+                                <strong>Customer BIN:</strong> <span t-field="doc.customer_bin"/>
+                            </div>
+                        </div>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>HS Code</th>
+                                    <th class="text-right">Qty</th>
+                                    <th class="text-right">Unit Price</th>
+                                    <th class="text-right">Taxable Value</th>
+                                    <th class="text-right">VAT Rate</th>
+                                    <th class="text-right">VAT Amount</th>
+                                    <th class="text-right">SD Amount</th>
+                                    <th class="text-right">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.line_ids" t-as="line">
+                                    <tr>
+                                        <td><span t-field="line.description"/></td>
+                                        <td><span t-field="line.hs_code"/></td>
+                                        <td class="text-right"><span t-field="line.quantity"/></td>
+                                        <td class="text-right"><span t-field="line.unit_price"/></td>
+                                        <td class="text-right"><span t-field="line.taxable_value" t-options='{"widget": "monetary"}'/></td>
+                                        <td class="text-right"><span t-field="line.vat_rate"/>%</td>
+                                        <td class="text-right"><span t-field="line.vat_amount" t-options='{"widget": "monetary"}'/></td>
+                                        <td class="text-right"><span t-field="line.sd_amount" t-options='{"widget": "monetary"}'/></td>
+                                        <td class="text-right"><span t-field="line.total" t-options='{"widget": "monetary"}'/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot>
+                                <tr class="fw-bold">
+                                    <td colspan="4">Total</td>
+                                    <td class="text-right"><span t-field="doc.total_taxable_value" t-options='{"widget": "monetary"}'/></td>
+                                    <td/>
+                                    <td class="text-right"><span t-field="doc.total_vat" t-options='{"widget": "monetary"}'/></td>
+                                    <td class="text-right"><span t-field="doc.total_sd" t-options='{"widget": "monetary"}'/></td>
+                                    <td class="text-right"><span t-field="doc.total_amount" t-options='{"widget": "monetary"}'/></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_mushak_63" model="ir.actions.report">
+        <field name="name">Mushak 6.3 Report</field>
+        <field name="model">sd.mushak.6.3</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sd_bangladesh_vat_ait.report_mushak_63_document</field>
+        <field name="report_file">sd_bangladesh_vat_ait.report_mushak_63_document</field>
+        <field name="print_report_name">'Mushak 6.3 - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_sd_mushak_6_3"/>
+        <field name="binding_view_types">form</field>
+    </record>
+</odoo>
