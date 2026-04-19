@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sd_stock_quarantine_user,Access sd.stock.quarantine User,model_sd_stock_quarantine,group_sd_multi_warehouse_user,1,0,0,0
+access_sd_stock_quarantine_manager,Access sd.stock.quarantine Manager,model_sd_stock_quarantine,group_sd_multi_warehouse_manager,1,1,1,1
+access_sd_inter_warehouse_transfer_user,Access sd.inter.warehouse.transfer User,model_sd_inter_warehouse_transfer,group_sd_multi_warehouse_user,1,0,0,0
+access_sd_inter_warehouse_transfer_manager,Access sd.inter.warehouse.transfer Manager,model_sd_inter_warehouse_transfer,group_sd_multi_warehouse_manager,1,1,1,1
+access_sd_inter_warehouse_transfer_line_user,Access sd.inter.warehouse.transfer.line User,model_sd_inter_warehouse_transfer_line,group_sd_multi_warehouse_user,1,0,0,0
+access_sd_inter_warehouse_transfer_line_manager,Access sd.inter.warehouse.transfer.line Manager,model_sd_inter_warehouse_transfer_line,group_sd_multi_warehouse_manager,1,1,1,1
+access_sd_stock_alert_user,Access sd.stock.alert User,model_sd_stock_alert,group_sd_multi_warehouse_user,1,0,0,0
+access_sd_stock_alert_manager,Access sd.stock.alert Manager,model_sd_stock_alert,group_sd_multi_warehouse_manager,1,1,1,1
+access_sd_expiry_alert_config_user,Access sd.expiry.alert.config User,model_sd_expiry_alert_config,group_sd_multi_warehouse_user,1,0,0,0
+access_sd_expiry_alert_config_manager,Access sd.expiry.alert.config Manager,model_sd_expiry_alert_config,group_sd_multi_warehouse_manager,1,1,1,1
+access_sd_stock_report_wizard_user,Access sd.stock.report.wizard User,model_sd_stock_report_wizard,group_sd_multi_warehouse_user,1,0,1,0
+access_sd_stock_report_wizard_manager,Access sd.stock.report.wizard Manager,model_sd_stock_report_wizard,group_sd_multi_warehouse_manager,1,1,1,1

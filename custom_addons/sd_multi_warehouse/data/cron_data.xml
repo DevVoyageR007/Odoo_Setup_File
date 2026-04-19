@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Expiry Alert Cron Job -->
+    <record id="cron_sd_check_expiry_alerts" model="ir.cron">
+        <field name="name">SD: Check Expiry Alerts</field>
+        <field name="model_id" ref="model_sd_expiry_alert_config"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_expiry_alerts()</field>
+        <field eval="True" name="active"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+    <!-- Low Stock Alert Cron Job -->
+    <record id="cron_sd_low_stock_alerts" model="ir.cron">
+        <field name="name">SD: Generate Low Stock Alerts</field>
+        <field name="model_id" ref="model_sd_stock_alert"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_generate_low_stock_alerts()</field>
+        <field eval="True" name="active"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+    <!-- Expiry Stock Alert Cron Job -->
+    <record id="cron_sd_expiry_stock_alerts" model="ir.cron">
+        <field name="name">SD: Generate Expiry Stock Alerts</field>
+        <field name="model_id" ref="model_sd_stock_alert"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_generate_expiry_alerts()</field>
+        <field eval="True" name="active"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+</odoo>

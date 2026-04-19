@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Inter-Warehouse Transfer Sequence -->
+    <record id="seq_sd_inter_warehouse_transfer" model="ir.sequence">
+        <field name="name">Inter-Warehouse Transfer</field>
+        <field name="code">sd.inter.warehouse.transfer</field>
+        <field name="prefix">IWT/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <!-- Stock Quarantine Sequence -->
+    <record id="seq_sd_stock_quarantine" model="ir.sequence">
+        <field name="name">Stock Quarantine</field>
+        <field name="code">sd.stock.quarantine</field>
+        <field name="prefix">QTN/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="number_increment">1</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Stock Lot: Inherited Form View - adds batch, quality, and import fields -->
+    <record id="view_stock_lot_form_sd_inherit" model="ir.ui.view">
+        <field name="name">stock.lot.form.sd.inherit</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add batch information and quality fields after the main group -->
+            <xpath expr="//group[@name='main_group']" position="after">
+                <group name="sd_batch_quality_group">
+                    <group string="Batch Information" name="batch_info">
+                        <field name="batch_number"/>
+                        <field name="supplier_lot"/>
+                        <field name="certificate_number"/>
+                        <field name="country_of_origin"/>
+                    </group>
+                    <group string="Quality" name="quality_info">
+                        <field name="quality_status" widget="badge"
+                               decoration-info="quality_status == 'pending'"
+                               decoration-success="quality_status == 'approved'"
+                               decoration-danger="quality_status == 'rejected'"
+                               decoration-warning="quality_status == 'quarantine'"/>
+                    </group>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Stock Lot: Inherit product_expiry dates group - add manufacturing date &amp; computed fields -->
+    <record id="view_stock_lot_form_sd_expiry_inherit" model="ir.ui.view">
+        <field name="name">stock.lot.form.sd.expiry.inherit</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="product_expiry.view_move_form_expiry"/>
+        <field name="arch" type="xml">
+
+            <!-- Add manufacturing date after the first expiration date in dates group -->
+            <xpath expr="//group[@name='expiration_dates']//field[@name='expiration_date']" position="after">
+                <field name="manufacturing_date"/>
+            </xpath>
+
+            <!-- Add computed expiry fields in a new group within the dates section -->
+            <xpath expr="//group[@name='expiration_dates']/group" position="after">
+                <group string="Expiry Analysis">
+                    <field name="shelf_life_days"/>
+                    <field name="remaining_life_days"/>
+                    <field name="remaining_life_percent" widget="progressbar"/>
+                    <field name="expiry_status" widget="badge"
+                           decoration-success="expiry_status == 'ok'"
+                           decoration-warning="expiry_status == 'near_expiry'"
+                           decoration-danger="expiry_status == 'expired'"
+                           decoration-muted="expiry_status == 'no_expiry'"/>
+                    <field name="days_remaining"/>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

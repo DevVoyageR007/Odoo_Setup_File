@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sd_inter_warehouse_transfer_list" model="ir.ui.view">
+        <field name="name">sd.inter.warehouse.transfer.list</field>
+        <field name="model">sd.inter.warehouse.transfer</field>
+        <field name="arch" type="xml">
+            <list string="Inter-Warehouse Transfers">
+                <field name="name"/>
+                <field name="source_warehouse_id"/>
+                <field name="dest_warehouse_id"/>
+                <field name="scheduled_date"/>
+                <field name="transfer_date"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'confirmed'" decoration-warning="state == 'in_transit'" decoration-primary="state == 'completed'" decoration-danger="state == 'cancelled'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sd_inter_warehouse_transfer_form" model="ir.ui.view">
+        <field name="name">sd.inter.warehouse.transfer.form</field>
+        <field name="model">sd.inter.warehouse.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Inter-Warehouse Transfer">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_start_transit" type="object" string="Start Transit" class="oe_highlight" invisible="state != 'confirmed'"/>
+                    <button name="action_complete" type="object" string="Complete" class="oe_highlight" invisible="state != 'in_transit'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('completed', 'cancelled')"/>
+                    <button name="action_view_pickings" type="object" string="View Pickings" invisible="picking_count == 0"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,in_transit,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="action_view_pickings" icon="fa-truck" type="object">
+                            <field name="picking_count" widget="statinfo" string="Pickings"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="Source">
+                            <field name="source_warehouse_id"/>
+                            <field name="source_location_id"/>
+                        </group>
+                        <group string="Destination">
+                            <field name="dest_warehouse_id"/>
+                            <field name="dest_location_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="scheduled_date"/>
+                            <field name="transfer_date"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Transfer Lines" name="transfer_lines">
+                            <field name="transfer_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="lot_id"/>
+                                    <field name="quantity"/>
+                                    <field name="product_uom_id"/>
+                                    <field name="available_qty"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Add internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sd_inter_warehouse_transfer" model="ir.actions.act_window">
+        <field name="name">Inter-Warehouse Transfers</field>
+        <field name="res_model">sd.inter.warehouse.transfer</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first inter-warehouse transfer</p>
+        </field>
+    </record>
+
+</odoo>

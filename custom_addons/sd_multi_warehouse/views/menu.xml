@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top-Level Menu -->
+    <menuitem
+        id="menu_sd_multi_warehouse_root"
+        name="Multi-Warehouse"
+        parent="stock.menu_stock_root"
+        sequence="5"
+    />
+
+    <!-- Dashboard -->
+    <menuitem
+        id="menu_sd_multi_warehouse_dashboard"
+        name="Dashboard"
+        parent="menu_sd_multi_warehouse_root"
+        sequence="1"
+        action="action_sd_stock_alert_dashboard"
+    />
+
+    <!-- Operations -->
+    <menuitem
+        id="menu_sd_multi_warehouse_operations"
+        name="Operations"
+        parent="menu_sd_multi_warehouse_root"
+        sequence="5"
+    />
+
+    <menuitem
+        id="menu_sd_inter_warehouse_transfer"
+        name="Inter-Warehouse Transfers"
+        parent="menu_sd_multi_warehouse_operations"
+        sequence="1"
+        action="action_sd_inter_warehouse_transfer"
+    />
+
+    <menuitem
+        id="menu_sd_stock_quarantine"
+        name="Quarantine"
+        parent="menu_sd_multi_warehouse_operations"
+        sequence="2"
+        action="action_sd_stock_quarantine"
+    />
+
+    <!-- Alerts -->
+    <menuitem
+        id="menu_sd_multi_warehouse_alerts"
+        name="Alerts"
+        parent="menu_sd_multi_warehouse_root"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_sd_stock_alert"
+        name="Stock Alerts"
+        parent="menu_sd_multi_warehouse_alerts"
+        sequence="1"
+        action="action_sd_stock_alert"
+    />
+
+    <!-- Reports -->
+    <menuitem
+        id="menu_sd_multi_warehouse_reports"
+        name="Reports"
+        parent="menu_sd_multi_warehouse_root"
+        sequence="15"
+    />
+
+    <menuitem
+        id="menu_sd_stock_report_wizard"
+        name="Stock Reports"
+        parent="menu_sd_multi_warehouse_reports"
+        sequence="1"
+        action="action_sd_stock_report_wizard"
+    />
+
+    <!-- Configuration -->
+    <menuitem
+        id="menu_sd_multi_warehouse_config"
+        name="Configuration"
+        parent="menu_sd_multi_warehouse_root"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_sd_expiry_alert_config"
+        name="Expiry Alert Configuration"
+        parent="menu_sd_multi_warehouse_config"
+        sequence="1"
+        action="action_sd_expiry_alert_config"
+    />
+
+    <menuitem
+        id="menu_sd_multi_warehouse_settings"
+        name="Settings"
+        parent="menu_sd_multi_warehouse_config"
+        sequence="10"
+        action="action_sd_multi_warehouse_settings"
+    />
+</odoo>

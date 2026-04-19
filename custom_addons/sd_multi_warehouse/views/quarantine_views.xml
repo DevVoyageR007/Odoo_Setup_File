@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Quarantine: List View -->
+    <record id="view_sd_stock_quarantine_list" model="ir.ui.view">
+        <field name="name">sd.stock.quarantine.list</field>
+        <field name="model">sd.stock.quarantine</field>
+        <field name="arch" type="xml">
+            <list string="Quarantine Orders">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="quantity"/>
+                <field name="source_location_id"/>
+                <field name="quarantine_location_id"/>
+                <field name="quality_status" widget="badge"
+                       decoration-warning="quality_status == 'pending'"
+                       decoration-success="quality_status == 'passed'"
+                       decoration-danger="quality_status == 'failed'"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'in_quarantine'"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'rejected'"
+                       decoration-primary="state == 'returned'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Quarantine: Form View -->
+    <record id="view_sd_stock_quarantine_form" model="ir.ui.view">
+        <field name="name">sd.stock.quarantine.form</field>
+        <field name="model">sd.stock.quarantine</field>
+        <field name="arch" type="xml">
+            <form string="Quarantine">
+                <header>
+                    <button name="action_start_quarantine" type="object" string="Start Quarantine"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve (QC Passed)"
+                            class="oe_highlight" invisible="state != 'in_quarantine'"/>
+                    <button name="action_reject" type="object" string="Reject (QC Failed)"
+                            class="btn-danger" invisible="state != 'in_quarantine'"/>
+                    <button name="action_return_to_stock" type="object" string="Return to Stock"
+                            class="oe_highlight" invisible="state != 'approved'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft', 'in_quarantine')"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_quarantine,approved,returned"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Product Information">
+                            <field name="product_id"/>
+                            <field name="lot_id"/>
+                            <field name="quantity"/>
+                            <field name="product_uom_id"/>
+                        </group>
+                        <group string="Locations">
+                            <field name="source_location_id"/>
+                            <field name="quarantine_location_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Reason">
+                            <field name="reason" placeholder="Reason for quarantine..."/>
+                        </group>
+                        <group string="Quality Inspection">
+                            <field name="quality_status" readonly="state == 'draft'"/>
+                            <field name="quality_inspector_id" readonly="True"/>
+                            <field name="quality_inspection_date" readonly="True"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="quality_notes" placeholder="Quality inspection notes..."/>
+                        </group>
+                        <group groups="base.group_multi_company">
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Quarantine: Search View -->
+    <record id="view_sd_stock_quarantine_search" model="ir.ui.view">
+        <field name="name">sd.stock.quarantine.search</field>
+        <field name="model">sd.stock.quarantine</field>
+        <field name="arch" type="xml">
+            <search string="Search Quarantine">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <separator/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_in_quarantine" string="In Quarantine" domain="[('state', '=', 'in_quarantine')]"/>
+                <filter name="filter_approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="filter_rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <filter name="filter_qc_pending" string="Pending QC" domain="[('quality_status', '=', 'pending')]"/>
+                <filter name="filter_qc_passed" string="QC Passed" domain="[('quality_status', '=', 'passed')]"/>
+                <filter name="filter_qc_failed" string="QC Failed" domain="[('quality_status', '=', 'failed')]"/>
+                <separator/>
+                <filter name="groupby_state" string="Status" context="{'group_by': 'state'}"/>
+                <filter name="groupby_quality" string="Quality" context="{'group_by': 'quality_status'}"/>
+                <filter name="groupby_product" string="Product" context="{'group_by': 'product_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Quarantine: Action -->
+    <record id="action_sd_stock_quarantine" model="ir.actions.act_window">
+        <field name="name">Quarantine</field>
+        <field name="res_model">sd.stock.quarantine</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No quarantine records found
+            </p>
+            <p>Create a quarantine order to move stock to quality inspection.</p>
+        </field>
+    </record>
+
+</odoo>

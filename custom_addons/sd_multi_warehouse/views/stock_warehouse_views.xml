@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Stock Warehouse: Inherited Form View -->
+    <record id="view_warehouse_form_inherit" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.inherit.sd.multi.warehouse</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='warehouse_config']" position="inside">
+                <group string="Smart Distribution Settings">
+                    <field name="is_active_for_sd"/>
+                    <field name="allow_inter_wh_transfer"/>
+                    <field name="low_stock_threshold_global"/>
+                    <field name="near_expiry_days"/>
+                    <field name="responsible_user_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Settings Action -->
+    <record id="action_sd_multi_warehouse_settings" model="ir.actions.act_url">
+        <field name="name">Multi-Warehouse Settings</field>
+        <field name="url">/web#action=base_setup.action_general_configuration&amp;view_type=form</field>
+        <field name="target">self</field>
+    </record>
+
+</odoo>

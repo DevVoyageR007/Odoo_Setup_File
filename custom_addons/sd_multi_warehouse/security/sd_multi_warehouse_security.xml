@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    Smart Distribution - Multi-Warehouse Security Configuration
+    NOTE: Odoo 19 uses privilege_id instead of category_id for res.groups
+    -->
+
+    <!-- Security Categories -->
+    <record id="module_category_sd_multi_warehouse" model="ir.module.category">
+        <field name="name">Multi-Warehouse</field>
+        <field name="description">Multi-Warehouse Inventory Management</field>
+        <field name="sequence">35</field>
+        <field name="parent_id" ref="sd_core.module_category_sd_inventory"/>
+    </record>
+
+    <!-- Privileges (Odoo 19) -->
+    <record id="privilege_sd_multi_warehouse" model="res.groups.privilege">
+        <field name="name">Multi-Warehouse</field>
+        <field name="category_id" ref="module_category_sd_multi_warehouse"/>
+        <field name="sequence">35</field>
+    </record>
+
+    <!-- Security Groups -->
+    <record id="group_sd_multi_warehouse_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="privilege_id" ref="privilege_sd_multi_warehouse"/>
+        <field name="comment">Basic multi-warehouse access</field>
+        <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+
+    <record id="group_sd_multi_warehouse_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="privilege_sd_multi_warehouse"/>
+        <field name="comment">Full multi-warehouse management access</field>
+        <field name="implied_ids" eval="[(4, ref('group_sd_multi_warehouse_user'))]"/>
+    </record>
+
+    <!-- Record Rules -->
+    <record id="rule_sd_stock_quarantine_company" model="ir.rule">
+        <field name="name">Quarantine: Company Rule</field>
+        <field name="model_id" ref="model_sd_stock_quarantine"/>
+        <field name="domain_force">[('company_id', '=', company_id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_sd_inter_warehouse_transfer_company" model="ir.rule">
+        <field name="name">Inter-Warehouse Transfer: Company Rule</field>
+        <field name="model_id" ref="model_sd_inter_warehouse_transfer"/>
+        <field name="domain_force">[('company_id', '=', company_id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_sd_stock_alert_company" model="ir.rule">
+        <field name="name">Stock Alert: Company Rule</field>
+        <field name="model_id" ref="model_sd_stock_alert"/>
+        <field name="domain_force">[('company_id', '=', company_id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+</odoo>

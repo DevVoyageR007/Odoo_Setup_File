@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Stock Alert: List View -->
+    <record id="view_sd_stock_alert_list" model="ir.ui.view">
+        <field name="name">sd.stock.alert.list</field>
+        <field name="model">sd.stock.alert</field>
+        <field name="arch" type="xml">
+            <list string="Stock Alerts" decoration-danger="severity == 'critical'"
+                  decoration-warning="severity == 'warning'"
+                  decoration-info="severity == 'info'"
+                  default_order="create_date desc">
+                <field name="name"/>
+                <field name="alert_type" widget="badge"
+                       decoration-info="alert_type == 'low_stock'"
+                       decoration-warning="alert_type == 'near_expiry'"
+                       decoration-danger="alert_type == 'expired'"
+                       decoration-success="alert_type == 'overstock'"/>
+                <field name="severity" widget="badge"
+                       decoration-info="severity == 'info'"
+                       decoration-warning="severity == 'warning'"
+                       decoration-danger="severity == 'critical'"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="warehouse_id"/>
+                <field name="quantity"/>
+                <field name="days_remaining"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'resolved'"
+                       decoration-info="state == 'active'"
+                       decoration-warning="state == 'acknowledged'"
+                       decoration-muted="state == 'dismissed'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Stock Alert: Form View -->
+    <record id="view_sd_stock_alert_form" model="ir.ui.view">
+        <field name="name">sd.stock.alert.form</field>
+        <field name="model">sd.stock.alert</field>
+        <field name="arch" type="xml">
+            <form string="Stock Alert">
+                <header>
+                    <button name="action_acknowledge" type="object" string="Acknowledge"
+                            class="oe_highlight" invisible="state != 'active'"/>
+                    <button name="action_resolve" type="object" string="Resolve"
+                            class="oe_highlight" invisible="state not in ('active', 'acknowledged')"/>
+                    <button name="action_dismiss" type="object" string="Dismiss"
+                            invisible="state not in ('active', 'acknowledged')"/>
+                    <button name="action_view_stock" type="object" string="View Stock"
+                            class="btn-secondary"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="active,acknowledged,resolved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Alert Details">
+                            <field name="alert_type"/>
+                            <field name="severity"/>
+                            <field name="product_id"/>
+                            <field name="lot_id"/>
+                            <field name="warehouse_id"/>
+                            <field name="location_id"/>
+                        </group>
+                        <group string="Quantities">
+                            <field name="quantity"/>
+                            <field name="threshold_qty"/>
+                            <field name="expiry_date"/>
+                            <field name="days_remaining"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Message">
+                            <field name="message" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="user_ids" widget="many2many_tags"/>
+                            <field name="resolution_notes"
+                                   placeholder="Resolution notes..."
+                                   invisible="state not in ('resolved', 'dismissed')"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="html_message" readonly="1"
+                               invisible="not html_message"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Stock Alert: Search View -->
+    <record id="view_sd_stock_alert_search" model="ir.ui.view">
+        <field name="name">sd.stock.alert.search</field>
+        <field name="model">sd.stock.alert</field>
+        <field name="arch" type="xml">
+            <search string="Search Stock Alerts">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="warehouse_id"/>
+                <separator/>
+                <filter name="filter_active" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="filter_acknowledged" string="Acknowledged" domain="[('state', '=', 'acknowledged')]"/>
+                <filter name="filter_resolved" string="Resolved" domain="[('state', '=', 'resolved')]"/>
+                <separator/>
+                <filter name="filter_low_stock" string="Low Stock" domain="[('alert_type', '=', 'low_stock')]"/>
+                <filter name="filter_near_expiry" string="Near Expiry" domain="[('alert_type', '=', 'near_expiry')]"/>
+                <filter name="filter_expired" string="Expired" domain="[('alert_type', '=', 'expired')]"/>
+                <separator/>
+                <filter name="filter_critical" string="Critical" domain="[('severity', '=', 'critical')]"/>
+                <separator/>
+                <filter name="groupby_type" string="Alert Type" context="{'group_by': 'alert_type'}"/>
+                <filter name="groupby_severity" string="Severity" context="{'group_by': 'severity'}"/>
+                <filter name="groupby_state" string="Status" context="{'group_by': 'state'}"/>
+                <filter name="groupby_warehouse" string="Warehouse" context="{'group_by': 'warehouse_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Stock Alert: Action -->
+    <record id="action_sd_stock_alert" model="ir.actions.act_window">
+        <field name="name">Stock Alerts</field>
+        <field name="res_model">sd.stock.alert</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No stock alerts found
+            </p>
+            <p>Stock alerts are generated automatically for low stock and expiry events.</p>
+        </field>
+    </record>
+
+    <!-- Stock Alert Dashboard Action (for dashboard menu) -->
+    <record id="action_sd_stock_alert_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard</field>
+        <field name="res_model">sd.stock.alert</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No active alerts
+            </p>
+            <p>All stock levels and expiry dates are within normal parameters.</p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Stock Expiry Report Template -->
+    <template id="report_stock_expiry_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Stock Expiry Report</h2>
+                        <div class="row mt-4 mb-4">
+                            <div class="col-auto">
+                                <strong>Warehouse:</strong>
+                                <span t-field="doc.warehouse_id"/>
+                            </div>
+                            <div class="col-auto">
+                                <strong>Report Date:</strong>
+                                <span t-field="doc.report_date"/>
+                            </div>
+                        </div>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Lot/Serial</th>
+                                    <th>Batch Number</th>
+                                    <th>Expiry Date</th>
+                                    <th>Days Remaining</th>
+                                    <th>Quantity</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="lines" t-value="doc._get_expiry_report_lines()"/>
+                                <t t-foreach="lines" t-as="line">
+                                    <tr t-att-class="'table-danger' if line['is_expired'] else ('table-warning' if line['is_near_expiry'] else '')">
+                                        <td><span t-field="line['product_id']"/></td>
+                                        <td><span t-field="line['lot_name']"/></td>
+                                        <td><span t-field="line['batch_number']"/></td>
+                                        <td><span t-field="line['expiry_date']"/></td>
+                                        <td class="text-end"><span t-field="line['days_remaining']"/></td>
+                                        <td class="text-end"><span t-field="line['quantity']"/></td>
+                                        <td><span t-field="line['location_name']"/></td>
+                                        <td>
+                                            <span t-if="line['is_expired']" class="badge text-bg-danger">Expired</span>
+                                            <span t-elif="line['is_near_expiry']" class="badge text-bg-warning">Near Expiry</span>
+                                            <span t-else="" class="badge text-bg-success">OK</span>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_stock_expiry">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="sd_multi_warehouse.report_stock_expiry_document"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_stock_expiry" model="ir.actions.report">
+        <field name="name">Stock Expiry Report</field>
+        <field name="model">sd.stock.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sd_multi_warehouse.report_stock_expiry</field>
+        <field name="report_file">sd_multi_warehouse.report_stock_expiry</field>
+        <field name="binding_model_id" ref="model_sd_stock_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Warehouse Inventory Summary Report Template -->
+    <template id="report_warehouse_inventory_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Warehouse Inventory Summary</h2>
+                        <div class="row mt-4 mb-4">
+                            <div class="col-auto">
+                                <strong>Warehouse:</strong>
+                                <span t-field="doc.warehouse_id"/>
+                            </div>
+                            <div class="col-auto">
+                                <strong>Report Date:</strong>
+                                <span t-field="doc.report_date"/>
+                            </div>
+                        </div>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Lot/Serial</th>
+                                    <th>Qty On Hand</th>
+                                    <th>Qty Reserved</th>
+                                    <th>Qty Available</th>
+                                    <th>Expiry Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="lines" t-value="doc._get_inventory_summary_lines()"/>
+                                <t t-foreach="lines" t-as="line">
+                                    <tr>
+                                        <td><span t-field="line['product_id']"/></td>
+                                        <td><span t-field="line['category']"/></td>
+                                        <td><span t-field="line['lot_name']"/></td>
+                                        <td class="text-end"><span t-field="line['qty_on_hand']"/></td>
+                                        <td class="text-end"><span t-field="line['qty_reserved']"/></td>
+                                        <td class="text-end"><span t-field="line['qty_available']"/></td>
+                                        <td><span t-field="line['expiry_date']"/></td>
+                                        <td>
+                                            <span t-if="line.get('is_expired')" class="badge text-bg-danger">Expired</span>
+                                            <span t-elif="line.get('is_near_expiry')" class="badge text-bg-warning">Near Expiry</span>
+                                            <span t-else="" class="badge text-bg-success">OK</span>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_warehouse_inventory">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="sd_multi_warehouse.report_warehouse_inventory_document"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_warehouse_inventory" model="ir.actions.report">
+        <field name="name">Warehouse Inventory Summary</field>
+        <field name="model">sd.stock.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sd_multi_warehouse.report_warehouse_inventory</field>
+        <field name="report_file">sd_multi_warehouse.report_warehouse_inventory</field>
+        <field name="binding_model_id" ref="model_sd_stock_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>
