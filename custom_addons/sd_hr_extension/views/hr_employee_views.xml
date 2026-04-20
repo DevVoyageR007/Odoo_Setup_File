@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sd_hr_employee_form_view" model="ir.ui.view">
+        <field name="name">sd.hr.employee.form.view</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="BD Compliance" name="bd_compliance">
+                    <group>
+                        <group string="National IDs">
+                            <field name="nid_number"/>
+                            <field name="tin_number"/>
+                            <field name="passport_number"/>
+                            <field name="passport_expiry"/>
+                        </group>
+                        <group string="Bank Details">
+                            <field name="bank_id"/>
+                            <field name="bank_account_number"/>
+                            <field name="bank_branch"/>
+                            <field name="bank_routing_number"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Emergency Contact">
+                            <field name="emergency_contact_name"/>
+                            <field name="emergency_contact_phone"/>
+                            <field name="emergency_contact_relation"/>
+                        </group>
+                        <group string="Employment Details">
+                            <field name="employee_code"/>
+                            <field name="joining_date"/>
+                            <field name="confirmation_date"/>
+                            <field name="employment_type"/>
+                            <field name="years_of_service"/>
+                            <field name="is_on_probation"/>
+                            <field name="gratuity_eligible"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Provident Fund">
+                            <field name="pf_enrolled"/>
+                            <field name="pf_number" invisible="not pf_enrolled"/>
+                            <field name="pf_joining_date" invisible="not pf_enrolled"/>
+                            <field name="pf_contribution_percent" invisible="not pf_enrolled"/>
+                        </group>
+                        <group string="Loan Summary">
+                            <field name="total_loan_balance"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Documents" name="employee_documents">
+                    <field name="document_ids">
+                        <list editable="bottom">
+                            <field name="name"/>
+                            <field name="document_type"/>
+                            <field name="document_number"/>
+                            <field name="issue_date"/>
+                            <field name="expiry_date"/>
+                            <field name="attachment_id"/>
+                            <field name="notes"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

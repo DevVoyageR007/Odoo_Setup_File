@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="sd_reports_dashboard.ExecutiveDashboard">
+        <div class="container-fluid p-4">
+            <!-- Period Selector -->
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <div class="btn-group" role="group">
+                        <button t-foreach="['today','week','month','quarter','year','fiscal_year']"
+                                t-as="p" t-key="p"
+                                t-att-class="state.period === p ? 'btn btn-primary' : 'btn btn-outline-primary'"
+                                t-on-click="() => this.onPeriodChange(p)">
+                            <t t-esc="p.charAt(0).toUpperCase() + p.slice(1).replace('_', ' ')"/>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading -->
+            <div t-if="state.loading" class="text-center p-5">
+                <i class="fa fa-spinner fa-spin fa-3x"/>
+            </div>
+
+            <!-- KPI Cards -->
+            <div t-else="" t-if="state.data">
+                <!-- Row 1: Sales, Purchases, Inventory -->
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Sales Revenue</h5>
+                                <h3 t-esc="state.data.sales.currency + ' ' + formatNumber(state.data.sales.total)"/>
+                                <span t-att-class="getGrowthClass(state.data.sales.growth)"
+                                      t-esc="formatPercent(state.data.sales.growth)"/>
+                                <small class="d-block text-muted mt-1">
+                                    <t t-esc="state.data.sales.count"/> orders |
+                                    Avg: <t t-esc="state.data.sales.currency"/> <t t-esc="formatNumber(state.data.sales.average)"/>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Purchases</h5>
+                                <h3 t-esc="state.data.purchases.currency + ' ' + formatNumber(state.data.purchases.total)"/>
+                                <small class="d-block text-muted mt-1">
+                                    <t t-esc="state.data.purchases.count"/> orders
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Inventory Value</h5>
+                                <h3 t-esc="state.data.inventory.currency + ' ' + formatNumber(state.data.inventory.total_value)"/>
+                                <small class="d-block text-muted mt-1">
+                                    <t t-esc="state.data.inventory.low_stock_count"/> low stock items
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Receivables, Payables -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Receivables
+                                    <span class="float-end" t-esc="state.data.receivables.currency + ' ' + formatNumber(state.data.receivables.total)"/>
+                                </h5>
+                                <div t-if="state.data.receivables.aging" class="mt-2">
+                                    <small class="d-block">Current: <t t-esc="formatNumber(state.data.receivables.aging.current)"/></small>
+                                    <small class="d-block">1-30 days: <t t-esc="formatNumber(state.data.receivables.aging['1_30'])"/></small>
+                                    <small class="d-block">31-60 days: <t t-esc="formatNumber(state.data.receivables.aging['31_60'])"/></small>
+                                    <small class="d-block">61-90 days: <t t-esc="formatNumber(state.data.receivables.aging['61_90'])"/></small>
+                                    <small class="d-block text-danger">Over 90: <t t-esc="formatNumber(state.data.receivables.aging.over_90)"/></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Payables
+                                    <span class="float-end" t-esc="state.data.payables.currency + ' ' + formatNumber(state.data.payables.total)"/>
+                                </h5>
+                                <small class="d-block mt-2">
+                                    <t t-esc="state.data.payables.count"/> pending bills
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Top Products, Top Customers -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Top Products</h5>
+                                <table class="table table-sm">
+                                    <thead><tr><th>Name</th><th class="text-end">Qty</th><th class="text-end">Revenue</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="state.data.top_products" t-as="p" t-key="p_index">
+                                            <td><t t-esc="p.name"/></td>
+                                            <td class="text-end"><t t-esc="formatNumber(p.qty)"/></td>
+                                            <td class="text-end"><t t-esc="formatNumber(p.revenue)"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Top Customers</h5>
+                                <table class="table table-sm">
+                                    <thead><tr><th>Name</th><th class="text-end">Orders</th><th class="text-end">Revenue</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="state.data.top_customers" t-as="c" t-key="c_index">
+                                            <td><t t-esc="c.name"/></td>
+                                            <td class="text-end"><t t-esc="c.orders"/></td>
+                                            <td class="text-end"><t t-esc="formatNumber(c.revenue)"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

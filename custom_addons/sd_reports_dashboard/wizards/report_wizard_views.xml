@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_report_wizard_form" model="ir.ui.view">
+        <field name="name">sd.report.wizard.form</field>
+        <field name="model">sd.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Report">
+                <group>
+                    <group>
+                        <field name="report_type" widget="radio"/>
+                        <field name="warehouse_id"
+                            invisible="report_type != 'inventory_valuation'"/>
+                    </group>
+                    <group>
+                        <field name="date_from"
+                            invisible="report_type in ('balance_sheet')"/>
+                        <field name="date_to"
+                            invisible="report_type in ('balance_sheet')"/>
+                        <field name="as_of_date"
+                            invisible="report_type != 'balance_sheet'"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate_report" string="Generate PDF"
+                        type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

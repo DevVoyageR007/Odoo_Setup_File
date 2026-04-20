@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sd_mrp_bom_form_view" model="ir.ui.view">
+        <field name="name">sd.mrp.bom.form.view</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_create_new_version"
+                            type="object"
+                            string="New Version"
+                            class="oe_stat_button"
+                            icon="fa-code-branch"/>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="before">
+                <group string="SD Manufacturing">
+                    <group string="BOM Type &amp; Version">
+                        <field name="sd_bom_type"/>
+                        <field name="version"/>
+                        <field name="is_active_version"/>
+                        <field name="previous_version_id"/>
+                    </group>
+                    <group string="Batch &amp; Yield">
+                        <field name="default_batch_size"/>
+                        <field name="min_batch_size"/>
+                        <field name="max_batch_size"/>
+                        <field name="expected_yield_percent"/>
+                        <field name="scrap_percent"/>
+                        <field name="qc_required"/>
+                    </group>
+                </group>
+                <group string="Cost Analysis">
+                    <group>
+                        <field name="standard_cost"/>
+                        <field name="labor_cost_per_unit"/>
+                        <field name="overhead_cost_per_unit"/>
+                        <field name="total_cost_per_unit"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

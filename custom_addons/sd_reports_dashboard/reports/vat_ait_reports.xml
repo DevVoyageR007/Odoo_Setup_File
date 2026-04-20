@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- VAT/AIT reports are provided when sd_bangladesh_vat_ait is installed.
+         This file reserves the report slot for future expansion. -->
+
+</odoo>

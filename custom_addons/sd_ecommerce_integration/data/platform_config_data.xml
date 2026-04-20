@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="param_rokomari_api_url" model="ir.config_parameter">
+        <field name="key">ecommerce.rokomari.api_url</field>
+        <field name="value">https://api.rokomari.com</field>
+    </record>
+
+    <record id="param_othoba_api_url" model="ir.config_parameter">
+        <field name="key">ecommerce.othoba.api_url</field>
+        <field name="value">https://seller.othoba.com</field>
+    </record>
+
+    <record id="param_foodpanda_api_url" model="ir.config_parameter">
+        <field name="key">ecommerce.foodpanda.api_url</field>
+        <field name="value">https://api.foodpanda.com</field>
+    </record>
+
+    <record id="param_chaldal_api_url" model="ir.config_parameter">
+        <field name="key">ecommerce.chaldal.api_url</field>
+        <field name="value">https://vendor.chaldal.com</field>
+    </record>
+
+</odoo>

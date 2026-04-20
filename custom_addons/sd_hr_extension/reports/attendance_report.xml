@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sd_attendance_report_template" model="ir.actions.report">
+        <field name="name">SD Attendance Report</field>
+        <field name="model">sd.hr.attendance.summary</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sd_hr_extension.report_attendance</field>
+        <field name="report_file">sd_hr_extension.report_attendance</field>
+        <field name="print_report_name">'Attendance Report - %s/%s' % (object.month, object.year)</field>
+    </record>
+
+    <template id="report_attendance">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="summary">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Monthly Attendance Report</h2>
+                        <div class="row mt-4 mb-4">
+                            <div class="col-6">
+                                <strong>Employee:</strong> <t t-esc="summary.employee_id.name"/><br/>
+                                <strong>Department:</strong> <t t-esc="summary.employee_id.department_id.name or ''"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Month:</strong> <t t-esc="summary.month"/>/<t t-esc="summary.year"/><br/>
+                                <strong>Working Days:</strong> <t t-esc="summary.working_days"/>
+                            </div>
+                        </div>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th class="text-end">Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Present Days</td><td class="text-end"><t t-esc="summary.present_days"/></td></tr>
+                                <tr><td>Absent Days</td><td class="text-end"><t t-esc="summary.absent_days"/></td></tr>
+                                <tr><td>Half Days</td><td class="text-end"><t t-esc="summary.half_days"/></td></tr>
+                                <tr><td>Leave Days</td><td class="text-end"><t t-esc="summary.leave_days"/></td></tr>
+                                <tr><td>Late Days</td><td class="text-end"><t t-esc="summary.late_days"/></td></tr>
+                                <tr class="fw-bold"><td>Total Actual Hours</td><td class="text-end"><t t-esc="summary.total_actual_hours"/></td></tr>
+                                <tr><td>Total Overtime Hours</td><td class="text-end"><t t-esc="summary.total_overtime_hours"/></td></tr>
+                                <tr><td>Approved Overtime Hours</td><td class="text-end"><t t-esc="summary.approved_overtime_hours"/></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

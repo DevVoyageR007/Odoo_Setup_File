@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sd_ecommerce_channel_form" model="ir.ui.view">
+        <field name="name">sd.ecommerce.channel.form</field>
+        <field name="model">sd.ecommerce.channel</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_test_connection" string="Test Connection"
+                            type="object" class="btn-primary"
+                            invisible="state not in ('draft', 'testing')"/>
+                    <button name="action_activate" string="Activate"
+                            type="object" class="btn-success"
+                            invisible="state != 'testing'"/>
+                    <button name="action_pause" string="Pause"
+                            type="object"
+                            invisible="state != 'active'"/>
+                    <button name="action_resume" string="Resume"
+                            type="object" class="btn-success"
+                            invisible="state != 'paused'"/>
+                    <button name="action_sync_products" string="Sync Products"
+                            type="object" class="btn-secondary"
+                            invisible="state != 'active'"/>
+                    <button name="action_import_orders" string="Import Orders"
+                            type="object" class="btn-secondary"
+                            invisible="state != 'active'"/>
+                    <button name="action_sync_inventory" string="Sync Inventory"
+                            type="object" class="btn-secondary"
+                            invisible="state != 'active'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,testing,active"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Channel Info">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="platform"/>
+                            <field name="api_base_url"/>
+                        </group>
+                        <group string="Defaults">
+                            <field name="default_warehouse_id"/>
+                            <field name="default_pricelist_id"/>
+                            <field name="default_payment_term_id"/>
+                            <field name="default_team_id"/>
+                            <field name="stock_buffer_qty"/>
+                        </group>
+                    </group>
+
+                    <group string="Rokomari.com Settings"
+                           invisible="platform != 'rokomari'">
+                        <field name="api_key" password="True"/>
+                        <field name="rokomari_seller_id"/>
+                    </group>
+
+                    <group string="Othoba.com Settings"
+                           invisible="platform != 'othoba'">
+                        <field name="api_key" password="True"/>
+                        <field name="othoba_seller_token" password="True"/>
+                    </group>
+
+                    <group string="Foodpanda Settings (OAuth 2.0)"
+                           invisible="platform != 'foodpanda'">
+                        <field name="oauth_client_id"/>
+                        <field name="oauth_client_secret" password="True"/>
+                        <field name="foodpanda_vendor_id"/>
+                        <field name="access_token" readonly="1"/>
+                        <field name="token_expiry" readonly="1"/>
+                    </group>
+
+                    <group string="Chaldal.com Settings"
+                           invisible="platform != 'chaldal'">
+                        <field name="api_key" password="True"/>
+                        <field name="chaldal_vendor_id"/>
+                    </group>
+
+                    <group string="Webhook Configuration">
+                        <field name="webhook_secret" password="True"/>
+                        <field name="webhook_url" readonly="1"/>
+                    </group>
+                    <group string="Sync Settings">
+                        <field name="auto_sync_products"/>
+                        <field name="auto_import_orders"/>
+                        <field name="auto_sync_inventory"/>
+                        <field name="sync_interval"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Product Mappings" name="mappings">
+                            <field name="product_mapping_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="platform_sku"/>
+                                    <field name="platform_name"/>
+                                    <field name="platform_category"/>
+                                    <field name="platform_price"/>
+                                    <field name="sync_price"/>
+                                    <field name="sync_stock"/>
+                                    <field name="last_sync"/>
+                                    <field name="sync_status" widget="badge"
+                                           decoration-success="sync_status == 'synced'"
+                                           decoration-warning="sync_status == 'pending'"
+                                           decoration-danger="sync_status == 'error'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Sync Statistics" name="statistics">
+                            <group>
+                                <group>
+                                    <field name="last_product_sync"/>
+                                    <field name="last_order_sync"/>
+                                    <field name="last_inventory_sync"/>
+                                </group>
+                                <group>
+                                    <field name="total_products_synced"/>
+                                    <field name="total_orders_imported"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sd_ecommerce_channel_list" model="ir.ui.view">
+        <field name="name">sd.ecommerce.channel.list</field>
+        <field name="model">sd.ecommerce.channel</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="platform" decoration-info="platform == 'rokomari'"
+                       decoration-success="platform == 'othoba'"
+                       decoration-warning="platform == 'foodpanda'"
+                       decoration-danger="platform == 'chaldal'"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'paused'"
+                       decoration-info="state == 'testing'"/>
+                <field name="total_products_synced"/>
+                <field name="total_orders_imported"/>
+                <field name="last_order_sync"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_sd_ecommerce_channel" model="ir.actions.act_window">
+        <field name="name">E-commerce Channels</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sd.ecommerce.channel</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first e-commerce channel
+            </p>
+            <p>
+                Connect to Rokomari, Othoba, Foodpanda, Chaldal, or your company website.
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sd_ecommerce_channel_user,sd.ecommerce.channel.user,model_sd_ecommerce_channel,group_sd_ecommerce_user,1,0,0,0
+access_sd_ecommerce_channel_manager,sd.ecommerce.channel.manager,model_sd_ecommerce_channel,group_sd_ecommerce_manager,1,1,1,1
+access_sd_ecommerce_product_mapping_user,sd.ecommerce.product.mapping.user,model_sd_ecommerce_product_mapping,group_sd_ecommerce_user,1,0,0,0
+access_sd_ecommerce_product_mapping_manager,sd.ecommerce.product.mapping.manager,model_sd_ecommerce_product_mapping,group_sd_ecommerce_manager,1,1,1,1
+access_sd_ecommerce_sync_log_user,sd.ecommerce.sync.log.user,model_sd_ecommerce_sync_log,group_sd_ecommerce_user,1,0,0,0
+access_sd_ecommerce_sync_log_manager,sd.ecommerce.sync.log.manager,model_sd_ecommerce_sync_log,group_sd_ecommerce_manager,1,1,1,0
+access_sd_ecommerce_product_sync,sd.ecommerce.product.sync,model_sd_ecommerce_product_sync,group_sd_ecommerce_manager,1,1,1,1
+access_sd_ecommerce_order_import,sd.ecommerce.order.import,model_sd_ecommerce_order_import,group_sd_ecommerce_manager,1,1,1,1

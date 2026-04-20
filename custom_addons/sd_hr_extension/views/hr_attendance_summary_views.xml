@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sd_hr_attendance_summary_list_view" model="ir.ui.view">
+        <field name="name">sd.hr.attendance.summary.list.view</field>
+        <field name="model">sd.hr.attendance.summary</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="month"/>
+                <field name="year"/>
+                <field name="working_days"/>
+                <field name="present_days"/>
+                <field name="absent_days"/>
+                <field name="half_days"/>
+                <field name="late_days"/>
+                <field name="total_overtime_hours"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sd_hr_attendance_summary_form_view" model="ir.ui.view">
+        <field name="name">sd.hr.attendance.summary.form.view</field>
+        <field name="model">sd.hr.attendance.summary</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="month"/>
+                            <field name="year"/>
+                        </group>
+                        <group>
+                            <field name="working_days"/>
+                            <field name="present_days"/>
+                            <field name="absent_days"/>
+                            <field name="half_days"/>
+                            <field name="leave_days"/>
+                            <field name="late_days"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Hours Summary">
+                            <field name="total_scheduled_hours"/>
+                            <field name="total_actual_hours"/>
+                            <field name="total_overtime_hours"/>
+                            <field name="approved_overtime_hours"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sd_hr_attendance_summary_action" model="ir.actions.act_window">
+        <field name="name">Attendance Summary</field>
+        <field name="res_model">sd.hr.attendance.summary</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

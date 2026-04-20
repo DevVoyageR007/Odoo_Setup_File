@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_sd_mrp_production_batch" model="ir.sequence">
+        <field name="name">SD Manufacturing Batch</field>
+        <field name="code">sd.mrp.production.batch</field>
+        <field name="prefix">BATCH/%(year)s/</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

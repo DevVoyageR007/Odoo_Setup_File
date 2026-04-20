@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sd_hr_loan_form_view" model="ir.ui.view">
+        <field name="name">sd.hr.loan.form.view</field>
+        <field name="model">sd.hr.loan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight" invisible="state != 'submitted'" groups="sd_core.group_sd_hr_manager"/>
+                    <button name="action_disburse" type="object" string="Disburse" class="oe_highlight" invisible="state != 'approved'" groups="sd_core.group_sd_hr_manager"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'disbursed'" groups="sd_core.group_sd_hr_manager"/>
+                    <button name="action_reject" type="object" string="Reject" class="btn-danger" invisible="state not in ('draft', 'submitted')" groups="sd_core.group_sd_hr_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,disbursed,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Employee">
+                            <field name="employee_id"/>
+                            <field name="department_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Loan Details">
+                            <field name="loan_type"/>
+                            <field name="loan_amount"/>
+                            <field name="interest_rate"/>
+                            <field name="tenure_months"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="EMI">
+                            <field name="emi_amount"/>
+                            <field name="total_payable"/>
+                            <field name="balance"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="request_date"/>
+                            <field name="approval_date"/>
+                            <field name="disbursement_date"/>
+                            <field name="first_emi_date"/>
+                        </group>
+                    </group>
+                    <field name="deduction_ids" invisible="1">
+                        <list>
+                            <field name="deduction_date"/>
+                            <field name="amount"/>
+                            <field name="payslip_id"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sd_hr_loan_list_view" model="ir.ui.view">
+        <field name="name">sd.hr.loan.list.view</field>
+        <field name="model">sd.hr.loan</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="loan_type"/>
+                <field name="loan_amount"/>
+                <field name="emi_amount"/>
+                <field name="balance"/>
+                <field name="state" widget="badge"
+                    decoration-info="state == 'draft'"
+                    decoration-warning="state == 'submitted'"
+                    decoration-success="state in ('approved', 'disbursed')"
+                    decoration-danger="state == 'rejected'"/>
+                <field name="request_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sd_hr_loan_action" model="ir.actions.act_window">
+        <field name="name">Employee Loans</field>
+        <field name="res_model">sd.hr.loan</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+    </record>
+
+</odoo>

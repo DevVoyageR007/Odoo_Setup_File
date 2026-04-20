@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="seq_sd_hr_employee" model="ir.sequence">
+        <field name="name">SD Employee Code</field>
+        <field name="code">sd.hr.employee</field>
+        <field name="prefix">EMP%(y)s</field>
+        <field name="padding">4</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_sd_hr_loan" model="ir.sequence">
+        <field name="name">SD Loan Reference</field>
+        <field name="code">sd.hr.loan</field>
+        <field name="prefix">LN%(y)s</field>
+        <field name="padding">4</field>
+        <field name="number_increment">1</field>
+    </record>
+
+</odoo>

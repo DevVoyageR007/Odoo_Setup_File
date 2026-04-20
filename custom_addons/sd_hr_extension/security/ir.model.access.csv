@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sd_hr_document_officer,sd.hr.document.officer,model_sd_hr_document,sd_core.group_sd_hr_officer,1,1,1,0
+access_sd_hr_document_manager,sd.hr.document.manager,model_sd_hr_document,sd_core.group_sd_hr_manager,1,1,1,1
+access_sd_hr_loan_officer,sd.hr.loan.officer,model_sd_hr_loan,sd_core.group_sd_hr_officer,1,0,1,0
+access_sd_hr_loan_manager,sd.hr.loan.manager,model_sd_hr_loan,sd_core.group_sd_hr_manager,1,1,1,1
+access_sd_hr_loan_deduction_officer,sd.hr.loan.deduction.officer,model_sd_hr_loan_deduction,sd_core.group_sd_hr_officer,1,0,0,0
+access_sd_hr_loan_deduction_manager,sd.hr.loan.deduction.manager,model_sd_hr_loan_deduction,sd_core.group_sd_hr_manager,1,1,1,1
+access_sd_hr_attendance_summary_officer,sd.hr.attendance.summary.officer,model_sd_hr_attendance_summary,sd_core.group_sd_hr_officer,1,0,0,0
+access_sd_hr_attendance_summary_manager,sd.hr.attendance.summary.manager,model_sd_hr_attendance_summary,sd_core.group_sd_hr_manager,1,1,1,1

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_sd_hr_loans"
+        name="Loans"
+        parent="hr.menu_hr_root"
+        action="sd_hr_loan_action"
+        sequence="40"/>
+
+    <menuitem id="menu_sd_hr_attendance_summary"
+        name="Attendance Summary"
+        parent="hr_attendance.menu_hr_attendance_root"
+        action="sd_hr_attendance_summary_action"
+        sequence="30"/>
+
+</odoo>

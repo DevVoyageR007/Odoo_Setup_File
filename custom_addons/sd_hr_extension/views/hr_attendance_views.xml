@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sd_hr_attendance_form_view" model="ir.ui.view">
+        <field name="name">sd.hr.attendance.form.view</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='check_out_group']" position="after">
+                <group string="SD Extensions" colspan="2">
+                    <group>
+                        <field name="attendance_date"/>
+                        <field name="day_of_week"/>
+                        <field name="scheduled_hours"/>
+                        <field name="actual_hours"/>
+                    </group>
+                    <group>
+                        <field name="overtime_hours"/>
+                        <field name="late_hours"/>
+                        <field name="is_late"/>
+                        <field name="is_early_leave"/>
+                        <field name="attendance_status"/>
+                    </group>
+                    <group>
+                        <field name="overtime_approved"/>
+                        <field name="approved_by_id" invisible="not overtime_approved"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sd_hr_attendance_list_view" model="ir.ui.view">
+        <field name="name">sd.hr.attendance.list.view</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='check_out']" position="after">
+                <field name="actual_hours"/>
+                <field name="overtime_hours"/>
+                <field name="is_late"/>
+                <field name="attendance_status" widget="badge"
+                    decoration-success="attendance_status == 'present'"
+                    decoration-warning="attendance_status == 'half_day'"
+                    decoration-danger="attendance_status == 'absent'"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

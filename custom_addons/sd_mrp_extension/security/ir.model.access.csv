@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sd_production_cost_user,sd.production.cost.user,model_sd_production_cost,group_sd_mrp_user,1,1,1,0
+access_sd_production_cost_manager,sd.production.cost.manager,model_sd_production_cost,group_sd_mrp_manager,1,1,1,1
+access_sd_production_qc_check_user,sd.production.qc.check.user,model_sd_production_qc_check,group_sd_mrp_user,1,1,1,0
+access_sd_production_qc_check_manager,sd.production.qc.check.manager,model_sd_production_qc_check,group_sd_mrp_manager,1,1,1,1
+access_sd_production_schedule_user,sd.production.schedule.user,model_sd_production_schedule,group_sd_mrp_user,1,1,1,0
+access_sd_production_schedule_manager,sd.production.schedule.manager,model_sd_production_schedule,group_sd_mrp_manager,1,1,1,1
+access_sd_production_schedule_line_user,sd.production.schedule.line.user,model_sd_production_schedule_line,group_sd_mrp_user,1,1,1,0
+access_sd_production_schedule_line_manager,sd.production.schedule.line.manager,model_sd_production_schedule_line,group_sd_mrp_manager,1,1,1,1
+access_sd_scrap_reason_user,sd.scrap.reason.user,model_sd_scrap_reason,group_sd_mrp_user,1,0,0,0
+access_sd_scrap_reason_manager,sd.scrap.reason.manager,model_sd_scrap_reason,group_sd_mrp_manager,1,1,1,1

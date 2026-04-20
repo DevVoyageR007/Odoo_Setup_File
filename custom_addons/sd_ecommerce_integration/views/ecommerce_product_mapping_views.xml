@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sd_ecommerce_product_mapping_list" model="ir.ui.view">
+        <field name="name">sd.ecommerce.product.mapping.list</field>
+        <field name="model">sd.ecommerce.product.mapping</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="channel_id"/>
+                <field name="platform"/>
+                <field name="product_id"/>
+                <field name="odoo_sku"/>
+                <field name="platform_sku"/>
+                <field name="platform_name"/>
+                <field name="platform_price"/>
+                <field name="odoo_price"/>
+                <field name="odoo_stock"/>
+                <field name="sync_price"/>
+                <field name="sync_stock"/>
+                <field name="sync_status" widget="badge"
+                       decoration-success="sync_status == 'synced'"
+                       decoration-warning="sync_status == 'pending'"
+                       decoration-danger="sync_status == 'error'"/>
+                <field name="last_sync"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_sd_ecommerce_product_mapping" model="ir.actions.act_window">
+        <field name="name">Product Mappings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sd.ecommerce.product.mapping</field>
+        <field name="view_mode">list</field>
+    </record>
+
+</odoo>

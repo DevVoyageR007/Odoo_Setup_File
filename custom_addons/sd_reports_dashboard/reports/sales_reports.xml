@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Sales Summary Report -->
+    <report id="action_sales_summary_report"
+        model="sd.report.wizard"
+        report_type="qweb-pdf"
+        name="sd_reports_dashboard.sales_summary_report"
+        string="Sales Summary Report"
+        print_report_name="'Sales Summary - %s to %s' % (object.date_from or '', object.date_to or '')"/>
+
+    <template id="sales_summary_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Sales Summary Report</h2>
+                        <div class="row mt-4 mb-4">
+                            <div class="col-4"><strong>From:</strong> <span t-esc="date_from"/></div>
+                            <div class="col-4 text-center"><strong>Total Orders:</strong> <span t-esc="total_orders"/></div>
+                            <div class="col-4 text-end"><strong>To:</strong> <span t-esc="date_to"/></div>
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-4 text-center"><h4>Total Revenue</h4><span t-esc="total_revenue"/></div>
+                            <div class="col-4 text-center"><h4>Avg Order Value</h4><span t-esc="average_order"/></div>
+                        </div>
+                        <h5>Top Products</h5>
+                        <table class="table table-sm">
+                            <thead><tr><th>Product</th><th class="text-end">Qty</th><th class="text-end">Revenue</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="top_products" t-as="p" t-key="p_index">
+                                    <td><t t-esc="p['name']"/></td>
+                                    <td class="text-end"><t t-esc="p['qty']"/></td>
+                                    <td class="text-end"><t t-esc="p['revenue']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h5 class="mt-4">Top Customers</h5>
+                        <table class="table table-sm">
+                            <thead><tr><th>Customer</th><th class="text-end">Orders</th><th class="text-end">Revenue</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="top_customers" t-as="c" t-key="c_index">
+                                    <td><t t-esc="c['name']"/></td>
+                                    <td class="text-end"><t t-esc="c['orders']"/></td>
+                                    <td class="text-end"><t t-esc="c['revenue']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

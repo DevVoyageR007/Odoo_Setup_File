@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="email_template_scheduled_report" model="mail.template">
+        <field name="name">SD Scheduled Report</field>
+        <field name="model_id" ref="model_sd_report_config"/>
+        <field name="subject">${object.name} - Report</field>
+        <field name="body_html" type="html">
+        <div style="margin: 0px; padding: 0px; font-size: 13px;">
+            <p>Dear Sir/Madam,</p>
+            <p>Please find attached the scheduled report: <strong>${object.name}</strong>.</p>
+            <p>Report Type: ${dict(object._fields['report_type'].selection).get(object.report_type)}
+            <br/>Frequency: ${dict(object._fields['frequency'].selection).get(object.frequency)}</p>
+            <p>Best regards,<br/>${object.company_id.name}</p>
+        </div>
+        </field>
+        <field name="email_from">${object.company_id.email_formatted | safe}</field>
+        <field name="email_to">${object.recipient_ids.mapped('email') | safe}</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sd_ecommerce_sale_order_list" model="ir.ui.view">
+        <field name="name">sd.ecommerce.sale.order.list</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="ecommerce_channel_id"/>
+                <field name="ecommerce_platform"/>
+                <field name="ecommerce_order_id"/>
+                <field name="partner_id"/>
+                <field name="date_order"/>
+                <field name="amount_total"/>
+                <field name="ecommerce_payment_method"/>
+                <field name="ecommerce_status"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_sd_ecommerce_sale_orders" model="ir.actions.act_window">
+        <field name="name">E-commerce Orders</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_ecommerce_order', '=', True)]</field>
+    </record>
+
+</odoo>
