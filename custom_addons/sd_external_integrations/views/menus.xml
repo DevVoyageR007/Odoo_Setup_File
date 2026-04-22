@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_external_integrations_root" name="Integrations"
+        web_icon="sd_external_integrations,static/description/integration.png"
+        sequence="60"/>
+
+    <menuitem id="menu_external_integrations" name="Overview"
+        parent="menu_external_integrations_root" sequence="5"/>
+
+    <menuitem id="menu_integration_config" name="Configurations"
+        parent="menu_external_integrations_root" sequence="10"
+        action="action_integration_config"/>
+
+    <menuitem id="menu_payment_transactions" name="Payment Transactions"
+        parent="menu_external_integrations_root" sequence="20"
+        action="action_payment_transaction"/>
+
+    <menuitem id="menu_exchange_rates" name="Exchange Rates"
+        parent="menu_external_integrations_root" sequence="30"
+        action="action_exchange_rate"/>
+
+    <menuitem id="menu_sms_logs" name="SMS Logs"
+        parent="menu_external_integrations_root" sequence="40"
+        action="action_sms_log"/>
+
+    <menuitem id="menu_integration_logs" name="API Logs"
+        parent="menu_external_integrations_root" sequence="50"
+        action="action_integration_log"/>
+
+</odoo>

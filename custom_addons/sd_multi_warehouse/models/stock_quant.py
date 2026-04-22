@@ -132,6 +132,20 @@ class StockQuant(models.Model):
         }
 
     @api.model
+    def _get_removal_strategy_order(self, removal_strategy):
+        """Override to implement FEFO (First Expiry First Out) removal strategy.
+
+        When removal_strategy is 'fefo', orders by expiry_date ascending
+        so lots expiring soonest are picked first.
+
+        :param removal_strategy: Name of the removal strategy
+        :returns: SQL order by clause string
+        """
+        if removal_strategy == 'fefo':
+            return 'expiry_date, in_date, id'
+        return super()._get_removal_strategy_order(removal_strategy)
+
+    @api.model
     def get_quants_by_expiry_status(self, warehouse_id=None):
         """
         Get summary of quants grouped by expiry status.

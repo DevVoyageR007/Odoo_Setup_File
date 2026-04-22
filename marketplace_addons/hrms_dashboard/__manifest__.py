@@ -41,6 +41,8 @@
     'data': [
         'security/ir.model.access.csv',
         'report/broadfactor.xml',
+        'report/salary_certificate.xml',
+        'report/kpi_report.xml',
         'views/hr_leave_views.xml',
         'views/hrms_dashboard_menus.xml',
     ],

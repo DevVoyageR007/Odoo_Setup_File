@@ -6,8 +6,11 @@
     <!-- ══════════════════════════════════════════════════════════ -->
     <menuitem id="menu_lc_root"
         name="LC Management"
+        web_icon="sd_lc_management,static/description/menu.png"
         sequence="40"
-        groups="sd_lc_management.group_lc_user"/>
+        groups="sd_lc_management.group_lc_user"
+        
+        />
 
     <!-- ── LC Master ──────────────────────────────────────────────── -->
     <menuitem id="menu_lc_master"

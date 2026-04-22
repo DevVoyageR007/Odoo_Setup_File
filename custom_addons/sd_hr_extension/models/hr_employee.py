@@ -54,10 +54,6 @@ class HrEmployee(models.Model):
     gratuity_eligible = fields.Boolean(
         string='Gratuity Eligible', compute='_compute_gratuity_eligible',
     )
-
-    document_ids = fields.One2many(
-        'sd.hr.document', 'employee_id', string='Documents',
-    )
     loan_ids = fields.One2many(
         'sd.hr.loan', 'employee_id', string='Loans',
     )
@@ -120,26 +116,3 @@ class HrEmployee(models.Model):
                 raise ValidationError(_(
                     'NID number must be 10, 13, or 17 digits.'
                 ))
-
-
-class HrDocument(models.Model):
-    """Employee Documents."""
-    _name = 'sd.hr.document'
-    _description = 'Employee Document'
-
-    employee_id = fields.Many2one(
-        'hr.employee', string='Employee', required=True, ondelete='cascade',
-    )
-    name = fields.Char(string='Document Name', required=True)
-    document_type = fields.Selection([
-        ('nid', 'National ID'),
-        ('passport', 'Passport'),
-        ('certificate', 'Certificate'),
-        ('contract', 'Contract'),
-        ('other', 'Other'),
-    ], string='Document Type', required=True)
-    document_number = fields.Char(string='Document Number')
-    issue_date = fields.Date(string='Issue Date')
-    expiry_date = fields.Date(string='Expiry Date')
-    attachment_id = fields.Many2one('ir.attachment', string='Attachment')
-    notes = fields.Text(string='Notes')

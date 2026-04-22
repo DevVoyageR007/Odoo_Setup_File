@@ -77,6 +77,18 @@ class StockLot(models.Model):
     ], string='Quality Status', default='pending', tracking=True,
         help='Quality inspection status of this lot')
 
+    # Import Information
+    lc_id = fields.Many2one(
+        'sd.lc.master',
+        string='LC Reference',
+        help='Letter of Credit associated with this batch',
+    )
+    landing_cost_id = fields.Many2one(
+        'sd.landing.cost',
+        string='Landing Cost',
+        help='Landing cost calculation for this batch',
+    )
+
     # Traceability
     country_of_origin = fields.Many2one(
         'res.country',

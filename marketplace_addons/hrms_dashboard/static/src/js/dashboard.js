@@ -102,9 +102,9 @@ export class HrDashboard extends Component{
     }
     async render_department_employee() {
         const colors = [
-            '#70cac1', '#659d4e', '#208cc2', '#4d6cb1', '#584999',
-            '#8e559e', '#cf3650', '#f65337', '#fe7139', '#ffa433',
-            '#ffc25b', '#f8e54b'
+            '#3b82f6', '#22c55e', '#8b5cf6', '#f97316', '#06b6d4',
+            '#ec4899', '#14b8a6', '#eab308', '#6366f1', '#ef4444',
+            '#84cc16', '#f43f5e'
         ];
         const data = await this.orm.call('hr.employee', 'get_dept_employee', []);
         if (data) {
@@ -148,16 +148,16 @@ export class HrDashboard extends Component{
     }
     async render_leave_graph() {
         const colors = [
-            '#ffbf00','#70cac1', '#659d4e', '#208cc2', '#4d6cb1', '#584999',
-            '#8e559e', '#cf3650', '#f65337', '#fe7139', '#ffa433',
-            '#ffc25b', '#f8e54b'
+            '#3b82f6', '#22c55e', '#8b5cf6', '#f97316', '#06b6d4',
+            '#ec4899', '#14b8a6', '#eab308', '#6366f1', '#ef4444',
+            '#84cc16', '#f43f5e', '#a855f7'
         ];
         const data = await this.orm.call('hr.employee', 'get_department_leave', []);
         if (data) {
             const fData = data[0];
             const dept = data[1];
             const id = this.leave_graph.el;
-            const barColor = '#ff618a';
+            const barColor = '#3b82f6';
             fData.forEach(function (d) {
                 let total = 0;
                 for (const dpt in dept) {
@@ -235,7 +235,7 @@ export class HrDashboard extends Component{
         }
     }
     async update_join_resign_trends() {
-        const colors = ['#70cac1', '#659d4e', '#208cc2', '#4d6cb1', '#584999', '#8e559e', '#cf3650', '#f65337', '#fe7139', '#ffa433', '#ffc25b', '#f8e54b'];
+        const colors = ['#3b82f6', '#22c55e', '#8b5cf6', '#f97316', '#06b6d4', '#ec4899', '#14b8a6', '#eab308', '#6366f1', '#ef4444', '#84cc16', '#f43f5e'];
         const data = await this.orm.call('hr.employee', 'join_resign_trends', []);
         if (data) {
             const labels = data[0].values.map(d => d.l_month);
@@ -255,8 +255,8 @@ export class HrDashboard extends Component{
                     datasets: datasets
                 },
                 options: {
-                    responsive: false,
-                    maintainAspectRatio: false,
+                    responsive: true,
+                    maintainAspectRatio: true,
                     plugins: {
                         legend: {
                             display: true,
@@ -286,7 +286,7 @@ export class HrDashboard extends Component{
         }
     }
     async update_monthly_attrition() {
-        const colors = ['#70cac1', '#659d4e', '#208cc2', '#4d6cb1', '#584999', '#8e559e', '#cf3650', '#f65337', '#fe7139', '#ffa433', '#ffc25b', '#f8e54b'];
+        const colors = ['#3b82f6', '#22c55e', '#8b5cf6', '#f97316', '#06b6d4', '#ec4899', '#14b8a6', '#eab308', '#6366f1', '#ef4444', '#84cc16', '#f43f5e'];
         const data = await this.orm.call('hr.employee', 'get_attrition_rate', []);
         if (data) {
             const labels = data.map(d => d.month);
@@ -308,8 +308,8 @@ export class HrDashboard extends Component{
                     }]
                 },
                 options: {
-                    responsive: false,
-                    maintainAspectRatio: false,
+                    responsive: true,
+                    maintainAspectRatio: true,
                     plugins: {
                         tooltip: {
                             callbacks: {
@@ -358,8 +358,8 @@ export class HrDashboard extends Component{
                     datasets: [{
                         label: 'Leaves Taken',
                         data: leaveData,
-                        backgroundColor: 'rgba(70, 140, 193, 0.4)',
-                        borderColor: 'rgba(70, 140, 193, 1)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.15)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
                         fill: true,
                         tension: 0.1,
                         pointRadius: 3,
@@ -367,8 +367,8 @@ export class HrDashboard extends Component{
                     }]
                 },
                 options: {
-                    responsive: false,
-                    maintainAspectRatio: false,
+                    responsive: true,
+                    maintainAspectRatio: true,
                     plugins: {
                         tooltip: {
                             callbacks: {
@@ -405,7 +405,7 @@ export class HrDashboard extends Component{
         }
     }
     async render_employee_skill() {
-        const colors = ['#ff6384','#4bc0c0','#ffcd56','#c9cbcf','#36a2eb', '#659d4e', '#4d6cb1', '#584999', '#8e559e', '#cf3650', '#f65337', '#fe7139', '#ffa433', '#ffc25b', '#f8e54b'];
+        const colors = ['#3b82f6', '#22c55e', '#8b5cf6', '#f97316', '#06b6d4', '#ec4899', '#14b8a6', '#eab308', '#6366f1', '#ef4444', '#84cc16', '#f43f5e', '#a855f7', '#0ea5e9', '#d946ef'];
         const data = await this.orm.call('hr.employee', 'get_employee_skill', []);
         if (data) {
             const labels = data.map(d => d.skills);
@@ -455,21 +455,76 @@ export class HrDashboard extends Component{
         }
     }
     // EVENT METHODS
+    open_manual_attendance() {
+        this.action.doAction({
+            name: _t("Manual Attendance"),
+            type: 'ir.actions.act_window',
+            res_model: 'hr.attendance',
+            view_mode: 'tree,form',
+            views: [[false, 'list'], [false, 'form']],
+            domain: [['employee_id', '=', this.state.login_employee.id]],
+            context: {
+                'default_employee_id': this.state.login_employee.id,
+            },
+            target: 'current'
+        });
+    }
+    open_salary_certificate() {
+        this.action.doAction({
+            name: _t("Salary Certificate"),
+            type: 'ir.actions.report',
+            report_type: 'qweb-pdf',
+            report_name: 'hrms_dashboard.report_salary_certificate',
+            report_file: 'hrms_dashboard.report_salary_certificate',
+            context: {
+                'active_model': 'hr.employee',
+                'active_ids': [this.state.login_employee.id],
+            }
+        });
+    }
+    open_attendance_report() {
+        this.action.doAction({
+            name: _t("Attendance Report"),
+            type: 'ir.actions.act_window',
+            res_model: 'sd.hr.attendance.summary',
+            view_mode: 'tree,form',
+            views: [[false, 'list'], [false, 'form']],
+            domain: [['employee_id', '=', this.state.login_employee.id]],
+            target: 'current'
+        });
+    }
+    open_kpi_report() {
+        this.action.doAction({
+            name: _t("KPI Report"),
+            type: 'ir.actions.report',
+            report_type: 'qweb-pdf',
+            report_name: 'hrms_dashboard.report_kpi',
+            report_file: 'hrms_dashboard.report_kpi',
+            context: {
+                'active_model': 'hr.employee',
+                'active_ids': [this.state.login_employee.id],
+            }
+        });
+    }
+    open_delay_early() {
+        this.action.doAction({
+            name: _t("Delay / Early Departure"),
+            type: 'ir.actions.act_window',
+            res_model: 'hr.attendance',
+            view_mode: 'form',
+            views: [[false, 'form']],
+            target: 'new',
+            context: {
+                'default_employee_id': this.state.login_employee.id,
+                'form_view_ref': 'hr_attendance.hr_attendance_view_form',
+            }
+        });
+    }
     add_attendance() {
         this.action.doAction({
             name: _t("Attendances"),
             type: 'ir.actions.act_window',
             res_model: 'hr.attendance',
-            view_mode: 'form',
-            views: [[false, 'form']],
-            target: 'new'
-        });
-    }
-    add_leave() {
-        this.action.doAction({
-            name: _t("Leave Request"),
-            type: 'ir.actions.act_window',
-            res_model: 'hr.leave',
             view_mode: 'form',
             views: [[false, 'form']],
             target: 'new'

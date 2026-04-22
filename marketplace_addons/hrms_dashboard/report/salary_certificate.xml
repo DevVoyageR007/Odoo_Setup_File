@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Salary Certificate Report Template -->
+    <template id="report_salary_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="employee">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: 'Helvetica', Arial, sans-serif; font-size: 12px; color: #333;">
+
+                        <!-- Header -->
+                        <div style="text-align: center; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #1e293b;">
+                            <h2 style="margin: 0 0 4px; font-size: 18px; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: 1px;">Salary Certificate</h2>
+                            <p style="margin: 0; font-size: 11px; color: #6b7280;">Confidential</p>
+                        </div>
+
+                        <!-- Ref & Date -->
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 11px; color: #6b7280;">
+                            <span>Ref: <t t-esc="employee.name"/> / <t t-esc="employee.identification_id or 'N/A'"/></span>
+                            <span>Date: <t t-esc="context_today().strftime('%B %d, %Y')"/></span>
+                        </div>
+
+                        <!-- Body -->
+                        <p style="margin-bottom: 16px; line-height: 1.6;">
+                            This is to certify that <strong t-esc="employee.name"/> ,
+                            holding employee ID <strong t-esc="employee.identification_id or 'N/A'"/> ,
+                            has been employed at
+                            <strong t-esc="employee.company_id.name or 'the company'"/>
+                            since <strong><t t-esc="employee.create_date.strftime('%B %d, %Y') if employee.create_date else 'N/A'"/></strong> .
+                        </p>
+
+                        <!-- Employee Details Table -->
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                            <tr>
+                                <td style="padding: 6px 10px; border: 1px solid #e5e7eb; background: #f9fafb; font-weight: 600; width: 35%;">Department</td>
+                                <td style="padding: 6px 10px; border: 1px solid #e5e7eb;" t-esc="employee.department_id.name or 'N/A'"/>
+                            </tr>
+                            <tr>
+                                <td style="padding: 6px 10px; border: 1px solid #e5e7eb; background: #f9fafb; font-weight: 600;">Job Position</td>
+                                <td style="padding: 6px 10px; border: 1px solid #e5e7eb;" t-esc="employee.job_id.name or 'N/A'"/>
+                            </tr>
+                            <tr>
+                                <td style="padding: 6px 10px; border: 1px solid #e5e7eb; background: #f9fafb; font-weight: 600;">Employment Type</td>
+                                <td style="padding: 6px 10px; border: 1px solid #e5e7eb;">
+                                    <t t-if="employee.contract_id">
+                                        <t t-esc="employee.contract_id.contract_type or 'N/A'"/>
+                                    </t>
+                                    <t t-else="">N/A</t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 6px 10px; border: 1px solid #e5e7eb; background: #f9fafb; font-weight: 600;">Joining Date</td>
+                                <td style="padding: 6px 10px; border: 1px solid #e5e7eb;">
+                                    <t t-if="employee.create_date">
+                                        <t t-esc="employee.create_date.strftime('%B %d, %Y')"/>
+                                    </t>
+                                    <t t-else="">N/A</t>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Compensation Section -->
+                        <p style="margin-bottom: 8px; font-weight: 600; color: #1e293b;">Compensation Details</p>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                            <thead>
+                                <tr>
+                                    <th style="padding: 8px 10px; border: 1px solid #e5e7eb; background: #1e293b; color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;">Component</th>
+                                    <th style="padding: 8px 10px; border: 1px solid #e5e7eb; background: #1e293b; color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; text-align: right;">Amount (Monthly)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="employee.contract_id">
+                                    <tr>
+                                        <td style="padding: 6px 10px; border: 1px solid #e5e7eb;">Basic Salary</td>
+                                        <td style="padding: 6px 10px; border: 1px solid #e5e7eb; text-align: right;">
+                                            <t t-esc="employee.contract_id.wage" t-options='{"widget": "monetary", "display_currency": employee.company_id.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-else="">
+                                    <tr>
+                                        <td style="padding: 6px 10px; border: 1px solid #e5e7eb; color: #9ca3af;" colspan="2">No active contract found</td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Footer Note -->
+                        <p style="line-height: 1.6; margin-bottom: 24px;">
+                            This certificate is issued upon request of the employee for
+                            <span style="border-bottom: 1px dotted #999;">___________________________</span> purposes.
+                            This does not constitute a guarantee or obligation of any kind on behalf of the company.
+                        </p>
+
+                        <!-- Signature Block -->
+                        <div style="display: flex; justify-content: space-between; margin-top: 40px;">
+                            <div style="text-align: center; width: 40%;">
+                                <div style="border-top: 1px solid #333; padding-top: 6px; font-size: 11px;">
+                                    <strong>Employee Signature</strong><br/>
+                                    <span t-esc="employee.name"/>
+                                </div>
+                            </div>
+                            <div style="text-align: center; width: 40%;">
+                                <div style="border-top: 1px solid #333; padding-top: 6px; font-size: 11px;">
+                                    <strong>Authorized Signature</strong><br/>
+                                    HR Department
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Report Action -->
+    <record id="action_report_salary_certificate" model="ir.actions.report">
+        <field name="name">Salary Certificate</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hrms_dashboard.report_salary_certificate</field>
+        <field name="report_file">hrms_dashboard.report_salary_certificate</field>
+        <field name="print_report_name">'Salary Certificate - %s' % (object.name)</field>
+    </record>
+
+</odoo>

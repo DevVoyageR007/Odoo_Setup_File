@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- KPI Report Template -->
+    <template id="report_kpi">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page" style="font-family: 'Helvetica', Arial, sans-serif; font-size: 12px; color: #333;">
+
+                    <!-- Header -->
+                    <div style="text-align: center; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #1e293b;">
+                        <h2 style="margin: 0 0 4px; font-size: 18px; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: 1px;">KPI Report</h2>
+                        <p style="margin: 0; font-size: 11px; color: #6b7280;">
+                            Employee Performance Overview — <t t-esc="context_today().strftime('%B %Y')"/>
+                        </p>
+                    </div>
+
+                    <!-- Employee Info -->
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 20px; padding: 10px 14px; background: #f9fafb; border-radius: 6px; border: 1px solid #e5e7eb;">
+                        <div>
+                            <strong>Employee:</strong> <t t-esc="employee.name"/><br/>
+                            <strong>Department:</strong> <t t-esc="employee.department_id.name or 'N/A'"/><br/>
+                            <strong>Job Position:</strong> <t t-esc="employee.job_id.name or 'N/A'"/>
+                        </div>
+                        <div style="text-align: right;">
+                            <strong>Employee ID:</strong> <t t-esc="employee.identification_id or 'N/A'"/><br/>
+                            <strong>Report Date:</strong> <t t-esc="context_today().strftime('%B %d, %Y')"/>
+                        </div>
+                    </div>
+
+                    <!-- KPI Table -->
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 8px 10px; border: 1px solid #e5e7eb; background: #1e293b; color: #fff; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; text-align: left;">KPI</th>
+                                <th style="padding: 8px 10px; border: 1px solid #e5e7eb; background: #1e293b; color: #fff; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; text-align: center;">Target</th>
+                                <th style="padding: 8px 10px; border: 1px solid #e5e7eb; background: #1e293b; color: #fff; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; text-align: center;">Current</th>
+                                <th style="padding: 8px 10px; border: 1px solid #e5e7eb; background: #1e293b; color: #fff; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; text-align: center;">Progress</th>
+                                <th style="padding: 8px 10px; border: 1px solid #e5e7eb; background: #1e293b; color: #fff; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; text-align: center;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="goals" t-as="goal">
+                                <tr>
+                                    <td style="padding: 6px 10px; border: 1px solid #e5e7eb;">
+                                        <strong t-esc="goal['name']"/><br/>
+                                        <span style="font-size: 10px; color: #9ca3af;" t-esc="goal.get('definition', '')"/>
+                                    </td>
+                                    <td style="padding: 6px 10px; border: 1px solid #e5e7eb; text-align: center;" t-esc="goal.get('target', 'N/A')"/>
+                                    <td style="padding: 6px 10px; border: 1px solid #e5e7eb; text-align: center;" t-esc="goal.get('current', 'N/A')"/>
+                                    <td style="padding: 6px 10px; border: 1px solid #e5e7eb; text-align: center;">
+                                        <t t-if="goal.get('progress')">
+                                            <div style="background: #e5e7eb; border-radius: 4px; overflow: hidden; height: 8px;">
+                                                <div t-attf-style="background: #{goal['progress'] >= 100 ? '#22c55e' : goal['progress'] >= 60 ? '#3b82f6' : '#f97316'}; height: 100%; width: #{min(goal['progress'], 100)}%;"/>
+                                            </div>
+                                            <span style="font-size: 10px;"><t t-esc="int(goal['progress'])"/>%</span>
+                                        </t>
+                                        <t t-else="">—</t>
+                                    </td>
+                                    <td style="padding: 6px 10px; border: 1px solid #e5e7eb; text-align: center;">
+                                        <t t-if="goal.get('progress', 0) >= 100">
+                                            <span style="background: #dcfce7; color: #16a34a; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 600;">Achieved</span>
+                                        </t>
+                                        <t t-elif="goal.get('progress', 0) >= 60">
+                                            <span style="background: #dbeafe; color: #2563eb; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 600;">On Track</span>
+                                        </t>
+                                        <t t-elif="goal.get('progress', 0) > 0">
+                                            <span style="background: #ffedd5; color: #ea580c; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 600;">In Progress</span>
+                                        </t>
+                                        <t t-else="">
+                                            <span style="background: #f3f4f6; color: #6b7280; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 600;">Not Started</span>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </t>
+                            <t t-if="not goals">
+                                <tr>
+                                    <td colspan="5" style="padding: 24px; text-align: center; color: #9ca3af; border: 1px solid #e5e7eb;">
+                                        No KPI goals configured for this employee
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <!-- Summary -->
+                    <t t-if="goals">
+                        <div style="display: flex; gap: 16px; margin-bottom: 24px;">
+                            <div style="flex: 1; padding: 10px 14px; background: #f9fafb; border-radius: 6px; border: 1px solid #e5e7eb; text-align: center;">
+                                <div style="font-size: 10px; color: #9ca3af; text-transform: uppercase; margin-bottom: 4px;">Total Goals</div>
+                                <div style="font-size: 18px; font-weight: 700; color: #1e293b;" t-esc="len(goals)"/>
+                            </div>
+                            <div style="flex: 1; padding: 10px 14px; background: #f9fafb; border-radius: 6px; border: 1px solid #e5e7eb; text-align: center;">
+                                <div style="font-size: 10px; color: #9ca3af; text-transform: uppercase; margin-bottom: 4px;">Achieved</div>
+                                <div style="font-size: 18px; font-weight: 700; color: #16a34a;" t-esc="len([g for g in goals if g.get('progress', 0) >= 100])"/>
+                            </div>
+                            <div style="flex: 1; padding: 10px 14px; background: #f9fafb; border-radius: 6px; border: 1px solid #e5e7eb; text-align: center;">
+                                <div style="font-size: 10px; color: #9ca3af; text-transform: uppercase; margin-bottom: 4px;">Avg Progress</div>
+                                <div style="font-size: 18px; font-weight: 700; color: #3b82f6;" t-esc="int(sum(g.get('progress', 0) for g in goals) / len(goals)) if goals else 0"/>%
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Signature -->
+                    <div style="display: flex; justify-content: space-between; margin-top: 40px;">
+                        <div style="text-align: center; width: 40%;">
+                            <div style="border-top: 1px solid #333; padding-top: 6px; font-size: 11px;">
+                                <strong>Employee</strong><br/>
+                                <span t-esc="employee.name"/>
+                            </div>
+                        </div>
+                        <div style="text-align: center; width: 40%;">
+                            <div style="border-top: 1px solid #333; padding-top: 6px; font-size: 11px;">
+                                <strong>Manager</strong><br/>
+                                <t t-esc="employee.parent_id.name or 'N/A'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Report Action -->
+    <record id="action_report_kpi" model="ir.actions.report">
+        <field name="name">KPI Report</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hrms_dashboard.report_kpi</field>
+        <field name="report_file">hrms_dashboard.report_kpi</field>
+        <field name="print_report_name">'KPI Report - %s' % (object.name)</field>
+    </record>
+
+</odoo>

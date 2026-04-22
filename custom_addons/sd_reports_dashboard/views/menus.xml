@@ -3,7 +3,10 @@
 
     <!-- Top-level Reporting Menu -->
     <menuitem id="menu_sd_reporting_root" name="Reporting"
-        groups="sd_core.group_sd_admin,sd_core.group_sd_accounts_manager" sequence="50"/>
+        web_icon="sd_reports_dashboard,static/description/menu.png"
+        groups="sd_core.group_sd_admin,sd_core.group_sd_accounts_manager" sequence="50"
+        
+        />
 
     <!-- Executive Dashboard -->
     <menuitem id="menu_executive_dashboard" name="Executive Dashboard"
