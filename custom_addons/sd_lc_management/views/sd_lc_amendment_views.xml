@@ -22,7 +22,7 @@
                     </div>
                     <group>
                         <group string="Amendment Details">
-                            <field name="lc_master_id"/>
+                            <field name="lc_master_id" readonly="context.get('default_lc_master_id')"/>
                             <field name="amendment_type"/>
                             <field name="amendment_date"/>
                             <field name="description"/>

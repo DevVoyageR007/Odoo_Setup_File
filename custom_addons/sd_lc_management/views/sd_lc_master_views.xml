@@ -18,14 +18,14 @@
                     <button name="action_pm_approve" string="PM Approve" type="object"
                         class="oe_highlight" invisible="state != 'submitted'"
                         groups="sd_lc_management.group_lc_manager"/>
-                    <!-- Finance Director: FD-level approval -->
+                    <!-- FD Approver: FD-level approval -->
                     <button name="action_fd_approve" string="FD Approve" type="object"
                         class="oe_highlight" invisible="state != 'pm_approved'"
-                        groups="sd_core.group_sd_finance_director"/>
-                    <!-- Administrator: MD-level approval -->
+                        groups="sd_lc_management.group_lc_fd_approver"/>
+                    <!-- MD Approver: MD-level approval -->
                     <button name="action_md_approve" string="MD Approve" type="object"
                         class="oe_highlight" invisible="state != 'fd_approved'"
-                        groups="sd_core.group_sd_admin"/>
+                        groups="sd_lc_management.group_lc_md_approver"/>
                     <!-- LC Manager: Post-approval operations -->
                     <button name="action_bank_submit" string="Submit to Bank" type="object"
                         class="oe_highlight" invisible="state != 'md_approved'"
@@ -51,6 +51,11 @@
                     <button name="action_cancel" string="Cancel" type="object"
                         invisible="state in ('settled', 'closed', 'cancelled')"
                         groups="sd_lc_management.group_lc_manager"/>
+                    <!-- Revolving LC: Reinstatement -->
+                    <button name="action_reinstate_revolving" string="Reinstate"
+                        type="object" class="oe_highlight"
+                        invisible="lc_type != 'revolving' or state not in ('opened', 'accepted')"
+                        groups="sd_lc_management.group_lc_manager"/>
                     <button name="action_reset_to_draft" string="Reset to Draft" type="object"
                         invisible="state != 'cancelled'"
                         groups="sd_lc_management.group_lc_manager"/>
@@ -75,6 +80,11 @@
                         <button class="oe_stat_button" name="action_view_payments"
                             icon="fa-money" type="object">
                             <field name="payment_total" widget="statinfo" string="Payments"/>
+                        </button>
+                        <button class="oe_stat_button" name="action_view_child_lcs"
+                            icon="fa-link" type="object"
+                            invisible="child_lc_count == 0">
+                            <field name="child_lc_count" widget="statinfo" string="Child LCs"/>
                         </button>
                     </div>
 
@@ -112,6 +122,10 @@
                                 invisible="lc_type not in ('usance', 'deferred')"/>
                             <field name="usance_days"
                                 invisible="lc_type not in ('usance', 'deferred')"/>
+                            <field name="grace_days"
+                                invisible="lc_type not in ('usance', 'deferred')"/>
+                            <field name="acceptance_date"
+                                invisible="lc_type != 'deferred'"/>
                         </group>
                     </group>
 
@@ -126,6 +140,36 @@
                             <field name="advising_bank_id"/>
                             <field name="confirming_bank_id"/>
                             <field name="reimbursing_bank_id"/>
+                        </group>
+                    </group>
+
+                    <!-- Revolving LC Details -->
+                    <group string="Revolving Details"
+                        invisible="lc_type != 'revolving'">
+                        <group>
+                            <field name="revolving_type"/>
+                            <field name="revolving_period"/>
+                            <field name="revolving_amount_per_period"/>
+                            <field name="max_revolving_count"/>
+                        </group>
+                        <group>
+                            <field name="current_revolving_number"/>
+                            <field name="total_drawdown_amount"/>
+                            <field name="max_total_exposure"/>
+                            <field name="last_reinstatement_date"/>
+                        </group>
+                    </group>
+
+                    <!-- Back-to-Back LC Details -->
+                    <group string="Back-to-Back Details"
+                        invisible="lc_type != 'back_to_back'">
+                        <group>
+                            <field name="parent_lc_id"/>
+                            <field name="parent_lc_state"/>
+                        </group>
+                        <group>
+                            <field name="total_child_lc_amount"
+                                invisible="child_lc_count == 0"/>
                         </group>
                     </group>
 
@@ -162,6 +206,11 @@
                             <field name="shipment_ids" readonly="state in ('settled', 'closed')"/>
                         </page>
                         <page string="Documents">
+                            <button name="action_generate_document_checklist"
+                                string="Generate Document Checklist"
+                                type="object" class="oe_highlight btn-sm"
+                                invisible="state in ('settled', 'closed')"
+                                groups="sd_lc_management.group_lc_manager"/>
                             <field name="document_ids" readonly="state in ('settled', 'closed')"/>
                         </page>
                         <page string="Bank Charges" groups="sd_lc_management.group_lc_manager">
@@ -243,6 +292,14 @@
                     domain="[('lc_type','=','sight')]"/>
                 <filter name="filter_usance" string="Usance"
                     domain="[('lc_type','=','usance')]"/>
+                <filter name="filter_at_sight" string="At-Sight"
+                    domain="[('lc_type','=','at_sight')]"/>
+                <filter name="filter_deferred" string="Deferred"
+                    domain="[('lc_type','=','deferred')]"/>
+                <filter name="filter_revolving" string="Revolving"
+                    domain="[('lc_type','=','revolving')]"/>
+                <filter name="filter_back_to_back" string="Back-to-Back"
+                    domain="[('lc_type','=','back_to_back')]"/>
                 <separator/>
                 <group>
                     <filter name="groupby_state" string="Status" context="{'group_by': 'state'}"/>

@@ -16,16 +16,39 @@
         </record>
 
         <!-- ════════════════════════════════════════════════════════ -->
-        <!-- LC Manager: Full LC control + configuration              -->
+        <!-- LC Manager: Full LC control + PM approval + configuration-->
         <!-- Everything LC User can do, plus: payments, bank charges, -->
-        <!-- delete records, configuration menu (ports, document types)-->
-        <!-- Also handles PM-level approval.                          -->
+        <!-- delete records, configuration menu, PM-level approval.   -->
         <!-- ════════════════════════════════════════════════════════ -->
         <record id="group_lc_manager" model="res.groups">
-            <field name="name">LC Manager</field>
+            <field name="name">LC Manager / PM Approver</field>
             <field name="privilege_id" ref="sd_core.privilege_sd_lc"/>
             <field name="implied_ids" eval="[(4, ref('group_lc_user')), (4, ref('sd_core.group_sd_lc_admin'))]"/>
             <field name="comment">Full LC management: payments, bank charges, configuration, PM-level approval.</field>
+        </record>
+
+        <!-- ════════════════════════════════════════════════════════ -->
+        <!-- LC FD Approver: Finance Director approval level          -->
+        <!-- Everything LC Manager can do, plus FD-level approval.    -->
+        <!-- Inherits all lower-level permissions.                    -->
+        <!-- ════════════════════════════════════════════════════════ -->
+        <record id="group_lc_fd_approver" model="res.groups">
+            <field name="name">LC FD Approver</field>
+            <field name="privilege_id" ref="sd_core.privilege_sd_lc"/>
+            <field name="implied_ids" eval="[(4, ref('group_lc_manager'))]"/>
+            <field name="comment">Finance Director approval for LCs. Inherits all LC Manager permissions.</field>
+        </record>
+
+        <!-- ════════════════════════════════════════════════════════ -->
+        <!-- LC MD Approver: Managing Director approval level         -->
+        <!-- Everything FD Approver can do, plus MD-level approval.   -->
+        <!-- Inherits all lower-level permissions.                    -->
+        <!-- ════════════════════════════════════════════════════════ -->
+        <record id="group_lc_md_approver" model="res.groups">
+            <field name="name">LC MD Approver</field>
+            <field name="privilege_id" ref="sd_core.privilege_sd_lc"/>
+            <field name="implied_ids" eval="[(4, ref('group_lc_fd_approver'))]"/>
+            <field name="comment">Managing Director approval for LCs. Inherits all FD Approver permissions.</field>
         </record>
 
         <!-- ════════════════════════════════════════════════════════ -->

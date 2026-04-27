@@ -27,7 +27,7 @@
                     </div>
                     <group>
                         <group string="Payment Details">
-                            <field name="lc_master_id"/>
+                            <field name="lc_master_id" readonly="context.get('default_lc_master_id')"/>
                             <field name="payment_type"/>
                             <field name="payment_date"/>
                             <field name="description"/>

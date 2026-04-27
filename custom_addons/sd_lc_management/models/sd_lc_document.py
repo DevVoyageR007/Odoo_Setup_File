@@ -56,6 +56,14 @@ class LcDocument(models.Model):
     )
 
     # ── Attachment ─────────────────────────────────────────────────
+    file = fields.Binary(
+        string='Document File',
+        attachment=True,
+        help='Upload the scanned or digital document file',
+    )
+    filename = fields.Char(
+        string='Filename',
+    )
     attachment_id = fields.Many2one(
         'ir.attachment',
         string='Attachment',

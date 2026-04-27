@@ -13,3 +13,7 @@ access_sd_mushak_65_line_manager,sd.mushak.6.5.line.manager,model_sd_mushak_6_5_
 access_sd_mushak_65_line_user,sd.mushak.6.5.line.user,model_sd_mushak_6_5_line,sd_accounting.group_sd_accounting_user,1,0,0,0
 access_sd_ait_deduction_manager,sd.ait.deduction.manager,model_sd_ait_deduction,sd_accounting.group_sd_accounting_manager,1,1,1,1
 access_sd_ait_deduction_user,sd.ait.deduction.user,model_sd_ait_deduction,sd_accounting.group_sd_accounting_user,1,0,0,0
+access_sd_vat_summary_wizard_manager,sd.vat.summary.wizard.manager,model_sd_vat_summary_wizard,sd_accounting.group_sd_accounting_manager,1,1,1,1
+access_sd_vat_summary_wizard_user,sd.vat.summary.wizard.user,model_sd_vat_summary_wizard,sd_accounting.group_sd_accounting_user,1,0,0,0
+access_sd_ait_summary_wizard_manager,sd.ait.summary.wizard.manager,model_sd_ait_summary_wizard,sd_accounting.group_sd_accounting_manager,1,1,1,1
+access_sd_ait_summary_wizard_user,sd.ait.summary.wizard.user,model_sd_ait_summary_wizard,sd_accounting.group_sd_accounting_user,1,0,0,0

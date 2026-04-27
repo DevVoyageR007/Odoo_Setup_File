@@ -171,10 +171,113 @@ class LcMaster(models.Model):
         readonly=False,
     )
 
-    # ── Terms & Conditions ─────────────────────────────────────────
+    # ── Usance / Deferred ──────────────────────────────────────────
     usance_days = fields.Integer(
         string='Usance Days',
         help='Number of days after B/L date for payment (for usance LCs)',
+    )
+    acceptance_date = fields.Date(
+        string='Acceptance Date',
+        tracking=True,
+        help='Date when the issuing bank accepted the documents',
+    )
+    grace_days = fields.Integer(
+        string='Grace Days',
+        default=0,
+        help='Additional days added to maturity date as grace period',
+    )
+
+    # ── Revolving LC ──────────────────────────────────────────────
+    is_revolving = fields.Boolean(
+        string='Is Revolving',
+        compute='_compute_is_revolving',
+        store=True,
+    )
+    revolving_type = fields.Selection(
+        [
+            ('cumulative', 'Cumulative'),
+            ('non_cumulative', 'Non-Cumulative'),
+        ],
+        string='Revolving Type',
+        help='Cumulative: unused amounts carry forward. '
+        'Non-cumulative: unused amounts are forfeited each period.',
+    )
+    revolving_period = fields.Selection(
+        [
+            ('per_shipment', 'Per Shipment'),
+            ('monthly', 'Monthly'),
+            ('quarterly', 'Quarterly'),
+            ('semi_annual', 'Semi-Annual'),
+            ('annual', 'Annual'),
+        ],
+        string='Revolving Period',
+        default='per_shipment',
+    )
+    max_revolving_count = fields.Integer(
+        string='Max Revolving Count',
+        default=1,
+        help='Maximum number of times the LC can revolve',
+    )
+    current_revolving_number = fields.Integer(
+        string='Current Revolving #',
+        default=0,
+        compute='_compute_revolving_number',
+        store=True,
+    )
+    revolving_amount_per_period = fields.Monetary(
+        string='Amount Per Period',
+        currency_field='currency_id',
+        help='Amount available per revolving period. '
+        'If zero, full LC amount is available each period.',
+    )
+    total_drawdown_amount = fields.Monetary(
+        string='Total Drawdown Amount',
+        currency_field='currency_id',
+        compute='_compute_drawdown_amounts',
+        store=True,
+        help='Total amount drawn across all revolving periods',
+    )
+    max_total_exposure = fields.Monetary(
+        string='Max Total Exposure',
+        currency_field='currency_id',
+        compute='_compute_max_total_exposure',
+        store=True,
+        help='Maximum total amount across all revolutions',
+    )
+    last_reinstatement_date = fields.Date(
+        string='Last Reinstatement Date',
+    )
+
+    # ── Back-to-Back LC ───────────────────────────────────────────
+    is_back_to_back = fields.Boolean(
+        string='Is Back-to-Back',
+        compute='_compute_is_back_to_back',
+        store=True,
+    )
+    parent_lc_id = fields.Many2one(
+        'sd.lc.master',
+        string='Parent LC',
+        tracking=True,
+        help='The original LC against which this back-to-back LC is issued',
+    )
+    child_lc_ids = fields.One2many(
+        'sd.lc.master',
+        'parent_lc_id',
+        string='Child LCs',
+    )
+    child_lc_count = fields.Integer(
+        string='Child LC Count',
+        compute='_compute_child_lc_count',
+    )
+    parent_lc_state = fields.Selection(
+        related='parent_lc_id.state',
+        string='Parent LC Status',
+    )
+    total_child_lc_amount = fields.Monetary(
+        string='Total Child LC Amount',
+        currency_field='currency_id',
+        compute='_compute_total_child_amount',
+        store=True,
     )
     partial_shipment = fields.Selection(
         [
@@ -326,11 +429,16 @@ class LcMaster(models.Model):
     # Compute Methods
     # ══════════════════════════════════════════════════════════════
 
-    @api.depends('lc_amount', 'payment_total')
+    @api.depends('lc_amount', 'payment_total', 'lc_type', 'revolving_type',
+                 'max_revolving_count', 'revolving_amount_per_period',
+                 'total_drawdown_amount')
     def _compute_lc_amount_available(self):
         """Calculate remaining available LC amount after payments."""
         for rec in self:
-            rec.lc_amount_available = rec.lc_amount - rec.payment_total
+            if rec.is_revolving:
+                rec.lc_amount_available = rec._get_revolving_available()
+            else:
+                rec.lc_amount_available = rec.lc_amount - rec.payment_total
 
     @api.depends('lc_amount', 'margin_percentage')
     def _compute_margin_amount(self):
@@ -338,16 +446,31 @@ class LcMaster(models.Model):
         for rec in self:
             rec.margin_amount = rec.lc_amount * (rec.margin_percentage / 100.0)
 
-    @api.depends('issue_date', 'usance_days', 'lc_type')
+    @api.depends('issue_date', 'usance_days', 'lc_type',
+                 'shipment_ids.bl_date', 'acceptance_date', 'grace_days')
     def _compute_maturity_date(self):
-        """Calculate maturity date from issue date plus usance days."""
+        """Calculate maturity date based on LC type.
+
+        Usance: bl_date (from earliest shipment) + usance_days.
+        Deferred: acceptance_date + usance_days.
+        """
         for rec in self:
-            if rec.issue_date and rec.usance_days and rec.lc_type in (
-                'usance', 'deferred'
-            ):
-                rec.maturity_date = rec.issue_date + timedelta(
-                    days=rec.usance_days
-                )
+            if rec.lc_type == 'usance' and rec.usance_days:
+                bl_date = rec._get_earliest_bl_date()
+                base_date = bl_date or rec.issue_date
+                if base_date:
+                    rec.maturity_date = base_date + timedelta(
+                        days=rec.usance_days + rec.grace_days
+                    )
+                else:
+                    rec.maturity_date = False
+            elif rec.lc_type == 'deferred' and rec.usance_days:
+                if rec.acceptance_date:
+                    rec.maturity_date = rec.acceptance_date + timedelta(
+                        days=rec.usance_days + rec.grace_days
+                    )
+                else:
+                    rec.maturity_date = False
             else:
                 rec.maturity_date = False
 
@@ -420,6 +543,66 @@ class LcMaster(models.Model):
                 rec.days_to_expiry = 0
                 rec.is_expiry_warning = False
 
+    @api.depends('lc_type')
+    def _compute_is_revolving(self):
+        for rec in self:
+            rec.is_revolving = rec.lc_type == 'revolving'
+
+    @api.depends('lc_type')
+    def _compute_is_back_to_back(self):
+        for rec in self:
+            rec.is_back_to_back = rec.lc_type == 'back_to_back'
+
+    @api.depends('shipment_ids', 'is_revolving', 'revolving_period',
+                 'issue_date', 'max_revolving_count')
+    def _compute_revolving_number(self):
+        for rec in self:
+            if rec.is_revolving:
+                if rec.revolving_period == 'per_shipment':
+                    rec.current_revolving_number = len(rec.shipment_ids)
+                else:
+                    rec.current_revolving_number = rec._calc_period_count()
+            else:
+                rec.current_revolving_number = 0
+
+    @api.depends('payment_ids', 'payment_ids.state', 'lc_type')
+    def _compute_drawdown_amounts(self):
+        for rec in self:
+            if rec.is_revolving:
+                rec.total_drawdown_amount = sum(
+                    rec.payment_ids.filtered(
+                        lambda p: p.state == 'done'
+                        and p.payment_type == 'settlement'
+                    ).mapped('amount')
+                )
+            else:
+                rec.total_drawdown_amount = 0.0
+
+    @api.depends('lc_amount', 'max_revolving_count',
+                 'revolving_amount_per_period', 'is_revolving')
+    def _compute_max_total_exposure(self):
+        for rec in self:
+            if rec.is_revolving:
+                per_period = rec.revolving_amount_per_period or rec.lc_amount
+                rec.max_total_exposure = per_period * rec.max_revolving_count
+            else:
+                rec.max_total_exposure = 0.0
+
+    @api.depends('parent_lc_id')
+    def _compute_child_lc_count(self):
+        for rec in self:
+            rec.child_lc_count = len(rec.child_lc_ids)
+
+    @api.depends('child_lc_ids', 'child_lc_ids.lc_amount',
+                 'child_lc_ids.state')
+    def _compute_total_child_amount(self):
+        for rec in self:
+            rec.total_child_lc_amount = sum(
+                rec.child_lc_ids.filtered(
+                    lambda c: c.state != 'cancelled'
+                ).mapped('lc_amount')
+            )
+
     # ══════════════════════════════════════════════════════════════
     # CRUD
     # ══════════════════════════════════════════════════════════════
@@ -464,6 +647,75 @@ class LcMaster(models.Model):
                 raise ValidationError(
                     _('Negative tolerance must be between 0 and 100.')
                 )
+
+    @api.constrains('max_revolving_count', 'revolving_amount_per_period',
+                    'lc_type')
+    def _check_revolving_fields(self):
+        """Validate revolving LC fields."""
+        for rec in self:
+            if rec.is_revolving:
+                if rec.max_revolving_count < 1:
+                    raise ValidationError(
+                        _('Max revolving count must be at least 1.')
+                    )
+                if rec.revolving_amount_per_period < 0:
+                    raise ValidationError(
+                        _('Amount per period cannot be negative.')
+                    )
+
+    @api.constrains('parent_lc_id', 'lc_amount', 'lc_type', 'currency_id',
+                    'expiry_date')
+    def _check_back_to_back_constraints(self):
+        """Validate back-to-back LC constraints."""
+        for rec in self:
+            if rec.is_back_to_back and rec.parent_lc_id:
+                parent = rec.parent_lc_id
+                if rec.lc_amount > parent.lc_amount:
+                    raise ValidationError(
+                        _(
+                            'Back-to-Back LC amount cannot exceed '
+                            'parent LC amount (%(parent)s).',
+                            parent=parent.lc_amount,
+                        )
+                    )
+                if rec.currency_id != parent.currency_id:
+                    raise ValidationError(
+                        _(
+                            'Back-to-Back LC currency must match '
+                            'parent LC currency.'
+                        )
+                    )
+                if (rec.expiry_date and parent.expiry_date
+                        and rec.expiry_date > parent.expiry_date):
+                    raise ValidationError(
+                        _(
+                            'Back-to-Back LC expiry must be before '
+                            'parent LC expiry (%(parent)s).',
+                            parent=parent.expiry_date,
+                        )
+                    )
+                if parent.is_back_to_back:
+                    raise ValidationError(
+                        _(
+                            'Cannot create a Back-to-Back LC against '
+                            'another Back-to-Back LC.'
+                        )
+                    )
+                total_children = sum(
+                    parent.child_lc_ids.filtered(
+                        lambda c: c.id != rec.id
+                        and c.state != 'cancelled'
+                    ).mapped('lc_amount')
+                )
+                if total_children + rec.lc_amount > parent.lc_amount:
+                    raise ValidationError(
+                        _(
+                            'Total child LC amounts (%(total)s) would exceed '
+                            'parent LC amount (%(parent)s).',
+                            total=total_children + rec.lc_amount,
+                            parent=parent.lc_amount,
+                        )
+                    )
 
     # ══════════════════════════════════════════════════════════════
     # Workflow Actions
@@ -529,7 +781,15 @@ class LcMaster(models.Model):
     def action_accept(self):
         """Mark LC documents as accepted."""
         self._check_can_transition('accepted')
-        self.write({'state': 'accepted'})
+        for rec in self:
+            vals = {'state': 'accepted'}
+            if not rec.acceptance_date:
+                vals['acceptance_date'] = fields.Date.context_today(rec)
+            if rec.lc_type == 'at_sight':
+                rec._validate_all_docs_verified()
+            if rec.lc_type == 'sight':
+                rec._generate_sight_payment_alert()
+            rec.write(vals)
 
     def action_settle(self):
         """Mark LC as settled (payment completed)."""
@@ -539,7 +799,10 @@ class LcMaster(models.Model):
     def action_close(self):
         """Close the LC."""
         self._check_can_transition('closed')
-        self.write({'state': 'closed'})
+        for rec in self:
+            rec.write({'state': 'closed'})
+            if rec.child_lc_ids:
+                rec.child_lc_ids._notify_parent_closed()
 
     def action_cancel(self):
         """Cancel the LC."""
@@ -547,7 +810,10 @@ class LcMaster(models.Model):
             raise UserError(
                 _('Cannot cancel a settled or closed LC.')
             )
-        self.write({'state': 'cancelled'})
+        for rec in self:
+            rec.write({'state': 'cancelled'})
+            if rec.child_lc_ids:
+                rec.child_lc_ids._notify_parent_cancelled()
 
     def action_reset_to_draft(self):
         """Reset cancelled LC back to draft."""
@@ -644,6 +910,30 @@ class LcMaster(models.Model):
                         fields=', '.join(missing),
                     )
                 )
+            # Type-specific validations
+            if rec.lc_type in ('usance', 'deferred'):
+                if not rec.usance_days or rec.usance_days <= 0:
+                    raise ValidationError(
+                        _('Usance days is required for Usance/Deferred LCs.')
+                    )
+            if rec.is_revolving:
+                if not rec.revolving_type:
+                    raise ValidationError(
+                        _('Revolving type is required for Revolving LCs.')
+                    )
+                if rec.max_revolving_count < 1:
+                    raise ValidationError(
+                        _('Max revolving count must be at least 1.')
+                    )
+            if rec.is_back_to_back:
+                if not rec.parent_lc_id:
+                    raise ValidationError(
+                        _('Parent LC is required for Back-to-Back LCs.')
+                    )
+                if rec.parent_lc_id.state in ('draft', 'cancelled'):
+                    raise ValidationError(
+                        _('Parent LC must be active (not draft or cancelled).')
+                    )
 
     def _get_approval_level(self):
         """Determine required approval level based on LC amount."""
@@ -653,3 +943,194 @@ class LcMaster(models.Model):
         elif self.lc_amount < 50000:
             return 'fd'
         return 'md'
+
+    # ══════════════════════════════════════════════════════════════
+    # Usance / Deferred Helpers
+    # ══════════════════════════════════════════════════════════════
+
+    def _get_earliest_bl_date(self):
+        """Return the earliest B/L date from linked shipments."""
+        self.ensure_one()
+        dates = self.shipment_ids.filtered('bl_date').mapped('bl_date')
+        return min(dates) if dates else False
+
+    # ══════════════════════════════════════════════════════════════
+    # Sight / At-Sight Helpers
+    # ══════════════════════════════════════════════════════════════
+
+    def _generate_sight_payment_alert(self):
+        """Generate immediate payment alert for Sight LC upon acceptance."""
+        self.ensure_one()
+        existing = self.env['sd.lc.alert'].search([
+            ('lc_master_id', '=', self.id),
+            ('alert_type', '=', 'payment_due'),
+            ('is_resolved', '=', False),
+        ], limit=1)
+        if not existing:
+            self.env['sd.lc.alert'].create({
+                'name': 'Payment due for Sight LC %s' % self.name,
+                'lc_master_id': self.id,
+                'alert_type': 'payment_due',
+                'severity': 'critical',
+                'description': (
+                    'Sight LC %s has been accepted. '
+                    'Payment of %s %s is due immediately.'
+                    % (self.name, self.lc_amount, self.currency_id.name)
+                ),
+                'due_date': fields.Date.context_today(self),
+            })
+
+    def _validate_all_docs_verified(self):
+        """Ensure all required documents are verified (for at-sight LCs)."""
+        self.ensure_one()
+        required_docs = self.document_ids.filtered('is_required')
+        if not required_docs:
+            raise ValidationError(
+                _('At-Sight LC requires at least one document in the checklist.')
+            )
+        unverified = required_docs.filtered(
+            lambda d: d.state not in ('verified', 'waived')
+        )
+        if unverified:
+            raise ValidationError(
+                _(
+                    'Cannot accept At-Sight LC: %(count)d required '
+                    'document(s) are not yet verified.',
+                    count=len(unverified),
+                )
+            )
+
+    def action_generate_document_checklist(self):
+        """Auto-generate required document checklist based on LC type."""
+        self.ensure_one()
+        if self.document_ids:
+            raise UserError(
+                _('Document checklist already exists. '
+                  'Remove existing documents first.')
+            )
+        type_doc_map = {
+            'sight': ['BL', 'CI', 'PL', 'CO', 'INS', 'BE'],
+            'at_sight': ['BL', 'CI', 'PL', 'CO', 'INS', 'BE'],
+            'usance': ['BL', 'CI', 'PL', 'CO', 'INS', 'BE'],
+            'deferred': ['BL', 'CI', 'PL', 'CO', 'INS'],
+            'revolving': ['BL', 'CI', 'PL', 'CO', 'INS', 'BE'],
+            'back_to_back': ['BL', 'CI', 'PL', 'CO', 'INS', 'BE', 'SA'],
+        }
+        required_codes = type_doc_map.get(self.lc_type, [])
+        DocType = self.env['sd.lc.document.type']
+        for code in required_codes:
+            doc_type = DocType.search([('code', '=', code)], limit=1)
+            if doc_type:
+                self.env['sd.lc.document'].create({
+                    'lc_master_id': self.id,
+                    'document_type_id': doc_type.id,
+                    'is_required': doc_type.is_required,
+                })
+
+    # ══════════════════════════════════════════════════════════════
+    # Revolving LC Helpers
+    # ══════════════════════════════════════════════════════════════
+
+    def _get_revolving_available(self):
+        """Calculate available amount for revolving LC."""
+        self.ensure_one()
+        if self.current_revolving_number >= self.max_revolving_count:
+            return 0.0
+        per_period = self.revolving_amount_per_period or self.lc_amount
+        if self.revolving_type == 'cumulative':
+            return max(0.0, self.max_total_exposure - self.total_drawdown_amount)
+        else:
+            current_period_drawdown = self._get_current_period_drawdown()
+            return max(0.0, per_period - current_period_drawdown)
+
+    def _get_current_period_drawdown(self):
+        """Get settlement payments for the current revolving period."""
+        self.ensure_one()
+        payments = self.payment_ids.filtered(
+            lambda p: p.state == 'done'
+            and p.payment_type == 'settlement'
+        )
+        return sum(payments.mapped('amount'))
+
+    def _calc_period_count(self):
+        """Calculate period count based on revolving_period setting."""
+        self.ensure_one()
+        if not self.issue_date:
+            return 0
+        today = date.today()
+        delta_days = (today - self.issue_date).days
+        if delta_days <= 0:
+            return 0
+        period_map = {
+            'monthly': 30,
+            'quarterly': 90,
+            'semi_annual': 180,
+            'annual': 365,
+        }
+        days_per_period = period_map.get(self.revolving_period, 30)
+        return delta_days // days_per_period
+
+    def action_reinstate_revolving(self):
+        """Manually reinstate the revolving LC amount for the next period."""
+        self.ensure_one()
+        if not self.is_revolving:
+            raise UserError(
+                _('Reinstatement is only applicable for Revolving LCs.')
+            )
+        if self.current_revolving_number >= self.max_revolving_count:
+            raise ValidationError(
+                _(
+                    'Maximum revolving count (%(max)d) has been reached.',
+                    max=self.max_revolving_count,
+                )
+            )
+        self.write({
+            'last_reinstatement_date': fields.Date.context_today(self),
+        })
+        self.message_post(
+            body='Revolving LC reinstated. Period #%d of %d.'
+            % (self.current_revolving_number + 1, self.max_revolving_count)
+        )
+
+    # ══════════════════════════════════════════════════════════════
+    # Back-to-Back LC Helpers
+    # ══════════════════════════════════════════════════════════════
+
+    def action_view_child_lcs(self):
+        """Open child LCs (back-to-back) for this parent LC."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'sd.lc.master',
+            'view_mode': 'list,form',
+            'domain': [('parent_lc_id', '=', self.id)],
+            'name': _('Child LCs'),
+        }
+
+    def _notify_parent_cancelled(self):
+        """Handle notification when parent LC is cancelled."""
+        for rec in self:
+            rec.message_post(
+                body='Parent LC %s has been cancelled. '
+                'Please review this Back-to-Back LC.'
+                % rec.parent_lc_id.name
+            )
+            self.env['sd.lc.alert'].create({
+                'name': 'Parent LC %s cancelled' % rec.parent_lc_id.name,
+                'lc_master_id': rec.id,
+                'alert_type': 'parent_lc_change',
+                'severity': 'critical',
+                'description': (
+                    'Parent LC %s has been cancelled. '
+                    'This Back-to-Back LC may need to be cancelled or amended.'
+                    % rec.parent_lc_id.name
+                ),
+            })
+
+    def _notify_parent_closed(self):
+        """Handle notification when parent LC is closed/settled."""
+        for rec in self:
+            rec.message_post(
+                body='Parent LC %s has been closed.'
+                % rec.parent_lc_id.name
+            )

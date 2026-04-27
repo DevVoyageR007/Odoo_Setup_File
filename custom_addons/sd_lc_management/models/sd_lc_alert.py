@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+from datetime import date, timedelta
+
 from odoo import _, api, fields, models
 
 
@@ -34,6 +36,8 @@ class LcAlert(models.Model):
             ('amendment_required', 'Amendment Required'),
             ('discrepancy', 'Discrepancy Found'),
             ('maturity_due', 'Maturity Due'),
+            ('revolving_reset', 'Revolving Period Reset'),
+            ('parent_lc_change', 'Parent LC Status Change'),
             ('custom', 'Custom Alert'),
         ],
         string='Alert Type',
@@ -140,3 +144,71 @@ class LcAlert(models.Model):
                     ),
                     'due_date': lc.expiry_date,
                 })
+
+    @api.model
+    def _generate_maturity_alerts(self):
+        """Cron job: Generate alerts for upcoming maturity dates.
+
+        Checks for usance/deferred LCs with maturity within 7 days.
+        """
+        today = date.today()
+        warning_date = today + timedelta(days=7)
+
+        lcs = self.env['sd.lc.master'].search([
+            ('lc_type', 'in', ['usance', 'deferred']),
+            ('state', '=', 'accepted'),
+            ('maturity_date', '<=', warning_date),
+            ('maturity_date', '>=', today),
+        ])
+
+        for lc in lcs:
+            existing = self.search([
+                ('lc_master_id', '=', lc.id),
+                ('alert_type', '=', 'maturity_due'),
+                ('is_resolved', '=', False),
+            ], limit=1)
+            if not existing:
+                days_left = (lc.maturity_date - today).days
+                self.create({
+                    'name': 'LC %s maturity in %d days' % (lc.name, days_left),
+                    'lc_master_id': lc.id,
+                    'alert_type': 'maturity_due',
+                    'severity': 'critical' if days_left <= 3 else 'warning',
+                    'description': (
+                        '%s LC %s matures on %s (%d days). '
+                        'Amount: %s %s'
+                        % (lc.lc_type.title(), lc.name,
+                           lc.maturity_date, days_left,
+                           lc.lc_amount, lc.currency_id.name)
+                    ),
+                    'due_date': lc.maturity_date,
+                })
+
+    @api.model
+    def _generate_revolving_reset_alerts(self):
+        """Cron job: Generate alerts when revolving LC periods need reset."""
+        revolving_lcs = self.env['sd.lc.master'].search([
+            ('lc_type', '=', 'revolving'),
+            ('state', 'in', ['opened', 'shipped', 'accepted']),
+        ])
+
+        for lc in revolving_lcs:
+            if lc.current_revolving_number < lc.max_revolving_count:
+                existing = self.search([
+                    ('lc_master_id', '=', lc.id),
+                    ('alert_type', '=', 'revolving_reset'),
+                    ('is_resolved', '=', False),
+                ], limit=1)
+                if not existing:
+                    self.create({
+                        'name': 'Revolving LC %s period reset' % lc.name,
+                        'lc_master_id': lc.id,
+                        'alert_type': 'revolving_reset',
+                        'severity': 'info',
+                        'description': (
+                            'Revolving LC %s is due for period reinstatement. '
+                            'Current period: %d of %d'
+                            % (lc.name, lc.current_revolving_number,
+                               lc.max_revolving_count)
+                        ),
+                    })

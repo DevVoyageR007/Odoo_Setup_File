@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Stock Lot: Inherited Form View - adds batch, quality, and import fields -->
+    <!-- Stock Lot: Inherited Form View - adds batch, quality, expiry analysis, and import fields -->
+    <!-- Inherits from product_expiry's view so the expiration_dates group is available -->
     <record id="view_stock_lot_form_sd_inherit" model="ir.ui.view">
         <field name="name">stock.lot.form.sd.inherit</field>
         <field name="model">stock.lot</field>
-        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="inherit_id" ref="product_expiry.view_move_form_expiry"/>
         <field name="arch" type="xml">
 
             <!-- Add batch information and quality fields after the main group -->
@@ -27,22 +28,12 @@
                 </group>
             </xpath>
 
-        </field>
-    </record>
-
-    <!-- Stock Lot: Inherit product_expiry dates group - add manufacturing date &amp; computed fields -->
-    <record id="view_stock_lot_form_sd_expiry_inherit" model="ir.ui.view">
-        <field name="name">stock.lot.form.sd.expiry.inherit</field>
-        <field name="model">stock.lot</field>
-        <field name="inherit_id" ref="product_expiry.view_move_form_expiry"/>
-        <field name="arch" type="xml">
-
-            <!-- Add manufacturing date after the first expiration date in dates group -->
+            <!-- Add manufacturing date after the expiration date in dates group -->
             <xpath expr="//group[@name='expiration_dates']//field[@name='expiration_date']" position="after">
                 <field name="manufacturing_date"/>
             </xpath>
 
-            <!-- Add computed expiry fields in a new group within the dates section -->
+            <!-- Add computed expiry fields after the inner group within expiration_dates -->
             <xpath expr="//group[@name='expiration_dates']/group" position="after">
                 <group string="Expiry Analysis">
                     <field name="shelf_life_days"/>
