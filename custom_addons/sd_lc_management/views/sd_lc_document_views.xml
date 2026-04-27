@@ -50,9 +50,28 @@
                     <group>
                         <field name="description" placeholder="Document description..."/>
                     </group>
+                    <group string="Attachment">
+                        <field name="file" filename="filename"
+                            widget="binary"
+                            help="Upload the scanned or digital document file"/>
+                        <field name="filename" invisible="1"/>
+                        <button name="action_view_attachments" type="object"
+                            string="View Attachments"
+                            class="btn-link"
+                            invisible="doc_attachment_count == 0"/>
+                        <field name="doc_attachment_count" invisible="1"/>
+                    </group>
                     <notebook>
                         <page string="Notes">
                             <field name="notes"/>
+                        </page>
+                        <page string="Attachments"
+                            invisible="doc_attachment_count == 0">
+                            <field name="doc_attachment_count"
+                                string="Attachments"/>
+                            <button name="action_view_attachments" type="object"
+                                string="View All Attachments"
+                                class="btn-primary"/>
                         </page>
                     </notebook>
                 </sheet>

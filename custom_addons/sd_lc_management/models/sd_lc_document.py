@@ -214,3 +214,21 @@ class LcDocument(models.Model):
                 'verified_by': False,
                 'has_discrepancy': False,
             })
+
+    def action_view_attachments(self):
+        """Open attachments related to this document."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Attachments'),
+            'res_model': 'ir.attachment',
+            'view_mode': 'list,form',
+            'domain': [
+                ('res_model', '=', 'sd.lc.document'),
+                ('res_id', '=', self.id),
+            ],
+            'context': {
+                'default_res_model': 'sd.lc.document',
+                'default_res_id': self.id,
+            },
+        }
