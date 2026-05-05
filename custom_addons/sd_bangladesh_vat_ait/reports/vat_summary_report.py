@@ -30,7 +30,6 @@ class VatSummaryReport(models.TransientModel):
         data = {
             'date_from': self.date_from,
             'date_to': self.date_to,
-            'company_id': self.company_id.id,
         }
         return self.env.ref(
             'sd_bangladesh_vat_ait.action_report_vat_summary',
@@ -62,6 +61,8 @@ class VatSummaryReportAbstract(models.AbstractModel):
             'doc_ids': docids,
             'doc_model': 'sd.vat.summary.wizard',
             'docs': docs,
+            'date_from': data['date_from'],
+            'date_to': data['date_to'],
             'challans': challans,
             'total_taxable': sum(c.total_taxable_value for c in challans),
             'total_vat': sum(c.total_vat for c in challans),

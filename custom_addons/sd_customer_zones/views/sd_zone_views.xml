@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== Zone Form View ==================== -->
+    <record id="sd_zone_view_form" model="ir.ui.view">
+        <field name="name">sd.zone.form</field>
+        <field name="model">sd.zone</field>
+        <field name="arch" type="xml">
+            <form string="Zone">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                            invisible="active == True"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_partners" type="object"
+                                class="oe_stat_button" icon="fa-users">
+                            <field name="partner_count" widget="statinfo" string="Contacts"/>
+                        </button>
+                        <button name="action_view_block_areas" type="object"
+                                class="oe_stat_button" icon="fa-map-marker">
+                            <field name="block_area_count" widget="statinfo" string="Block Areas"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Zone Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code" placeholder="e.g. DN"/>
+                            <field name="color" widget="integer"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Block Areas" name="block_areas">
+                            <field name="block_area_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="active" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ==================== Zone List View ==================== -->
+    <record id="sd_zone_view_list" model="ir.ui.view">
+        <field name="name">sd.zone.list</field>
+        <field name="model">sd.zone</field>
+        <field name="arch" type="xml">
+            <list string="Zones">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="block_area_count" string="Block Areas"/>
+                <field name="partner_count" string="Contacts"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== Zone Action ==================== -->
+    <record id="sd_zone_action" model="ir.actions.act_window">
+        <field name="name">Zones</field>
+        <field name="res_model">sd.zone</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first zone
+            </p>
+        </field>
+    </record>
+
+</odoo>

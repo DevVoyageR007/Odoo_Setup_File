@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Privilege under Sales category -->
+    <record id="privilege_sd_sales_return" model="res.groups.privilege">
+        <field name="name">Sales Return</field>
+        <field name="category_id" ref="sd_core.module_category_sd_sales"/>
+        <field name="sequence">46</field>
+    </record>
+
+    <!-- Group: Sales Return User (can create/submit) -->
+    <record id="group_sd_sales_return_user" model="res.groups">
+        <field name="name">Sales Return User</field>
+        <field name="privilege_id" ref="privilege_sd_sales_return"/>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <!-- Group: Sales Return Approver (can approve/reject) -->
+    <record id="group_sd_sales_return_approver" model="res.groups">
+        <field name="name">Sales Return Approver</field>
+        <field name="privilege_id" ref="privilege_sd_sales_return"/>
+        <field name="implied_ids" eval="[(4, ref('group_sd_sales_return_user'))]"/>
+    </record>
+
+    <!-- Record Rules -->
+    <record id="sd_sales_return_company_rule" model="ir.rule">
+        <field name="name">Sales Return: Multi-company</field>
+        <field name="model_id" ref="model_sd_sales_return"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="sd_sales_return_line_company_rule" model="ir.rule">
+        <field name="name">Sales Return Line: Multi-company</field>
+        <field name="model_id" ref="model_sd_sales_return_line"/>
+        <field name="domain_force">[('sales_return_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

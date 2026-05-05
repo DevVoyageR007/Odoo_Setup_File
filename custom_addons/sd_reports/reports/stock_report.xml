@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- PDF Report Action -->
+    <record id="action_stock_report_pdf" model="ir.actions.report">
+        <field name="name">Stock Report PDF</field>
+        <field name="model">sd.product.stock.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sd_reports.stock_report_pdf</field>
+        <field name="report_file">stock_report</field>
+        <field name="print_report_name">'Stock Report'</field>
+    </record>
+
+    <!-- PDF Template -->
+    <template id="stock_report_pdf">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <style>
+                    .stock-table { border-collapse: collapse; width: 100%; }
+                    .stock-table th, .stock-table td { border: 1px solid #333; padding: 4px 8px; font-size: 11px; }
+                    .stock-table th { background-color: #f0f0f0; font-weight: bold; }
+                    .stock-table .text-right { text-align: right; }
+                    .total-table { border-collapse: collapse; width: 100%; }
+                    .total-table th, .total-table td { border: 1px solid #333; padding: 6px 8px; font-size: 12px; font-weight: bold; background-color: #f5e6a8; }
+                </style>
+                <div class="page">
+                    <h2 class="text-center">Stock Report</h2>
+                    <div class="row mt-2 mb-3">
+                        <div class="col-4">
+                            <strong>Category:</strong> <span t-esc="filters.get('category', 'All')"/>
+                        </div>
+                        <div class="col-4">
+                            <strong>Product:</strong> <span t-esc="filters.get('product', 'All')"/>
+                        </div>
+                        <div class="col-4 text-end">
+                            <strong>Location:</strong> <span t-esc="filters.get('location', 'All Locations')"/>
+                        </div>
+                    </div>
+
+                    <!-- Category grouped view -->
+                    <t t-foreach="grouped" t-as="group_key">
+                        <h5 class="mt-4 mb-1">
+                            <t t-esc="group_key"/>
+                        </h5>
+                        <table class="stock-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Code</th>
+                                    <th>Location</th>
+                                    <th class="text-right">On Hand</th>
+                                    <th class="text-right">Reserved</th>
+                                    <th class="text-right">Available</th>
+                                    <th class="text-right">Cost Price</th>
+                                    <th class="text-right">Stock Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="grouped[group_key]" t-as="line" t-key="line_index">
+                                    <td><t t-esc="line['product_name']"/></td>
+                                    <td><t t-esc="line['default_code']"/></td>
+                                    <td><t t-esc="line['location_name']"/></td>
+                                    <td class="text-right"><t t-esc="line['qty_on_hand']"/></td>
+                                    <td class="text-right"><t t-esc="line['qty_reserved']"/></td>
+                                    <td class="text-right"><t t-esc="line['qty_available']"/></td>
+                                    <td class="text-right"><t t-esc="line['cost_price']"/></td>
+                                    <td class="text-right"><t t-esc="line['stock_value']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </t>
+
+                    <!-- Grand Total -->
+                    <table class="total-table mt-3">
+                        <tr>
+                            <th>Grand Total</th>
+                            <th colspan="2"/>
+                            <th class="text-right">On Hand: <t t-esc="total_qty"/></th>
+                            <th class="text-right">Reserved: <t t-esc="total_reserved"/></th>
+                            <th class="text-right">Available: <t t-esc="total_available"/></th>
+                            <th colspan="2" class="text-right">Stock Value: <t t-esc="total_value"/></th>
+                        </tr>
+                    </table>
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo noupdate="1">
+<odoo noupdate="0">
     <!--
     Smart Distribution - Product Master Data
     ========================================
@@ -14,7 +14,8 @@
         <field name="barcode">8901234567001</field>
         <field name="categ_id" ref="product_category_brand_nannys"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -32,7 +33,8 @@
         <field name="barcode">8901234567002</field>
         <field name="categ_id" ref="product_category_brand_nannys"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -48,7 +50,8 @@
         <field name="barcode">8901234567003</field>
         <field name="categ_id" ref="product_category_brand_nannys"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -64,7 +67,8 @@
         <field name="barcode">8901234567004</field>
         <field name="categ_id" ref="product_category_brand_nannys"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -80,7 +84,8 @@
         <field name="barcode">8901234567005</field>
         <field name="categ_id" ref="product_category_brand_nannys"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -96,7 +101,8 @@
         <field name="barcode">8901234567006</field>
         <field name="categ_id" ref="product_category_brand_nannys"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -113,7 +119,8 @@
         <field name="barcode">8901234567010</field>
         <field name="categ_id" ref="product_category_brand_nannys"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -129,7 +136,8 @@
         <field name="barcode">8901234567011</field>
         <field name="categ_id" ref="product_category_brand_nannys"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -145,7 +153,8 @@
         <field name="barcode">8901234567012</field>
         <field name="categ_id" ref="product_category_brand_nannys"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -163,7 +172,8 @@
         <field name="barcode">8901234567020</field>
         <field name="categ_id" ref="product_category_brand_nannys"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -179,7 +189,8 @@
         <field name="barcode">8901234567021</field>
         <field name="categ_id" ref="product_category_brand_nannys"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -196,7 +207,8 @@
         <field name="barcode">8901234568080</field>
         <field name="categ_id" ref="product_category_brand_smartcare"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -212,7 +224,8 @@
         <field name="barcode">8901234568050</field>
         <field name="categ_id" ref="product_category_brand_smartcare"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -228,7 +241,8 @@
         <field name="barcode">8901234568020</field>
         <field name="categ_id" ref="product_category_brand_smartcare"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -246,7 +260,8 @@
         <field name="barcode">8901234567030</field>
         <field name="categ_id" ref="product_category_baby_toiletries"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -262,7 +277,8 @@
         <field name="barcode">8901234567031</field>
         <field name="categ_id" ref="product_category_baby_toiletries"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -278,7 +294,8 @@
         <field name="barcode">8901234567032</field>
         <field name="categ_id" ref="product_category_baby_toiletries"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -296,7 +313,8 @@
         <field name="barcode">8901234568001</field>
         <field name="categ_id" ref="product_category_brand_tender"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -312,7 +330,8 @@
         <field name="barcode">8901234568002</field>
         <field name="categ_id" ref="product_category_brand_tender"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -328,7 +347,8 @@
         <field name="barcode">8901234568003</field>
         <field name="categ_id" ref="product_category_brand_tender"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -344,7 +364,8 @@
         <field name="barcode">8901234568004</field>
         <field name="categ_id" ref="product_category_brand_tender"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -360,7 +381,8 @@
         <field name="barcode">8901234568005</field>
         <field name="categ_id" ref="product_category_brand_tender"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -378,7 +400,8 @@
         <field name="barcode">8901234568101</field>
         <field name="categ_id" ref="product_category_brand_freshlife"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -394,7 +417,8 @@
         <field name="barcode">8901234568102</field>
         <field name="categ_id" ref="product_category_brand_freshlife"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -410,7 +434,8 @@
         <field name="barcode">8901234568103</field>
         <field name="categ_id" ref="product_category_brand_freshlife"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -426,7 +451,8 @@
         <field name="barcode">8901234568104</field>
         <field name="categ_id" ref="product_category_brand_freshlife"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -444,7 +470,8 @@
         <field name="barcode">8901234568025</field>
         <field name="categ_id" ref="product_category_adult_incontinence"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -460,7 +487,8 @@
         <field name="barcode">8901234568021</field>
         <field name="categ_id" ref="product_category_adult_incontinence"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -479,7 +507,8 @@
         <field name="barcode">8901234569001</field>
         <field name="categ_id" ref="product_category_brand_smart"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -495,7 +524,8 @@
         <field name="barcode">8901234569002</field>
         <field name="categ_id" ref="product_category_brand_smart"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -511,7 +541,8 @@
         <field name="barcode">8901234569003</field>
         <field name="categ_id" ref="product_category_brand_smart"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -527,7 +558,8 @@
         <field name="barcode">8901234569004</field>
         <field name="categ_id" ref="product_category_brand_smart"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -543,7 +575,8 @@
         <field name="barcode">8901234569005</field>
         <field name="categ_id" ref="product_category_brand_smart"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -560,7 +593,8 @@
         <field name="barcode">8901234569101</field>
         <field name="categ_id" ref="product_category_brand_ermani"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -576,7 +610,8 @@
         <field name="barcode">8901234569102</field>
         <field name="categ_id" ref="product_category_brand_ermani"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -592,7 +627,8 @@
         <field name="barcode">8901234569103</field>
         <field name="categ_id" ref="product_category_brand_ermani"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -608,7 +644,8 @@
         <field name="barcode">8901234569104</field>
         <field name="categ_id" ref="product_category_brand_ermani"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -627,7 +664,8 @@
         <field name="barcode">8901234560001</field>
         <field name="categ_id" ref="product_category_brand_topglove"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -643,7 +681,8 @@
         <field name="barcode">8901234560002</field>
         <field name="categ_id" ref="product_category_brand_topglove"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -659,7 +698,8 @@
         <field name="barcode">8901234560003</field>
         <field name="categ_id" ref="product_category_brand_topglove"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -675,7 +715,8 @@
         <field name="barcode">8901234560004</field>
         <field name="categ_id" ref="product_category_brand_topglove"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -692,7 +733,8 @@
         <field name="barcode">8901234560011</field>
         <field name="categ_id" ref="product_category_brand_topglove"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -708,7 +750,8 @@
         <field name="barcode">8901234560012</field>
         <field name="categ_id" ref="product_category_brand_topglove"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -724,7 +767,8 @@
         <field name="barcode">8901234560013</field>
         <field name="categ_id" ref="product_category_brand_topglove"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -740,7 +784,8 @@
         <field name="barcode">8901234560014</field>
         <field name="categ_id" ref="product_category_brand_topglove"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -757,7 +802,8 @@
         <field name="barcode">8901234560021</field>
         <field name="categ_id" ref="product_category_brand_topglove"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -773,7 +819,8 @@
         <field name="barcode">8901234560022</field>
         <field name="categ_id" ref="product_category_brand_topglove"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -790,7 +837,8 @@
         <field name="barcode">8901234560031</field>
         <field name="categ_id" ref="product_category_brand_topglove"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -806,7 +854,8 @@
         <field name="barcode">8901234560032</field>
         <field name="categ_id" ref="product_category_brand_topglove"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -825,7 +874,8 @@
         <field name="barcode">8901234565001</field>
         <field name="categ_id" ref="product_category_brand_formula"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -841,7 +891,8 @@
         <field name="barcode">8901234565002</field>
         <field name="categ_id" ref="product_category_brand_formula"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -857,7 +908,8 @@
         <field name="barcode">8901234565003</field>
         <field name="categ_id" ref="product_category_brand_formula"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -873,7 +925,8 @@
         <field name="barcode">8901234565004</field>
         <field name="categ_id" ref="product_category_brand_formula"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -890,7 +943,8 @@
         <field name="barcode">8901234565011</field>
         <field name="categ_id" ref="product_category_brand_formula"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -906,7 +960,8 @@
         <field name="barcode">8901234565012</field>
         <field name="categ_id" ref="product_category_brand_formula"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -922,7 +977,8 @@
         <field name="barcode">8901234565013</field>
         <field name="categ_id" ref="product_category_brand_formula"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -939,7 +995,8 @@
         <field name="barcode">8901234565021</field>
         <field name="categ_id" ref="product_category_brand_formula"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -955,7 +1012,8 @@
         <field name="barcode">8901234565022</field>
         <field name="categ_id" ref="product_category_brand_formula"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -973,7 +1031,8 @@
         <field name="barcode">8901234564001</field>
         <field name="categ_id" ref="product_category_brand_moussy"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -989,7 +1048,8 @@
         <field name="barcode">8901234564002</field>
         <field name="categ_id" ref="product_category_brand_moussy"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1005,7 +1065,8 @@
         <field name="barcode">8901234564003</field>
         <field name="categ_id" ref="product_category_brand_moussy"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1021,7 +1082,8 @@
         <field name="barcode">8901234564004</field>
         <field name="categ_id" ref="product_category_brand_moussy"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1039,7 +1101,8 @@
         <field name="barcode">8901234569050</field>
         <field name="categ_id" ref="product_category_tissues"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1055,7 +1118,8 @@
         <field name="barcode">8901234569051</field>
         <field name="categ_id" ref="product_category_tissues"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1071,7 +1135,8 @@
         <field name="barcode">8901234569052</field>
         <field name="categ_id" ref="product_category_tissues"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1089,7 +1154,8 @@
         <field name="barcode">8901234563001</field>
         <field name="categ_id" ref="product_category_ppe"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1105,7 +1171,8 @@
         <field name="barcode">8901234563002</field>
         <field name="categ_id" ref="product_category_ppe"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1121,7 +1188,8 @@
         <field name="barcode">8901234563003</field>
         <field name="categ_id" ref="product_category_ppe"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1137,7 +1205,8 @@
         <field name="barcode">8901234563004</field>
         <field name="categ_id" ref="product_category_ppe"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1155,7 +1224,8 @@
         <field name="barcode">8901234569060</field>
         <field name="categ_id" ref="product_category_cleaning"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1171,7 +1241,8 @@
         <field name="barcode">8901234569061</field>
         <field name="categ_id" ref="product_category_cleaning"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1187,7 +1258,8 @@
         <field name="barcode">8901234569062</field>
         <field name="categ_id" ref="product_category_cleaning"/>
         <field name="type">consu</field>
-        <field name="tracking">lot</field>
+        <field name="is_storable" eval="True"/>
+        <field name="tracking">serial</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1204,7 +1276,6 @@
         <field name="default_code">SVC-DEL-DHK</field>
         <field name="categ_id" ref="product_category_services_logistics"/>
         <field name="type">service</field>
-        <field name="tracking">lot</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1218,7 +1289,6 @@
         <field name="default_code">SVC-DEL-OUT</field>
         <field name="categ_id" ref="product_category_services_logistics"/>
         <field name="type">service</field>
-        <field name="tracking">lot</field>
         <field name="sale_ok" eval="True"/>
         <field name="purchase_ok" eval="False"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1232,7 +1302,6 @@
         <field name="default_code">SVC-LC-PROC</field>
         <field name="categ_id" ref="product_category_services"/>
         <field name="type">service</field>
-        <field name="tracking">lot</field>
         <field name="sale_ok" eval="False"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>
@@ -1246,7 +1315,6 @@
         <field name="default_code">SVC-CUS-CLR</field>
         <field name="categ_id" ref="product_category_services_logistics"/>
         <field name="type">service</field>
-        <field name="tracking">lot</field>
         <field name="sale_ok" eval="False"/>
         <field name="purchase_ok" eval="True"/>
         <field name="uom_id" ref="uom.product_uom_unit"/>

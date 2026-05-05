@@ -107,6 +107,13 @@ class Mushak63(models.Model):
         store=True,
     )
 
+    # Challan Document
+    challan_document = fields.Binary(
+        string='Challan Document',
+        attachment=True,
+    )
+    challan_document_name = fields.Char('Challan Document Filename')
+
     # State
     state = fields.Selection([
         ('draft', 'Draft'),
@@ -165,6 +172,8 @@ class Mushak63(models.Model):
         for rec in self:
             if not rec.line_ids:
                 raise UserError(_("Please add line items before validating."))
+            if not rec.challan_document:
+                raise UserError(_("Please upload the challan document before validating."))
             rec.state = 'validated'
 
     def action_print(self):

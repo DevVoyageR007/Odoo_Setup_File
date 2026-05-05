@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- OWL action for the card/tile grid view -->
+    <record id="action_sd_customer_zones" model="ir.actions.client">
+        <field name="name">Customer Zones</field>
+        <field name="tag">sd_customer_zones</field>
+        <field name="target">current</field>
+    </record>
+
+</odoo>

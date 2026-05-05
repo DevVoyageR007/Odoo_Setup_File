@@ -39,6 +39,13 @@
                         </group>
                     </group>
                     <notebook>
+                        <page string="Challan Document" name="document">
+                            <group>
+                                <field name="challan_document" filename="challan_document_name"
+                                       placeholder="Upload challan document (PDF, image, etc.)"/>
+                                <field name="challan_document_name" invisible="1"/>
+                            </group>
+                        </page>
                         <page string="Line Items" name="lines">
                             <field name="line_ids">
                                 <list editable="bottom">

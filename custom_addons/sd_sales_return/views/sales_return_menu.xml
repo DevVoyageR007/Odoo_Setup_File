@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- New Return (OWL Form) -->
+    <menuitem id="menu_sd_sales_return_new"
+        name="New Sales Return"
+        parent="sale.sale_order_menu"
+        action="action_sd_sales_return_form"
+        sequence="24"
+        groups="sd_sales_return.group_sd_sales_return_user"/>
+
+    <!-- Existing Returns (List) -->
+    <menuitem id="menu_sd_sales_return"
+        name="Sales Returns"
+        parent="sale.sale_order_menu"
+        action="action_sd_sales_return"
+        sequence="25"
+        groups="sd_sales_return.group_sd_sales_return_user"/>
+
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Privilege -->
+    <record id="privilege_sd_discount_approval" model="res.groups.privilege">
+        <field name="name">Discount Approval</field>
+        <field name="category_id" ref="sd_core.module_category_sd_sales"/>
+        <field name="sequence">45</field>
+    </record>
+
+    <!-- Group: Discount Approver -->
+    <record id="group_sd_discount_approver" model="res.groups">
+        <field name="name">Discount Approver</field>
+        <field name="privilege_id" ref="privilege_sd_discount_approval"/>
+        <field name="implied_ids" eval="[(4, ref('sale.group_discount_per_so_line'))]"/>
+    </record>
+
+    <!-- Record Rule: Approvers see all in their company -->
+    <record id="sd_discount_approval_approver_rule" model="ir.rule">
+        <field name="name">Discount Approval: Approver sees company</field>
+        <field name="model_id" ref="model_sd_discount_approval"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_sd_discount_approver'))]"/>
+    </record>
+
+    <!-- Record Rule: Approval lines multi-company -->
+    <record id="sd_discount_approval_line_company_rule" model="ir.rule">
+        <field name="name">Discount Approval Line: Multi-company</field>
+        <field name="model_id" ref="model_sd_discount_approval_line"/>
+        <field name="domain_force">[('approval_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

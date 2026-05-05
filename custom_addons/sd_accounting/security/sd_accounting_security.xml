@@ -8,14 +8,16 @@
 
     <!-- Accounting Manager Group (extends base group) -->
     <record id="group_sd_accounting_manager" model="res.groups">
-        <field name="name">Smart Distribution: Accounting Manager</field>
-        <field name="implied_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+        <field name="name">Accounting Manager</field>
+        <field name="privilege_id" ref="sd_core.privilege_sd_vat_ait"/>
+        <field name="implied_ids" eval="[(4, ref('account.group_account_manager')), (4, ref('group_sd_accounting_user'))]"/>
         <field name="comment">Full access to Smart Distribution accounting features</field>
     </record>
 
     <!-- Accounting User Group -->
     <record id="group_sd_accounting_user" model="res.groups">
-        <field name="name">Smart Distribution: Accounting User</field>
+        <field name="name">Accounting User</field>
+        <field name="privilege_id" ref="sd_core.privilege_sd_vat_ait"/>
         <field name="implied_ids" eval="[(4, ref('account.group_account_user'))]"/>
         <field name="comment">Limited access to Smart Distribution accounting features</field>
     </record>

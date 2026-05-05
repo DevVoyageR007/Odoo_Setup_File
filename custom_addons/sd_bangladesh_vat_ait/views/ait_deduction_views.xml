@@ -37,7 +37,10 @@
                             <field name="ait_amount" />
                             <field name="net_payable" />
                         </group>
-                        <group>
+                        <group string="Challan Document">
+                            <field name="challan_document" filename="challan_document_name"
+                                   placeholder="Upload challan document (PDF, image, etc.)" />
+                            <field name="challan_document_name" invisible="1" />
                             <field name="company_id" invisible="1" />
                             <field name="currency_id" invisible="1" />
                         </group>

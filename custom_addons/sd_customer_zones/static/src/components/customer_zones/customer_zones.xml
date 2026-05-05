@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="sd_customer_zones.CustomerZones">
+        <div class="container-fluid p-4">
+
+            <!-- Loading -->
+            <div t-if="state.loading" class="text-center p-5">
+                <i class="fa fa-spinner fa-spin fa-3x text-muted"/>
+            </div>
+
+            <!-- ==================== Zone Grid View ==================== -->
+            <div t-elif="state.view === 'zones'">
+                <h2 class="mb-4">
+                    <i class="fa fa-map-marker text-primary"/> Customer Zones
+                </h2>
+
+                <div t-if="state.zones.length === 0" class="text-center text-muted p-5">
+                    <i class="fa fa-map fa-3x mb-3 d-block"/>
+                    <p>No zones found. Create zones from Configuration menu.</p>
+                </div>
+
+                <div class="row">
+                    <div t-foreach="state.zones" t-as="zone" t-key="zone.id"
+                         class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                        <div class="card shadow-sm o_animate_hover cursor-pointer"
+                             t-att-class="getCardBgClass(zone.color)"
+                             t-on-click="() => this.selectZone(zone)"
+                             style="border-radius: 12px; transition: transform 0.2s;">
+                            <div class="card-body p-4"
+                                 t-att-class="getTextClass(zone.color)">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h4 class="card-title mb-1">
+                                            <t t-esc="zone.name"/>
+                                        </h4>
+                                        <small t-if="zone.code" class="opacity-75">
+                                            Code: <t t-esc="zone.code"/>
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <span class="me-3">
+                                        <i class="fa fa-users"/> <t t-esc="zone.partner_count"/> contacts
+                                    </span>
+                                    <span>
+                                        <i class="fa fa-map-marker"/> <t t-esc="zone.block_area_count"/> blocks
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== Zone Detail View ==================== -->
+            <div t-elif="state.view === 'zone_detail'">
+                <!-- Breadcrumb -->
+                <div class="mb-4">
+                    <button class="btn btn-link p-0 text-decoration-none"
+                            t-on-click="back">
+                        <i class="fa fa-arrow-left"/> Customer Zones
+                    </button>
+                    <span class="mx-2 text-muted">/</span>
+                    <strong t-esc="state.selectedZone.name"/>
+                </div>
+
+                <!-- Block Area Cards -->
+                <h5 class="mb-3">
+                    <i class="fa fa-map-marker"/> Block Areas
+                </h5>
+
+                <div t-if="state.blockAreas.length === 0" class="text-muted mb-4">
+                    No block areas defined for this zone.
+                </div>
+
+                <div class="row mb-4">
+                    <!-- "All" card -->
+                    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 mb-3">
+                        <div class="card shadow-sm cursor-pointer"
+                             t-att-class="state.selectedBlockArea === null ? 'border-primary' : ''"
+                             t-on-click="clearBlockAreaFilter"
+                             style="border-radius: 8px;">
+                            <div class="card-body p-3 text-center">
+                                <strong>All Contacts</strong>
+                                <br/>
+                                <span class="text-muted">
+                                    <t t-esc="state.selectedZone.partner_count"/>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Block area cards -->
+                    <div t-foreach="state.blockAreas" t-as="ba" t-key="ba.id"
+                         class="col-xl-2 col-lg-3 col-md-4 col-sm-6 mb-3">
+                        <div class="card shadow-sm cursor-pointer"
+                             t-att-class="state.selectedBlockArea &amp;&amp; state.selectedBlockArea.id === ba.id ? 'border-success' : ''"
+                             t-on-click="() => this.selectBlockArea(ba)"
+                             style="border-radius: 8px;">
+                            <div class="card-body p-3 text-center">
+                                <strong t-esc="ba.name"/>
+                                <small t-if="ba.code" class="d-block text-muted">
+                                    <t t-esc="ba.code"/>
+                                </small>
+                                <span class="text-muted">
+                                    <t t-esc="ba.partner_count"/> contacts
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Table -->
+                <h5 class="mb-3">
+                    <i class="fa fa-users"/> Contacts
+                    <span t-if="state.selectedBlockArea" class="text-muted fs-6">
+                        in <t t-esc="state.selectedBlockArea.name"/>
+                    </span>
+                </h5>
+
+                <div t-if="state.contacts.length === 0" class="text-muted">
+                    No contacts found.
+                </div>
+
+                <div t-else="" class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Block Area</th>
+                                <th class="text-center">Today Invoices</th>
+                                <th class="text-end">Today Amount</th>
+                                <th class="text-center">Total Invoices</th>
+                                <th class="text-end">Total Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.contacts" t-as="c" t-key="c.id"
+                                class="cursor-pointer"
+                                t-on-click="() => this.openContact(c)">
+                                <td>
+                                    <i t-if="c.is_company" class="fa fa-building text-muted me-1"/>
+                                    <i t-else="" class="fa fa-user text-muted me-1"/>
+                                    <t t-esc="c.name"/>
+                                </td>
+                                <td><t t-esc="c.phone"/></td>
+                                <td><t t-esc="c.email"/></td>
+                                <td>
+                                    <span t-if="c.block_area_id" class="text-muted">
+                                        <t t-esc="c.block_area_id[1]"/>
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <t t-if="c.todayCount > 0">
+                                        <span class="text-success"><t t-esc="c.todayCount"/></span>
+                                    </t>
+                                    <t t-else="">0</t>
+                                </td>
+                                <td class="text-end">
+                                    <t t-if="c.todayTotal">
+                                        <span class="text-success"><t t-esc="formatAmount(c.todayTotal)"/></span>
+                                    </t>
+                                    <t t-else="">0.00</t>
+                                </td>
+                                <td class="text-center"><t t-esc="c.invoiceCount"/></td>
+                                <td class="text-end"><t t-esc="formatAmount(c.invoiceTotal)"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </t>
+
+</templates>

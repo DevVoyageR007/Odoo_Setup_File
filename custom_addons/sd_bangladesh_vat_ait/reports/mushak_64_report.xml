@@ -35,6 +35,10 @@
                                 <td class="text-right"><strong><span t-esc="doc.net_payable"/></strong></td>
                             </tr>
                         </table>
+                        <div t-if="doc.challan_document" class="mt-4">
+                            <strong>Challan Document:</strong>
+                            <span t-esc="doc.challan_document_name or 'Attached'"/>
+                        </div>
                     </div>
                 </t>
             </t>

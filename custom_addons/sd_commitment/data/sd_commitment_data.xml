@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="email_template_commitment_due" model="mail.template">
+            <field name="name">Commitment Due Notification</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="subject">Commitment Due Today - ${object.name or 'Invoice'}</field>
+            <field name="email_from">${(object.company_id.email_formatted or user.email_formatted) | safe}</field>
+            <field name="email_to">${object.invoice_user_id.email_formatted | safe}</field>
+            <field name="body_html" type="html">
+                <div style="font-family: Arial, sans-serif; font-size: 14px;">
+                    <p>Dear ${object.invoice_user_id.name or 'Team Member'},</p>
+                    <p>This is a reminder that a commitment on the following invoice is due today:</p>
+                    <table style="border-collapse: collapse; width: 100%; margin: 16px 0;">
+                        <tr style="background-color: #f0f0f0;">
+                            <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Detail</th>
+                            <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Value</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Invoice</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">${object.name or '-'}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Customer / Vendor</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">${object.partner_id.display_name or '-'}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Amount</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">
+                                ${format_amount(object.amount_total, object.currency_id)}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Commitment Note</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">${object.commitment_note or '-'}</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #ddd;">Commitment Due Date</td>
+                            <td style="padding: 8px; border: 1px solid #ddd;">${object.commitment_date or '-'}</td>
+                        </tr>
+                    </table>
+                    % if object.commitment_description:
+                    <p>
+                        <strong>Description:</strong>
+                        ${object.commitment_description}
+                    </p>
+                    % endif
+                    <p>Please take the necessary action.</p>
+                    <p>Regards,<br/>${object.company_id.name or 'Smart Distribution'}<br/>Finance Department
+                    </p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

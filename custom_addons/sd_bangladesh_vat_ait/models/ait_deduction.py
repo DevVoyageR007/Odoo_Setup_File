@@ -86,6 +86,13 @@ class AitDeduction(models.Model):
         store=True,
     )
 
+    # Challan Document
+    challan_document = fields.Binary(
+        string='Challan Document',
+        attachment=True,
+    )
+    challan_document_name = fields.Char('Challan Document Filename')
+
     # State
     state = fields.Selection([
         ('draft', 'Draft'),
@@ -145,6 +152,8 @@ class AitDeduction(models.Model):
         for rec in self:
             if rec.base_amount <= 0:
                 raise UserError(_("Base amount must be positive."))
+            if not rec.challan_document:
+                raise UserError(_("Please upload the challan document before confirming deduction."))
             rec.state = 'deducted'
 
     def action_pay_to_nbr(self):

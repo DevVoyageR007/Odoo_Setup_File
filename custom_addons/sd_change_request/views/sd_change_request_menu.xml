@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_sd_change_request_root"
+              name="Change Requests"
+              parent="sale.sale_order_menu"
+              sequence="26"
+              groups="sd_change_request.group_sd_change_request_user"/>
+
+    <menuitem id="menu_sd_change_request"
+              name="Change Requests"
+              parent="menu_sd_change_request_root"
+              action="action_sd_change_request"
+              sequence="10"/>
+
+</odoo>

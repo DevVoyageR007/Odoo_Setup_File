@@ -30,7 +30,6 @@ class AitSummaryReport(models.TransientModel):
         data = {
             'date_from': self.date_from,
             'date_to': self.date_to,
-            'company_id': self.company_id.id,
         }
         return self.env.ref(
             'sd_bangladesh_vat_ait.action_report_ait_summary',
@@ -62,6 +61,8 @@ class AitSummaryReportAbstract(models.AbstractModel):
             'doc_ids': docids,
             'doc_model': 'sd.ait.summary.wizard',
             'docs': docs,
+            'date_from': data['date_from'],
+            'date_to': data['date_to'],
             'deductions': deductions,
             'total_base': sum(d.base_amount for d in deductions),
             'total_ait': sum(d.ait_amount for d in deductions),

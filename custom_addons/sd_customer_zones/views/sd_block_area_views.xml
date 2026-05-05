@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== Block Area Form View ==================== -->
+    <record id="sd_block_area_view_form" model="ir.ui.view">
+        <field name="name">sd.block.area.form</field>
+        <field name="model">sd.block.area</field>
+        <field name="arch" type="xml">
+            <form string="Block Area">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                            invisible="active == True"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_partners" type="object"
+                                class="oe_stat_button" icon="fa-users">
+                            <field name="partner_count" widget="statinfo" string="Contacts"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Block Area Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="zone_id"/>
+                            <field name="code" placeholder="e.g. MPA"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ==================== Block Area List View ==================== -->
+    <record id="sd_block_area_view_list" model="ir.ui.view">
+        <field name="name">sd.block.area.list</field>
+        <field name="model">sd.block.area</field>
+        <field name="arch" type="xml">
+            <list string="Block Areas">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="zone_id"/>
+                <field name="partner_count" string="Contacts"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== Block Area Action ==================== -->
+    <record id="sd_block_area_action" model="ir.actions.act_window">
+        <field name="name">Block Areas</field>
+        <field name="res_model">sd.block.area</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first block area
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -56,6 +56,12 @@
         <field name="sequence">60</field>
     </record>
 
+    <record id="module_category_sd_vat_ait" model="ir.module.category">
+        <field name="name">VAT/AIT</field>
+        <field name="parent_id" ref="module_category_sd"/>
+        <field name="sequence">70</field>
+    </record>
+
     <!-- ==================== PRIVILEGES (Odoo 19) ==================== -->
 
     <record id="privilege_sd" model="res.groups.privilege">
@@ -104,6 +110,12 @@
         <field name="name">Human Resources</field>
         <field name="category_id" ref="module_category_sd_hr"/>
         <field name="sequence">60</field>
+    </record>
+
+    <record id="privilege_sd_vat_ait" model="res.groups.privilege">
+        <field name="name">VAT/AIT</field>
+        <field name="category_id" ref="module_category_sd_vat_ait"/>
+        <field name="sequence">70</field>
     </record>
 
     <!-- ==================== SECURITY GROUPS ==================== -->

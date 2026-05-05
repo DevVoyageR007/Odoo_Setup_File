@@ -35,6 +35,11 @@ class StockReportWizard(models.TransientModel):
         ('ok', 'OK Only'),
     ], string='Expiry Filter', default='all',
         help='Filter by expiry status')
+    company_id = fields.Many2one(
+        'res.company',
+        string='Company',
+        default=lambda self: self.env.company,
+    )
     report_date = fields.Date(
         string='Report Date',
         default=fields.Date.today,

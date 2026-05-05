@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Invoice Form: Commitment Tab -->
+    <record id="view_move_form_inherit_commitment" model="ir.ui.view">
+        <field name="name">account.move.commitment</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@id='other_tab']" position="after">
+                <page string="Commitment" name="commitment_tab"
+                      invisible="move_type == 'entry'">
+                    <group>
+                        <group string="Commitment Details">
+                            <field name="commitment_note" placeholder="e.g. CMT/2026/001"/>
+                            <field name="commitment_description" placeholder="Describe the commitment details..."/>
+                            <field name="commitment_date"/>
+                        </group>
+                        <group string="Tracking">
+                            <field name="commitment_notified" widget="boolean_toggle"
+                                   string="Notification Sent"/>
+                            <field name="commitment_revision_count" string="Date Revisions"/>
+                            <button name="action_revise_commitment_date"
+                                    string="Revise Date"
+                                    type="object"
+                                    icon="fa-pencil"
+                                    class="oe_highlight"
+                                    invisible="commitment_date == False or state != 'posted'"/>
+                        </group>
+                    </group>
+                    <group string="Revision History"
+                           invisible="commitment_revision_count == 0">
+                        <field name="commitment_history_ids" nolabel="1" colspan="2" readonly="1">
+                            <list>
+                                <field name="old_date" string="Previous Date"/>
+                                <field name="new_date" string="Revised Date"/>
+                                <field name="reason"/>
+                                <field name="user_id" string="Revised By"/>
+                                <field name="create_date" string="Revised On"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
