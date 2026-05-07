@@ -426,6 +426,25 @@ class ChangeRequest(models.Model):
 
     # ── Smart Button Actions ──────────────────────────────────────
 
+    def action_view_source_document(self):
+        self.ensure_one()
+        if self.source_model == 'sale_order' and self.sale_order_id:
+            return {
+                'type': 'ir.actions.act_window',
+                'res_model': 'sale.order',
+                'res_id': self.sale_order_id.id,
+                'view_mode': 'form',
+                'target': 'current',
+            }
+        elif self.source_model == 'invoice' and self.invoice_id:
+            return {
+                'type': 'ir.actions.act_window',
+                'res_model': 'account.move',
+                'res_id': self.invoice_id.id,
+                'view_mode': 'form',
+                'target': 'current',
+            }
+
     def action_view_credit_note(self):
         self.ensure_one()
         return {
@@ -451,7 +470,7 @@ class ChangeRequest(models.Model):
     def _send_approval_notification(self):
         approvers = self.env.ref(
             'sd_change_request.group_sd_change_request_approver',
-        ).users
+        ).user_ids
         for rec in self:
             if approvers:
                 rec.message_subscribe(partner_ids=approvers.partner_id.ids)
@@ -498,7 +517,7 @@ class ChangeRequest(models.Model):
     # ── Sale Order ────────────────────────────────────────────────
 
     def _apply_so_changes(self):
-        so = self.sale_order_id
+        so = self.sale_order_id.sudo()
 
         # Header changes
         header_vals = {}
@@ -513,7 +532,7 @@ class ChangeRequest(models.Model):
 
         # Line changes
         for cr_line in self.change_request_line_ids.filtered('has_changes'):
-            sol = cr_line.sale_order_line_id
+            sol = cr_line.sale_order_line_id.sudo()
             vals = self._build_line_vals(cr_line, 'so')
             if vals:
                 sol.write(vals)
@@ -521,7 +540,7 @@ class ChangeRequest(models.Model):
     # ── Invoice ───────────────────────────────────────────────────
 
     def _apply_invoice_changes(self):
-        invoice = self.invoice_id
+        invoice = self.invoice_id.sudo()
 
         # Header changes (only for draft invoices)
         if invoice.state == 'draft':
@@ -540,7 +559,7 @@ class ChangeRequest(models.Model):
 
     def _apply_invoice_direct(self, invoice):
         for cr_line in self.change_request_line_ids.filtered('has_changes'):
-            aml = cr_line.invoice_line_id
+            aml = cr_line.invoice_line_id.sudo()
             vals = self._build_line_vals(cr_line, 'invoice')
             if vals:
                 aml.write(vals)

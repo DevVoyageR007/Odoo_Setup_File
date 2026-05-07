@@ -64,6 +64,10 @@ class ChangeRequestLine(models.Model):
         string='New Taxes',
     )
 
+    parent_state = fields.Selection(
+        related='change_request_id.state',
+        string='Parent State',
+    )
     has_changes = fields.Boolean(
         'Changed', compute='_compute_has_changes',
     )
