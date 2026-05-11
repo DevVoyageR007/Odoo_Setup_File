@@ -15,6 +15,8 @@ pipeline {
         DB_PASSWORD  = 'distribution19'
         DB_HOST      = 'localhost'
         DB_PORT      = '5432'
+        // Use server IP, not localhost — Jenkins container can't reach host via localhost
+        HEALTH_HOST  = '182.160.110.105'
         // This path is inside the Jenkins container, mounted from host /opt/jenkins/
         ODOO_CONF    = '/opt/jenkins/odoo.conf'
         COMPOSE_FILE = 'docker-compose.yml'
@@ -142,7 +144,7 @@ pipeline {
                 sh """
                     echo 'Waiting for Odoo health endpoint...'
                     for i in \$(seq 1 90); do
-                        if curl -sf http://localhost:${PORT}/web/health > /dev/null 2>&1; then
+                        if curl -sf http://${HEALTH_HOST}:${PORT}/web/health > /dev/null 2>&1; then
                             echo "Odoo is healthy after \${i} attempts!"
                             exit 0
                         fi
@@ -187,7 +189,7 @@ pipeline {
                 echo '==> Verifying deployment...'
                 sh """
                     for i in \$(seq 1 20); do
-                        if curl -sf http://localhost:${PORT}/web/health > /dev/null 2>&1; then
+                        if curl -sf http://${HEALTH_HOST}:${PORT}/web/health > /dev/null 2>&1; then
                             echo "Deployment verified successfully!"
                             exit 0
                         fi
