@@ -98,6 +98,9 @@
                             <field name="reason" nolabel="1" colspan="2"
                                    placeholder="Describe why this change is needed..."
                                    readonly="state != 'draft'"/>
+                            <field name="remarks" nolabel="1" colspan="2"
+                                   placeholder="Remarks..."
+                                   readonly="state != 'draft'"/>
                         </group>
                         <group string="Supporting Document">
                             <field name="attachment"

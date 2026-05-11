@@ -185,6 +185,8 @@ class ChangeRequest(models.Model):
         string='Block Reason', compute='_compute_is_blocked',
     )
 
+    remarks = fields.Char(string='remarks')
+
     # ================================================================
     #  Computed
     # ================================================================
