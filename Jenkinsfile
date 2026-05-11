@@ -26,7 +26,7 @@ pipeline {
     }
 
     options {
-        timeout(time: 30, unit: 'MINUTES')
+        timeout(time: 60, unit: 'MINUTES')
         disableConcurrentBuilds()
         buildDiscarder(logRotator(numToKeepStr: '10'))
     }
@@ -141,12 +141,12 @@ pipeline {
                 echo '==> Waiting for Odoo to start...'
                 sh """
                     echo 'Waiting for Odoo health endpoint...'
-                    for i in \$(seq 1 30); do
+                    for i in \$(seq 1 90); do
                         if curl -sf http://localhost:${PORT}/web/health > /dev/null 2>&1; then
                             echo "Odoo is healthy after \${i} attempts!"
                             exit 0
                         fi
-                        echo "Attempt \$i/30 — Odoo not ready yet..."
+                        echo "Attempt \$i/90 — Odoo not ready yet..."
                         sleep 10
                     done
                     echo 'ERROR: Odoo did not become healthy in time!'
@@ -168,7 +168,7 @@ pipeline {
                     docker exec ${CONTAINER} \
                         python3 odoo-bin \
                         -c /etc/odoo/odoo.conf \
-                        -d distribution19 \
+                        -d Jenkin_TEST \
                         -u ${env.CHANGED_ADDONS} \
                         --stop-after-init \
                         --no-http
