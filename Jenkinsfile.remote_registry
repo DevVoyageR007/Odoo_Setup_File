@@ -14,7 +14,7 @@ pipeline {
 
         // Container config
         CONTAINER = 'sd_erp'
-        PORT      = '8819'
+        PORT      = '8829'
 
         // Remote server config
         REMOTE_HOST      = '10.71.11.168'
