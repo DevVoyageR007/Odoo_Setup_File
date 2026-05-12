@@ -1,0 +1,277 @@
+// ============================================================
+// Jenkins CI/CD Pipeline — Remote Deployment via Docker Hub
+// Builds image, pushes to Docker Hub, pulls on remote server
+// ============================================================
+
+pipeline {
+    agent any
+
+    environment {
+        // Docker Hub config
+        DOCKER_REGISTRY = 'uslbd'
+        IMAGE_NAME      = 'usl-smart-distribution-erp'
+        FULL_IMAGE_NAME = "${DOCKER_REGISTRY}/${IMAGE_NAME}"
+
+        // Container config
+        CONTAINER = 'sd_erp'
+        PORT      = '8819'
+
+        // Remote server config
+        REMOTE_HOST      = '10.71.11.168'
+        REMOTE_USER      = 'eerna'
+        REMOTE_ODOO_CONF = '/opt/jenkins/odoo.conf'
+        DB_NAME          = 'Jenkin_TEST'
+    }
+
+    triggers {
+        pollSCM('*/2 * * * *')
+    }
+
+    options {
+        timeout(time: 60, unit: 'MINUTES')
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+    }
+
+    stages {
+
+        // -------------------------------------------------------
+        // Stage 1: Checkout
+        // -------------------------------------------------------
+        stage('Checkout') {
+            steps {
+                echo '==> Checking out code...'
+                checkout scm
+                sh 'git log --oneline -5'
+            }
+        }
+
+        // -------------------------------------------------------
+        // Stage 2: Detect changed addons
+        // -------------------------------------------------------
+        stage('Detect Changes') {
+            steps {
+                echo '==> Detecting changed addons...'
+                script {
+                    def prevCommit = sh(
+                        script: "git rev-parse HEAD~1 2>/dev/null || echo 'initial'",
+                        returnStdout: true
+                    ).trim()
+
+                    env.CHANGED_ADDONS = sh(
+                        script: """
+                            if [ "${prevCommit}" = "initial" ]; then
+                                ls -1 custom_addons/ | paste -sd ','
+                            else
+                                git diff --name-only ${prevCommit} HEAD \
+                                  | grep '^custom_addons/' \
+                                  | cut -d'/' -f2 \
+                                  | sort -u \
+                                  | paste -sd ','
+                            fi
+                        """,
+                        returnStdout: true
+                    ).trim()
+
+                    echo "Changed addons: ${env.CHANGED_ADDONS}"
+
+                    if (env.CHANGED_ADDONS == '') {
+                        echo 'No custom addon changes — skipping module update.'
+                        env.SKIP_UPDATE = 'true'
+                    } else {
+                        env.SKIP_UPDATE = 'false'
+                    }
+                }
+            }
+        }
+
+        // -------------------------------------------------------
+        // Stage 3: Build Docker image
+        // -------------------------------------------------------
+        stage('Build Image') {
+            steps {
+                echo '==> Building Docker image...'
+                sh """
+                    docker build \
+                        -t ${FULL_IMAGE_NAME}:${BUILD_NUMBER} \
+                        -t ${FULL_IMAGE_NAME}:latest \
+                        .
+                """
+            }
+        }
+
+        // -------------------------------------------------------
+        // Stage 4: Push image to Docker Hub
+        // -------------------------------------------------------
+        stage('Push to Docker Hub') {
+            steps {
+                echo '==> Pushing image to Docker Hub...'
+                withCredentials([usernamePassword(
+                    credentialsId: 'docker-hub-creds',
+                    usernameVariable: 'REGISTRY_USER',
+                    passwordVariable: 'REGISTRY_PASS'
+                )]) {
+                    sh """
+                        echo \${REGISTRY_PASS} | docker login \
+                            -u \${REGISTRY_USER} --password-stdin
+                        docker push ${FULL_IMAGE_NAME}:${BUILD_NUMBER}
+                        docker push ${FULL_IMAGE_NAME}:latest
+                    """
+                }
+            }
+        }
+
+        // -------------------------------------------------------
+        // Stage 5: Deploy on remote server
+        // -------------------------------------------------------
+        stage('Deploy Remote') {
+            steps {
+                echo '==> Deploying to remote server...'
+                sh """
+                    ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${REMOTE_HOST} '
+                        docker stop ${CONTAINER} 2>/dev/null || true
+                        docker rm ${CONTAINER} 2>/dev/null || true
+                        docker pull ${FULL_IMAGE_NAME}:${BUILD_NUMBER}
+                        docker run -d \
+                            --name ${CONTAINER} \
+                            --network host \
+                            --restart unless-stopped \
+                            -e TZ=Asia/Dhaka \
+                            -v odoo-filestore:/var/lib/odoo \
+                            -v ${REMOTE_ODOO_CONF}:/etc/odoo/odoo.conf:ro \
+                            ${FULL_IMAGE_NAME}:${BUILD_NUMBER}
+                    '
+                """
+            }
+        }
+
+        // -------------------------------------------------------
+        // Stage 6: Health check on remote server
+        // -------------------------------------------------------
+        stage('Health Check') {
+            steps {
+                echo '==> Waiting for Odoo to start on remote server...'
+                sh """
+                    for i in \$(seq 1 90); do
+                        if curl -sf http://${REMOTE_HOST}:${PORT}/web/health > /dev/null 2>&1; then
+                            echo "Odoo is healthy after \${i} attempts!"
+                            exit 0
+                        fi
+                        echo "Attempt \$i/90 — Odoo not ready yet..."
+                        sleep 10
+                    done
+                    echo 'ERROR: Odoo did not become healthy in time!'
+                    exit 1
+                """
+            }
+        }
+
+        // -------------------------------------------------------
+        // Stage 7: Update changed modules on remote
+        // -------------------------------------------------------
+        stage('Update Modules') {
+            when {
+                expression { env.SKIP_UPDATE != 'true' }
+            }
+            steps {
+                echo "==> Updating changed modules: ${env.CHANGED_ADDONS}"
+                sh """
+                    ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${REMOTE_HOST} \
+                        'docker exec ${CONTAINER} \
+                            python3 odoo-bin \
+                            -c /etc/odoo/odoo.conf \
+                            -u ${env.CHANGED_ADDONS} \
+                            --stop-after-init \
+                            --no-http'
+
+                    ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${REMOTE_HOST} \
+                        'docker restart ${CONTAINER}'
+                """
+            }
+        }
+
+        // -------------------------------------------------------
+        // Stage 8: Verify deployment
+        // -------------------------------------------------------
+        stage('Verify Deployment') {
+            steps {
+                echo '==> Verifying deployment...'
+                sh """
+                    for i in \$(seq 1 30); do
+                        if curl -sf http://${REMOTE_HOST}:${PORT}/web/health > /dev/null 2>&1; then
+                            echo "Deployment verified successfully!"
+                            exit 0
+                        fi
+                        sleep 5
+                    done
+                    echo 'WARNING: Post-update health check failed!'
+                    exit 1
+                """
+            }
+        }
+
+        // -------------------------------------------------------
+        // Stage 9: Cleanup
+        // -------------------------------------------------------
+        stage('Cleanup') {
+            steps {
+                echo '==> Cleaning up...'
+                sh """
+                    # Clean local old images
+                    docker image prune -f
+                    docker images ${FULL_IMAGE_NAME} --format '{{.Tag}}' \
+                        | grep -v latest \
+                        | sort -n \
+                        | head -n -3 \
+                        | xargs -I {} docker rmi ${FULL_IMAGE_NAME}:{} 2>/dev/null || true
+
+                    # Clean remote old images
+                    ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${REMOTE_HOST} \
+                        'docker image prune -f && \
+                         docker images ${FULL_IMAGE_NAME} --format "{{.Tag}}" \
+                         | grep -v latest \
+                         | sort -n \
+                         | head -n -3 \
+                         | xargs -I {} docker rmi ${FULL_IMAGE_NAME}:{} 2>/dev/null || true'
+                """
+            }
+        }
+    }
+
+    // ===========================================================
+    // Post-build actions
+    // ===========================================================
+    post {
+        success {
+            echo '==> Remote deployment completed successfully!'
+            echo "    Image: ${FULL_IMAGE_NAME}:${BUILD_NUMBER}"
+            echo "    Server: ${REMOTE_HOST}"
+            echo "    Updated modules: ${env.CHANGED_ADDONS ?: 'none'}"
+        }
+        failure {
+            echo '==> Remote deployment FAILED! Attempting rollback...'
+            script {
+                sh """
+                    ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${REMOTE_HOST} '
+                        docker stop ${CONTAINER} 2>/dev/null || true
+                        docker rm ${CONTAINER} 2>/dev/null || true
+                        docker pull ${FULL_IMAGE_NAME}:latest
+                        docker run -d \
+                            --name ${CONTAINER} \
+                            --network host \
+                            --restart unless-stopped \
+                            -e TZ=Asia/Dhaka \
+                            -v odoo-filestore:/var/lib/odoo \
+                            -v ${REMOTE_ODOO_CONF}:/etc/odoo/odoo.conf:ro \
+                            ${FULL_IMAGE_NAME}:latest \
+                        || echo "Rollback failed!"
+                    '
+                """
+            }
+        }
+        always {
+            sh 'docker logout || true'
+            cleanWs()
+        }
+    }
+}
