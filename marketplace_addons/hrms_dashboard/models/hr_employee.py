@@ -276,6 +276,22 @@ class HrEmployee(models.Model):
         return data
 
     @api.model
+    def get_dept_contract_status(self):
+        """Retrieve employee count by department grouped by contract status."""
+        employees = self.env['hr.employee'].search_read(
+            [('department_id', '!=', False)],
+            ['department_id', 'is_in_contract']
+        )
+        dept_data = {}
+        for emp in employees:
+            dept_name = emp['department_id'][1]
+            in_contract = 'In Contract' if emp.get('is_in_contract') else 'No Contract'
+            if dept_name not in dept_data:
+                dept_data[dept_name] = {}
+            dept_data[dept_name][in_contract] = dept_data[dept_name].get(in_contract, 0) + 1
+        return dept_data
+
+    @api.model
     def get_department_leave(self):
         """Returns the department monthly wise leave information"""
         user = self.env.user

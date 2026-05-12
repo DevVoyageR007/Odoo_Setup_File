@@ -92,6 +92,7 @@ export class HrDashboard extends Component{
         if (this.state.login_employee){
             if (this.state.is_manager) {
              self.render_department_employee();
+                self.render_dept_contract_status();
                 self.render_leave_graph();
                 self.update_join_resign_trends();
                 self.update_monthly_attrition();
@@ -102,7 +103,7 @@ export class HrDashboard extends Component{
     }
     async render_department_employee() {
         const colors = [
-            '#3b82f6', '#22c55e', '#8b5cf6', '#f97316', '#06b6d4',
+            '#3b82f6', '#8b5cf6', '#06b6d4', '#f97316', '#22c55e',
             '#ec4899', '#14b8a6', '#eab308', '#6366f1', '#ef4444',
             '#84cc16', '#f43f5e'
         ];
@@ -112,34 +113,118 @@ export class HrDashboard extends Component{
             const values = data.map(d => d.value);
             const pieCtx = document.getElementById('employeePieChart').getContext('2d');
             const pieChart = new Chart(pieCtx, {
-                type: 'pie',
+                type: 'doughnut',
                 data: {
                     labels: labels,
                     datasets: [{
                         data: values,
                         backgroundColor: colors,
+                        borderWidth: 2,
+                        borderColor: '#fff',
+                        hoverOffset: 6,
                     }]
                 },
                 options: {
                     responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '55%',
                     plugins: {
                         legend: {
                             display: true,
                             position: 'right',
                             labels: {
-                                color: 'black',
+                                color: '#6b7280',
+                                font: { size: 11 },
                                 usePointStyle: true,
+                                pointStyle: 'circle',
+                                padding: 10,
+                                boxWidth: 8,
                             }
                         },
                         tooltip: {
+                            backgroundColor: '#1e293b',
+                            titleFont: { size: 12 },
+                            bodyFont: { size: 11 },
+                            padding: 10,
+                            cornerRadius: 6,
                             callbacks: {
                                 label: function (context) {
                                     const label = context.label || '';
                                     const value = context.raw || 0;
-                                    const percentage = (value / values.reduce((a, b) => a + b, 0) * 100).toFixed(2);
-                                    return `${label}: ${value} (${percentage}%)`;
+                                    const percentage = (value / values.reduce((a, b) => a + b, 0) * 100).toFixed(1);
+                                    return ` ${label}: ${value} (${percentage}%)`;
                                 }
                             }
+                        }
+                    }
+                }
+            });
+        }
+    }
+    async render_dept_contract_status() {
+        const data = await this.orm.call('hr.employee', 'get_dept_contract_status', []);
+        if (data && Object.keys(data).length) {
+            const labels = Object.keys(data);
+            const inContractData = labels.map(d => data[d]['In Contract'] || 0);
+            const noContractData = labels.map(d => data[d]['No Contract'] || 0);
+            const ctx = document.getElementById('deptGenderChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'In Contract',
+                            data: inContractData,
+                            backgroundColor: '#22c55e',
+                            borderRadius: 3,
+                            maxBarThickness: 28,
+                        },
+                        {
+                            label: 'No Contract',
+                            data: noContractData,
+                            backgroundColor: '#f97316',
+                            borderRadius: 3,
+                            maxBarThickness: 28,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            align: 'end',
+                            labels: {
+                                color: '#6b7280',
+                                font: { size: 11 },
+                                usePointStyle: true,
+                                pointStyle: 'circle',
+                                boxWidth: 8,
+                                padding: 12,
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1e293b',
+                            titleFont: { size: 12 },
+                            bodyFont: { size: 11 },
+                            padding: 10,
+                            cornerRadius: 6,
+                        }
+                    },
+                    scales: {
+                        x: {
+                            stacked: true,
+                            grid: { display: false },
+                            ticks: { color: '#6b7280', font: { size: 11, weight: '500' } },
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            grid: { color: '#f3f4f6' },
+                            ticks: { color: '#9ca3af', font: { size: 11 }, stepSize: 1 },
                         }
                     }
                 }
@@ -175,13 +260,23 @@ export class HrDashboard extends Component{
                     datasets: [{
                         label: 'Total Leaves',
                         data: barData,
-                        backgroundColor: barColor,
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 5,
+                        borderSkipped: false,
+                        maxBarThickness: 40,
                     }]
                 },
                 options: {
                     responsive: true,
+                    maintainAspectRatio: false,
                     plugins: {
+                        legend: { display: false },
                         tooltip: {
+                            backgroundColor: '#1e293b',
+                            cornerRadius: 6,
+                            padding: 10,
+                            titleFont: { size: 13 },
+                            bodyFont: { size: 12 },
                             callbacks: {
                                 label: function (context) {
                                     const st = fData[context.dataIndex];
@@ -193,6 +288,17 @@ export class HrDashboard extends Component{
                                     return `Total: ${context.raw}`;
                                 }
                             }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#6b7280', font: { size: 12, weight: '500' } },
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#f3f4f6' },
+                            ticks: { color: '#9ca3af', font: { size: 12 }, stepSize: 1 },
                         }
                     }
                 }
@@ -209,18 +315,38 @@ export class HrDashboard extends Component{
                     datasets: [{
                         data: pieData.map(d => d.leave),
                         backgroundColor: colors,
+                        borderWidth: 2,
+                        borderColor: '#fff',
+                        hoverOffset: 4,
                     }]
                 },
                 options: {
                     responsive: true,
+                    maintainAspectRatio: true,
+                    cutout: '50%',
                     plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom',
+                            labels: {
+                                color: '#6b7280',
+                                font: { size: 10 },
+                                usePointStyle: true,
+                                pointStyle: 'circle',
+                                padding: 8,
+                            }
+                        },
                         tooltip: {
+                            backgroundColor: '#1e293b',
+                            cornerRadius: 6,
+                            padding: 10,
                             callbacks: {
                                 label: function (context) {
                                     const label = context.label || '';
                                     const value = context.raw || 0;
-                                    const percentage = (value / d3.sum(pieData.map(d => d.leave)) * 100).toFixed(2);
-                                    return `${label}: ${value} (${percentage}%)`;
+                                    const total = pieData.reduce((a, b) => a + b.leave, 0);
+                                    const percentage = total > 0 ? (value / total * 100).toFixed(1) : 0;
+                                    return ` ${label}: ${value} (${percentage}%)`;
                                 }
                             }
                         }
@@ -235,7 +361,7 @@ export class HrDashboard extends Component{
         }
     }
     async update_join_resign_trends() {
-        const colors = ['#3b82f6', '#22c55e', '#8b5cf6', '#f97316', '#06b6d4', '#ec4899', '#14b8a6', '#eab308', '#6366f1', '#ef4444', '#84cc16', '#f43f5e'];
+        const colors = ['#3b82f6', '#ef4444', '#8b5cf6', '#f97316', '#06b6d4', '#ec4899', '#14b8a6', '#eab308'];
         const data = await this.orm.call('hr.employee', 'join_resign_trends', []);
         if (data) {
             const labels = data[0].values.map(d => d.l_month);
@@ -243,42 +369,40 @@ export class HrDashboard extends Component{
                 label: dataset.name,
                 data: dataset.values.map(d => d.count),
                 borderColor: colors[index % colors.length],
-                fill: false,
-                tension: 0.1,
-                borderWidth: 2
+                backgroundColor: colors[index % colors.length] + '15',
+                fill: index === 0,
+                tension: 0.35,
+                borderWidth: 2,
+                pointRadius: 3,
+                pointHoverRadius: 5,
+                pointBackgroundColor: '#fff',
+                pointBorderWidth: 2,
             }));
             const ctx = document.getElementById('lineChart').getContext('2d');
             const lineChart = new Chart(ctx, {
                 type: 'line',
-                data: {
-                    labels: labels,
-                    datasets: datasets
-                },
+                data: { labels, datasets },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
                     plugins: {
                         legend: {
-                            display: true,
-                            labels: {
-                                color: 'black'
-                            }
+                            labels: { color: '#6b7280', font: { size: 11 }, usePointStyle: true, pointStyle: 'circle', padding: 12 }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1e293b', cornerRadius: 6, padding: 10,
                         }
                     },
                     scales: {
                         x: {
-                            type: 'category',
-                            title: {
-                                display: true,
-                                text: 'Month'
-                            }
+                            grid: { display: false },
+                            ticks: { color: '#9ca3af', font: { size: 11 } },
                         },
                         y: {
                             beginAtZero: true,
-                            title: {
-                                display: true,
-                                text: 'Count'
-                            }
+                            grid: { color: '#f3f4f6' },
+                            ticks: { color: '#9ca3af', font: { size: 11 } },
                         }
                     }
                 }
@@ -286,12 +410,14 @@ export class HrDashboard extends Component{
         }
     }
     async update_monthly_attrition() {
-        const colors = ['#3b82f6', '#22c55e', '#8b5cf6', '#f97316', '#06b6d4', '#ec4899', '#14b8a6', '#eab308', '#6366f1', '#ef4444', '#84cc16', '#f43f5e'];
         const data = await this.orm.call('hr.employee', 'get_attrition_rate', []);
         if (data) {
             const labels = data.map(d => d.month);
             const attritionData = data.map(d => d.attrition_rate);
             const ctx = document.getElementById('attritionRateChart').getContext('2d');
+            const gradient = ctx.createLinearGradient(0, 0, 0, 220);
+            gradient.addColorStop(0, 'rgba(239, 68, 68, 0.15)');
+            gradient.addColorStop(1, 'rgba(239, 68, 68, 0)');
             const attritionRateChart = new Chart(ctx, {
                 type: 'line',
                 data: {
@@ -299,46 +425,40 @@ export class HrDashboard extends Component{
                     datasets: [{
                         label: 'Attrition Rate',
                         data: attritionData,
-                        backgroundColor: colors[0],
-                        borderColor: colors[0],
-                        fill: false,
-                        tension: 0.1,
+                        backgroundColor: gradient,
+                        borderColor: '#ef4444',
+                        fill: true,
+                        tension: 0.35,
                         pointRadius: 3,
-                        pointHoverRadius: 6,
+                        pointHoverRadius: 5,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#ef4444',
+                        pointBorderWidth: 2,
+                        borderWidth: 2,
                     }]
                 },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
                     plugins: {
-                        tooltip: {
-                            callbacks: {
-                                label: function (context) {
-                                    return `Attrition Rate: ${context.raw}`;
-                                }
-                            }
-                        },
                         legend: {
-                            display: true,
-                            position: 'top',
-                            labels: {
-                                color: 'black'
-                            }
+                            labels: { color: '#6b7280', font: { size: 11 }, usePointStyle: true, pointStyle: 'circle', padding: 12 }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1e293b', cornerRadius: 6, padding: 10,
+                            callbacks: { label: (ctx) => ` Rate: ${ctx.raw}%` }
                         }
                     },
                     scales: {
                         x: {
-                            title: {
-                                display: true,
-                                text: 'Month'
-                            }
+                            grid: { display: false },
+                            ticks: { color: '#9ca3af', font: { size: 11 } },
                         },
                         y: {
                             beginAtZero: true,
-                            title: {
-                                display: true,
-                                text: 'Attrition Rate'
-                            }
+                            grid: { color: '#f3f4f6' },
+                            ticks: { color: '#9ca3af', font: { size: 11 } },
                         }
                     }
                 }
@@ -351,6 +471,9 @@ export class HrDashboard extends Component{
             const labels = data.map(d => d.l_month);
             const leaveData = data.map(d => d.leave);
             const ctx = document.getElementById('leaveTrendChart').getContext('2d');
+            const gradient = ctx.createLinearGradient(0, 0, 0, 220);
+            gradient.addColorStop(0, 'rgba(59, 130, 246, 0.18)');
+            gradient.addColorStop(1, 'rgba(59, 130, 246, 0)');
             const leaveTrendChart = new Chart(ctx, {
                 type: 'line',
                 data: {
@@ -358,46 +481,40 @@ export class HrDashboard extends Component{
                     datasets: [{
                         label: 'Leaves Taken',
                         data: leaveData,
-                        backgroundColor: 'rgba(59, 130, 246, 0.15)',
-                        borderColor: 'rgba(59, 130, 246, 1)',
+                        backgroundColor: gradient,
+                        borderColor: '#3b82f6',
                         fill: true,
-                        tension: 0.1,
+                        tension: 0.35,
                         pointRadius: 3,
-                        pointHoverRadius: 6
+                        pointHoverRadius: 5,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#3b82f6',
+                        pointBorderWidth: 2,
+                        borderWidth: 2,
                     }]
                 },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
                     plugins: {
-                        tooltip: {
-                            callbacks: {
-                                label: function (context) {
-                                    return `Leaves: ${context.raw}`;
-                                }
-                            }
-                        },
                         legend: {
-                            display: true,
-                            position: 'top',
-                            labels: {
-                                color: 'black'
-                            }
+                            labels: { color: '#6b7280', font: { size: 11 }, usePointStyle: true, pointStyle: 'circle', padding: 12 }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1e293b', cornerRadius: 6, padding: 10,
+                            callbacks: { label: (ctx) => ` Leaves: ${ctx.raw}` }
                         }
                     },
                     scales: {
                         x: {
-                            title: {
-                                display: true,
-                                text: 'Month'
-                            }
+                            grid: { display: false },
+                            ticks: { color: '#9ca3af', font: { size: 11 } },
                         },
                         y: {
                             beginAtZero: true,
-                            title: {
-                                display: true,
-                                text: 'Number of Leaves'
-                            }
+                            grid: { color: '#f3f4f6' },
+                            ticks: { color: '#9ca3af', font: { size: 11 }, stepSize: 1 },
                         }
                     }
                 }
@@ -405,52 +522,53 @@ export class HrDashboard extends Component{
         }
     }
     async render_employee_skill() {
-        const colors = ['#3b82f6', '#22c55e', '#8b5cf6', '#f97316', '#06b6d4', '#ec4899', '#14b8a6', '#eab308', '#6366f1', '#ef4444', '#84cc16', '#f43f5e', '#a855f7', '#0ea5e9', '#d946ef'];
+        const colors = ['#3b82f6', '#8b5cf6', '#06b6d4', '#f97316', '#22c55e',
+            '#ec4899', '#14b8a6', '#eab308', '#6366f1', '#ef4444',
+            '#84cc16', '#f43f5e', '#a855f7', '#0ea5e9', '#d946ef'];
         const data = await this.orm.call('hr.employee', 'get_employee_skill', []);
         if (data) {
             const labels = data.map(d => d.skills);
             const skillData = data.map(d => d.progress);
             const ctx = document.getElementById('skillChart').getContext('2d');
             const skillChart = new Chart(ctx, {
-                type: 'polarArea',
+                type: 'radar',
                 data: {
                     labels: labels,
                     datasets: [{
-                        label: 'Skill ',
+                        label: 'Skill Level',
                         data: skillData,
-                        backgroundColor: colors,
-                        borderColor: ['white'],
-                        borderWidth: 2
+                        backgroundColor: 'rgba(59, 130, 246, 0.15)',
+                        borderColor: '#3b82f6',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#3b82f6',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 1,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        tooltip: {
-                            callbacks: {
-                                label: function (context) {
-                                    return `Skill: ${context.raw}`;
-                                }
-                            }
-                        },
                         legend: {
-                            display: true,
-                            position: 'right',
-                            labels: {
-                                color: 'black'
-                            }
+                            display: false,
+                        },
+                        tooltip: {
+                            backgroundColor: '#1e293b', cornerRadius: 6, padding: 10,
+                            callbacks: { label: (ctx) => ` Level: ${ctx.raw}` }
                         }
                     },
-                   scales: {
-                    r: {
-                        beginAtZero: true,
-                        ticks: {
-                            stepSize: 1
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            grid: { color: '#e5e7eb' },
+                            angleLines: { color: '#e5e7eb' },
+                            pointLabels: { color: '#6b7280', font: { size: 11 } },
+                            ticks: { display: false, stepSize: 1 },
                         }
                     }
                 }
-            }
             });
         }
     }

@@ -184,9 +184,9 @@
                 </div>
             </div>
 
-            <!-- Department Chart -->
+            <!-- Department Charts -->
             <div class="row g-3 mb-3">
-                <div class="col-md-5">
+                <div class="col-md-6">
                     <div class="hr-card position-relative">
                         <div class="card-body">
                             <div class="hr-card-title">Department Distribution</div>
@@ -196,17 +196,36 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-md-6">
+                    <div class="hr-card">
+                        <div class="card-body">
+                            <div class="hr-card-title">Contract Status by Department</div>
+                            <div class="chart-wrapper">
+                                <canvas id="deptGenderChart"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="hr-section-title">Analytics</div>
             <!-- Monthly Leave Analysis -->
             <div class="row g-3 mb-3">
-                <div class="col-12">
+                <div class="col-md-7">
                     <div class="hr-card">
                         <div class="card-body">
                             <div class="hr-card-title">Monthly Leave Analysis</div>
-                            <div class="leave_graph" t-ref="leave_graph">
+                            <div class="chart-wrapper" t-ref="leave_graph">
                                 <canvas id="leave_barChart"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="hr-card">
+                        <div class="card-body">
+                            <div class="hr-card-title">Leave by Department</div>
+                            <div class="chart-wrapper">
                                 <canvas id="leave_doughnutChart"/>
                             </div>
                         </div>
