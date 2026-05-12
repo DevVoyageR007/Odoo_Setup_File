@@ -14,6 +14,7 @@
     'license': 'LGPL-3',
     'depends': [
         'sd_core',
+        'sd_sales_return',
         'sale',
         'sale_stock',
         'account',
@@ -24,6 +25,8 @@
         'security/ir.model.access.csv',
         'data/sd_change_request_data.xml',
         'wizard/change_request_reject_wizard_views.xml',
+        'wizard/change_request_report_wizard_views.xml',
+        'reports/change_request_report.xml',
         'views/sd_change_request_views.xml',
         'views/sd_change_request_menu.xml',
         'views/sale_order_views.xml',

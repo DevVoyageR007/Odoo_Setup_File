@@ -3,3 +3,4 @@ access_sd_sales_return_user,sd.sales.return.user,model_sd_sales_return,sd_sales_
 access_sd_sales_return_approver,sd.sales.return.approver,model_sd_sales_return,sd_sales_return.group_sd_sales_return_approver,1,1,1,0
 access_sd_sales_return_line_user,sd.sales.return.line.user,model_sd_sales_return_line,sd_sales_return.group_sd_sales_return_user,1,1,1,0
 access_sd_sales_return_line_approver,sd.sales.return.line.approver,model_sd_sales_return_line,sd_sales_return.group_sd_sales_return_approver,1,1,1,0
+access_sd_sales_return_report_wizard,sd.sales.return.report.wizard,model_sd_sales_return_report_wizard,sd_sales_return.group_sd_sales_return_user,1,1,1,0

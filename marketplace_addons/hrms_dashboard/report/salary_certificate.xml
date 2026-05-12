@@ -17,7 +17,7 @@
                         <!-- Ref & Date -->
                         <div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 11px; color: #6b7280;">
                             <span>Ref: <t t-esc="employee.name"/> / <t t-esc="employee.identification_id or 'N/A'"/></span>
-                            <span>Date: <t t-esc="context_today().strftime('%B %d, %Y')"/></span>
+                            <span>Date: <t t-esc="today.strftime('%B %d, %Y')"/></span>
                         </div>
 
                         <!-- Body -->
@@ -42,8 +42,8 @@
                             <tr>
                                 <td style="padding: 6px 10px; border: 1px solid #e5e7eb; background: #f9fafb; font-weight: 600;">Employment Type</td>
                                 <td style="padding: 6px 10px; border: 1px solid #e5e7eb;">
-                                    <t t-if="employee.contract_id">
-                                        <t t-esc="employee.contract_id.contract_type or 'N/A'"/>
+                                    <t t-if="employee.contract_type_id">
+                                        <t t-esc="employee.contract_type_id.name"/>
                                     </t>
                                     <t t-else="">N/A</t>
                                 </td>
@@ -69,11 +69,11 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <t t-if="employee.contract_id">
+                                <t t-if="employee.is_in_contract">
                                     <tr>
                                         <td style="padding: 6px 10px; border: 1px solid #e5e7eb;">Basic Salary</td>
                                         <td style="padding: 6px 10px; border: 1px solid #e5e7eb; text-align: right;">
-                                            <t t-esc="employee.contract_id.wage" t-options='{"widget": "monetary", "display_currency": employee.company_id.currency_id}'/>
+                                            <t t-esc="employee.contract_wage" t-options='{"widget": "monetary", "display_currency": employee.company_id.currency_id}'/>
                                         </td>
                                     </tr>
                                 </t>

@@ -11,7 +11,7 @@
                     <div style="text-align: center; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #1e293b;">
                         <h2 style="margin: 0 0 4px; font-size: 18px; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: 1px;">KPI Report</h2>
                         <p style="margin: 0; font-size: 11px; color: #6b7280;">
-                            Employee Performance Overview — <t t-esc="context_today().strftime('%B %Y')"/>
+                            Employee Performance Overview — <t t-esc="today.strftime('%B %Y')"/>
                         </p>
                     </div>
 
@@ -24,7 +24,7 @@
                         </div>
                         <div style="text-align: right;">
                             <strong>Employee ID:</strong> <t t-esc="employee.identification_id or 'N/A'"/><br/>
-                            <strong>Report Date:</strong> <t t-esc="context_today().strftime('%B %d, %Y')"/>
+                            <strong>Report Date:</strong> <t t-esc="today.strftime('%B %d, %Y')"/>
                         </div>
                     </div>
 
@@ -51,7 +51,15 @@
                                     <td style="padding: 6px 10px; border: 1px solid #e5e7eb; text-align: center;">
                                         <t t-if="goal.get('progress')">
                                             <div style="background: #e5e7eb; border-radius: 4px; overflow: hidden; height: 8px;">
-                                                <div t-attf-style="background: #{goal['progress'] >= 100 ? '#22c55e' : goal['progress'] >= 60 ? '#3b82f6' : '#f97316'}; height: 100%; width: #{min(goal['progress'], 100)}%;"/>
+                                                <t t-if="goal['progress'] >= 100">
+                                                    <div t-attf-style="background: #22c55e; height: 100%; width: #{min(goal['progress'], 100)}%;"/>
+                                                </t>
+                                                <t t-elif="goal['progress'] >= 60">
+                                                    <div t-attf-style="background: #3b82f6; height: 100%; width: #{min(goal['progress'], 100)}%;"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <div t-attf-style="background: #f97316; height: 100%; width: #{min(goal['progress'], 100)}%;"/>
+                                                </t>
                                             </div>
                                             <span style="font-size: 10px;"><t t-esc="int(goal['progress'])"/>%</span>
                                         </t>

@@ -34,7 +34,7 @@ class ReportKPI(models.AbstractModel):
                     goals.append({
                         'name': g.definition_id.name if g.definition_id else g.name,
                         'definition': g.definition_id.description or '',
-                        'target': g.target or 0,
+                        'target': g.target_goal or 0,
                         'current': g.current or 0,
                         'progress': g.completeness or 0,
                     })

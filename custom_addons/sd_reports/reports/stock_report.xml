@@ -15,72 +15,108 @@
     <template id="stock_report_pdf">
         <t t-call="web.html_container">
             <t t-call="web.external_layout">
-                <style>
-                    .stock-table { border-collapse: collapse; width: 100%; }
-                    .stock-table th, .stock-table td { border: 1px solid #333; padding: 4px 8px; font-size: 11px; }
-                    .stock-table th { background-color: #f0f0f0; font-weight: bold; }
-                    .stock-table .text-right { text-align: right; }
-                    .total-table { border-collapse: collapse; width: 100%; }
-                    .total-table th, .total-table td { border: 1px solid #333; padding: 6px 8px; font-size: 12px; font-weight: bold; background-color: #f5e6a8; }
-                </style>
-                <div class="page">
-                    <h2 class="text-center">Stock Report</h2>
-                    <div class="row mt-2 mb-3">
-                        <div class="col-4">
-                            <strong>Category:</strong> <span t-esc="filters.get('category', 'All')"/>
-                        </div>
-                        <div class="col-4">
-                            <strong>Product:</strong> <span t-esc="filters.get('product', 'All')"/>
-                        </div>
-                        <div class="col-4 text-end">
-                            <strong>Location:</strong> <span t-esc="filters.get('location', 'All Locations')"/>
-                        </div>
-                    </div>
+                <div class="page" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px; padding: 10px 0;">
 
-                    <!-- Category grouped view -->
+                    <!-- Title -->
+                    <h2 style="text-align: center; margin: 0 0 6px; font-size: 16px; color: #1e293b;">Stock Report</h2>
+                    <p style="text-align: center; margin: 0 0 20px; font-size: 11px; color: #6b7280;">
+                        Inventory valuation and stock position
+                    </p>
+
+                    <!-- Filters -->
+                    <table style="width: 100%; margin-bottom: 16px; font-size: 11px;">
+                        <tr>
+                            <td style="padding: 4px 0; width: 33%;"><strong>Category:</strong> <t t-esc="filters.get('category', 'All')"/></td>
+                            <td style="padding: 4px 0; width: 34%;"><strong>Product:</strong> <t t-esc="filters.get('product', 'All')"/></td>
+                            <td style="padding: 4px 0; text-align: right; width: 33%;"><strong>Location:</strong> <t t-esc="filters.get('location', 'All Locations')"/></td>
+                        </tr>
+                    </table>
+
+                    <!-- Grouped Tables -->
                     <t t-foreach="grouped" t-as="group_key">
-                        <h5 class="mt-4 mb-1">
+                        <div style="background: #f1f5f9; padding: 6px 10px; font-weight: bold; font-size: 11px; color: #334155; border-left: 3px solid #2563eb; margin-top: 14px;">
                             <t t-esc="group_key"/>
-                        </h5>
-                        <table class="stock-table">
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse;">
                             <thead>
                                 <tr>
-                                    <th>Product</th>
-                                    <th>Code</th>
-                                    <th>Location</th>
-                                    <th class="text-right">On Hand</th>
-                                    <th class="text-right">Reserved</th>
-                                    <th class="text-right">Available</th>
-                                    <th class="text-right">Cost Price</th>
-                                    <th class="text-right">Stock Value</th>
+                                    <th style="padding: 6px 8px; border: 1px solid #cbd5e1; background: #334155; color: #fff; font-size: 9px; text-transform: uppercase; text-align: center; width: 4%;">#</th>
+                                    <th style="padding: 6px 8px; border: 1px solid #cbd5e1; background: #334155; color: #fff; font-size: 9px; text-transform: uppercase;">Product</th>
+                                    <th style="padding: 6px 8px; border: 1px solid #cbd5e1; background: #334155; color: #fff; font-size: 9px; text-transform: uppercase;">Code</th>
+                                    <th style="padding: 6px 8px; border: 1px solid #cbd5e1; background: #334155; color: #fff; font-size: 9px; text-transform: uppercase;">Location</th>
+                                    <th style="padding: 6px 8px; border: 1px solid #cbd5e1; background: #334155; color: #fff; font-size: 9px; text-transform: uppercase; text-align: right;">On Hand</th>
+                                    <th style="padding: 6px 8px; border: 1px solid #cbd5e1; background: #334155; color: #fff; font-size: 9px; text-transform: uppercase; text-align: right;">Reserved</th>
+                                    <th style="padding: 6px 8px; border: 1px solid #cbd5e1; background: #334155; color: #fff; font-size: 9px; text-transform: uppercase; text-align: right;">Available</th>
+                                    <th style="padding: 6px 8px; border: 1px solid #cbd5e1; background: #334155; color: #fff; font-size: 9px; text-transform: uppercase; text-align: right;">Cost Price</th>
+                                    <th style="padding: 6px 8px; border: 1px solid #cbd5e1; background: #334155; color: #fff; font-size: 9px; text-transform: uppercase; text-align: right;">Stock Value</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr t-foreach="grouped[group_key]" t-as="line" t-key="line_index">
-                                    <td><t t-esc="line['product_name']"/></td>
-                                    <td><t t-esc="line['default_code']"/></td>
-                                    <td><t t-esc="line['location_name']"/></td>
-                                    <td class="text-right"><t t-esc="line['qty_on_hand']"/></td>
-                                    <td class="text-right"><t t-esc="line['qty_reserved']"/></td>
-                                    <td class="text-right"><t t-esc="line['qty_available']"/></td>
-                                    <td class="text-right"><t t-esc="line['cost_price']"/></td>
-                                    <td class="text-right"><t t-esc="line['stock_value']"/></td>
+                                    <td style="padding: 5px 8px; border: 1px solid #e2e8f0; text-align: center; color: #6b7280; font-size: 10px;">
+                                        <t t-esc="line_index + 1"/>
+                                    </td>
+                                    <td style="padding: 5px 8px; border: 1px solid #e2e8f0; font-size: 10px;">
+                                        <t t-esc="line['product_name']"/>
+                                    </td>
+                                    <td style="padding: 5px 8px; border: 1px solid #e2e8f0; font-size: 10px;">
+                                        <t t-esc="line['default_code']"/>
+                                    </td>
+                                    <td style="padding: 5px 8px; border: 1px solid #e2e8f0; font-size: 10px;">
+                                        <t t-esc="line['location_name']"/>
+                                    </td>
+                                    <td style="padding: 5px 8px; border: 1px solid #e2e8f0; text-align: right; font-size: 10px;">
+                                        <t t-esc="line['qty_on_hand']"/>
+                                    </td>
+                                    <td style="padding: 5px 8px; border: 1px solid #e2e8f0; text-align: right; font-size: 10px;">
+                                        <t t-esc="line['qty_reserved']"/>
+                                    </td>
+                                    <td style="padding: 5px 8px; border: 1px solid #e2e8f0; text-align: right; font-size: 10px;">
+                                        <t t-if="line['qty_available'] &lt; 0">
+                                            <span style="color: #dc2626; font-weight: bold;" t-esc="line['qty_available']"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="line['qty_available']"/>
+                                        </t>
+                                    </td>
+                                    <td style="padding: 5px 8px; border: 1px solid #e2e8f0; text-align: right; font-size: 10px;">
+                                        <t t-esc="line['cost_price']"/>
+                                    </td>
+                                    <td style="padding: 5px 8px; border: 1px solid #e2e8f0; text-align: right; font-size: 10px; font-weight: bold;">
+                                        <t t-esc="line['stock_value']"/>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
                     </t>
 
+                    <!-- Empty State -->
+                    <t t-if="not lines">
+                        <div style="text-align: center; padding: 30px 10px; color: #94a3b8; border: 1px dashed #cbd5e1; margin-top: 14px;">
+                            No stock data found for the selected filters
+                        </div>
+                    </t>
+
                     <!-- Grand Total -->
-                    <table class="total-table mt-3">
-                        <tr>
-                            <th>Grand Total</th>
-                            <th colspan="2"/>
-                            <th class="text-right">On Hand: <t t-esc="total_qty"/></th>
-                            <th class="text-right">Reserved: <t t-esc="total_reserved"/></th>
-                            <th class="text-right">Available: <t t-esc="total_available"/></th>
-                            <th colspan="2" class="text-right">Stock Value: <t t-esc="total_value"/></th>
-                        </tr>
-                    </table>
+                    <t t-if="lines">
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 14px;">
+                            <tr>
+                                <td style="padding: 8px 10px; border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: bold; font-size: 11px;">Grand Total</td>
+                                <td style="padding: 8px 10px; border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: bold; text-align: right; font-size: 11px;">
+                                    On Hand: <t t-esc="total_qty"/>
+                                </td>
+                                <td style="padding: 8px 10px; border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: bold; text-align: right; font-size: 11px;">
+                                    Reserved: <t t-esc="total_reserved"/>
+                                </td>
+                                <td style="padding: 8px 10px; border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: bold; text-align: right; font-size: 11px;">
+                                    Available: <t t-esc="total_available"/>
+                                </td>
+                                <td style="padding: 8px 10px; border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: bold; text-align: right; font-size: 11px;">
+                                    Stock Value: <t t-esc="total_value"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </t>
 
                 </div>
             </t>

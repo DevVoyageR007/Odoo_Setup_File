@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Report Action -->
+    <record id="action_report_change_request_pdf" model="ir.actions.report">
+        <field name="name">Change Request Report</field>
+        <field name="model">sd.change.request.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sd_change_request.change_request_report_pdf</field>
+        <field name="report_file">sd_change_request.change_request_report_pdf</field>
+        <field name="print_report_name">'Change Request Report'</field>
+    </record>
+
+    <!-- PDF Template -->
+    <template id="change_request_report_pdf">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px; padding: 10px 0;">
+
+                    <h2 style="text-align: center; margin: 0 0 6px; font-size: 16px; color: #1e293b;">Change Request Report</h2>
+                    <p style="text-align: center; margin: 0 0 20px; font-size: 11px; color: #6b7280;">
+                        Change request history summary
+                    </p>
+
+                    <!-- Filters -->
+                    <table style="width: 100%; margin-bottom: 16px; font-size: 11px;">
+                        <tr>
+                            <td style="padding: 4px 0; width: 20%;"><strong>From:</strong> <t t-esc="date_from"/></td>
+                            <td style="padding: 4px 0; width: 20%;"><strong>To:</strong> <t t-esc="date_to"/></td>
+                            <td style="padding: 4px 0; width: 20%;"><strong>Customer:</strong> <t t-esc="partner"/></td>
+                            <td style="padding: 4px 0; width: 20%;"><strong>Source:</strong> <t t-esc="source"/></td>
+                            <td style="padding: 4px 0; text-align: right; width: 20%;"><strong>Status:</strong> <t t-esc="state"/></td>
+                        </tr>
+                    </table>
+
+                    <!-- Requests Table -->
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase; text-align: center;">#</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Reference</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Source</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Customer</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Created</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Status</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Requested By</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Approved By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="requests" t-as="req">
+                                <tr>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; color: #6b7280; text-align: center; font-size: 10px;"><t t-esc="req_index + 1"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="req['name']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="req['source']"/>: <t t-esc="req['source_ref']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="req['customer']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="req['create_date']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="req['state']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="req['requested_by']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="req['approved_by']"/></td>
+                                </tr>
+                                <!-- Line changes detail -->
+                                <t t-if="req.get('line_changes')">
+                                    <tr t-foreach="req['line_changes']" t-as="lc">
+                                        <td style="border: 1px solid #e2e8f0;"/>
+                                        <td colspan="2" style="padding: 4px 6px 4px 24px; border: 1px solid #e2e8f0; font-size: 9px; color: #6b7280;">
+                                            <t t-esc="lc['product']"/>
+                                        </td>
+                                        <td colspan="2" style="padding: 4px 6px; border: 1px solid #e2e8f0; font-size: 9px; color: #6b7280;">
+                                            Changes: <t t-esc="lc['changes']"/>
+                                        </td>
+                                        <td colspan="3" style="padding: 4px 6px; border: 1px solid #e2e8f0; font-size: 9px; color: #6b7280;">
+                                            Qty: <t t-esc="lc['old_qty']"/> → <t t-esc="lc['new_qty']"/> | Price: <t t-esc="lc['old_price']"/> → <t t-esc="lc['new_price']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                            <t t-if="not requests">
+                                <tr>
+                                    <td colspan="8" style="padding: 20px 10px; border: 1px solid #e2e8f0; text-align: center; color: #94a3b8;">
+                                        No change requests found for the selected period
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="8" style="padding: 8px 8px; border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: bold;">
+                                    Total: <t t-esc="total_requests"/> change requests
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

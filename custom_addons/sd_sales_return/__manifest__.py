@@ -20,6 +20,8 @@
         'security/ir.model.access.csv',
         'data/sales_return_data.xml',
         'wizard/sales_return_reject_wizard_views.xml',
+        'wizard/sales_return_report_wizard_views.xml',
+        'reports/sales_return_report.xml',
         'views/sales_return_views.xml',
         'views/sales_return_action.xml',
         'views/sales_return_menu.xml',

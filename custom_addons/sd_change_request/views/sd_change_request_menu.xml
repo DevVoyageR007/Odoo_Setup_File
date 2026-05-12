@@ -1,16 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <menuitem id="menu_sd_change_request_root"
+    <menuitem id="menu_sd_change_request_section"
               name="Change Requests"
-              parent="sale.sale_order_menu"
-              sequence="26"
+              parent="sd_sales_return.menu_sd_return_cr_root"
+              sequence="20"
               groups="sd_change_request.group_sd_change_request_user"/>
 
     <menuitem id="menu_sd_change_request"
               name="Change Requests"
-              parent="menu_sd_change_request_root"
+              parent="menu_sd_change_request_section"
               action="action_sd_change_request"
               sequence="10"/>
+
+    <menuitem id="menu_sd_change_request_report"
+              name="Change Request Report"
+              parent="sd_sales_return.menu_sd_return_cr_reports"
+              action="action_sd_change_request_report_wizard"
+              sequence="20"/>
 
 </odoo>

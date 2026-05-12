@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Report Action -->
+    <record id="action_report_sales_return_pdf" model="ir.actions.report">
+        <field name="name">Sales Return Report</field>
+        <field name="model">sd.sales.return.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sd_sales_return.sales_return_report_pdf</field>
+        <field name="report_file">sd_sales_return.sales_return_report_pdf</field>
+        <field name="print_report_name">'Sales Return Report'</field>
+    </record>
+
+    <!-- PDF Template -->
+    <template id="sales_return_report_pdf">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px; padding: 10px 0;">
+
+                    <h2 style="text-align: center; margin: 0 0 6px; font-size: 16px; color: #1e293b;">Sales Return Report</h2>
+                    <p style="text-align: center; margin: 0 0 20px; font-size: 11px; color: #6b7280;">
+                        Return history summary
+                    </p>
+
+                    <!-- Filters -->
+                    <table style="width: 100%; margin-bottom: 16px; font-size: 11px;">
+                        <tr>
+                            <td style="padding: 4px 0; width: 25%;"><strong>From:</strong> <t t-esc="date_from"/></td>
+                            <td style="padding: 4px 0; width: 25%;"><strong>To:</strong> <t t-esc="date_to"/></td>
+                            <td style="padding: 4px 0; width: 25%;"><strong>Customer:</strong> <t t-esc="partner"/></td>
+                            <td style="padding: 4px 0; text-align: right; width: 25%;"><strong>Status:</strong> <t t-esc="state"/></td>
+                        </tr>
+                    </table>
+
+                    <!-- Returns Table -->
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase; text-align: center;">#</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Reference</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Customer</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Date</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Reason</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase; text-align: right;">Amount</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Status</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Requested By</th>
+                                <th style="padding: 8px 6px; border: 1px solid #cbd5e1; background: #1e293b; color: #fff; font-size: 9px; text-transform: uppercase;">Approved By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="returns" t-as="ret">
+                                <tr>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; color: #6b7280; text-align: center; font-size: 10px;"><t t-esc="ret_index + 1"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="ret['name']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="ret['customer']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="ret['date']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="ret['reason']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; text-align: right; font-size: 10px;"><t t-esc="ret['amount_total']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="ret['state']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="ret['requested_by']"/></td>
+                                    <td style="padding: 5px 6px; border: 1px solid #e2e8f0; font-size: 10px;"><t t-esc="ret['approved_by']"/></td>
+                                </tr>
+                                <!-- Line detail -->
+                                <t t-if="ret.get('lines')">
+                                    <tr t-foreach="ret['lines']" t-as="line">
+                                        <td style="border: 1px solid #e2e8f0;"/>
+                                        <td colspan="3" style="padding: 4px 6px 4px 24px; border: 1px solid #e2e8f0; font-size: 9px; color: #6b7280;">
+                                            <t t-esc="line['product']"/>
+                                        </td>
+                                        <td style="border: 1px solid #e2e8f0;"/>
+                                        <td style="padding: 4px 6px; border: 1px solid #e2e8f0; text-align: right; font-size: 9px; color: #6b7280;">
+                                            <t t-esc="line['subtotal']"/>
+                                        </td>
+                                        <td colspan="3" style="padding: 4px 6px; border: 1px solid #e2e8f0; font-size: 9px; color: #6b7280;">
+                                            Delivered: <t t-esc="line['qty_delivered']"/> | Returned: <t t-esc="line['qty_returned']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                            <t t-if="not returns">
+                                <tr>
+                                    <td colspan="9" style="padding: 20px 10px; border: 1px solid #e2e8f0; text-align: center; color: #94a3b8;">
+                                        No sales returns found for the selected period
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="5" style="padding: 8px 8px; border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: bold;">
+                                    Total (<t t-esc="total_returns"/> returns)
+                                </td>
+                                <td style="padding: 8px 8px; border: 1px solid #cbd5e1; background: #f1f5f9; font-weight: bold; text-align: right;">
+                                    <t t-esc="total_amount"/>
+                                </td>
+                                <td colspan="3" style="padding: 8px 8px; border: 1px solid #cbd5e1; background: #f1f5f9;"/>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>
