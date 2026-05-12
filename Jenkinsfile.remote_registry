@@ -21,6 +21,10 @@ pipeline {
         REMOTE_USER      = 'eerna'
         REMOTE_ODOO_CONF = '/opt/jenkins/odoo.conf'
         DB_NAME          = 'Jenkin_TEST'
+
+        // SSH key path inside Jenkins container
+        SSH_KEY = '/var/jenkins_home/.ssh/id_rsa'
+        SSH_OPTS = "-i ${SSH_KEY} -o StrictHostKeyChecking=no"
     }
 
     triggers {
@@ -128,7 +132,7 @@ pipeline {
             steps {
                 echo '==> Deploying to remote server...'
                 sh """
-                    ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${REMOTE_HOST} '
+                    ssh ${SSH_OPTS} ${REMOTE_USER}@${REMOTE_HOST} '
                         docker stop ${CONTAINER} 2>/dev/null || true
                         docker rm ${CONTAINER} 2>/dev/null || true
                         docker pull ${FULL_IMAGE_NAME}:${BUILD_NUMBER}
@@ -176,15 +180,16 @@ pipeline {
             steps {
                 echo "==> Updating changed modules: ${env.CHANGED_ADDONS}"
                 sh """
-                    ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${REMOTE_HOST} \
+                    ssh ${SSH_OPTS} ${REMOTE_USER}@${REMOTE_HOST} \
                         'docker exec ${CONTAINER} \
                             python3 odoo-bin \
                             -c /etc/odoo/odoo.conf \
+                            -d ${DB_NAME} \
                             -u ${env.CHANGED_ADDONS} \
                             --stop-after-init \
                             --no-http'
 
-                    ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${REMOTE_HOST} \
+                    ssh ${SSH_OPTS} ${REMOTE_USER}@${REMOTE_HOST} \
                         'docker restart ${CONTAINER}'
                 """
             }
@@ -226,7 +231,7 @@ pipeline {
                         | xargs -I {} docker rmi ${FULL_IMAGE_NAME}:{} 2>/dev/null || true
 
                     # Clean remote old images
-                    ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${REMOTE_HOST} \
+                    ssh ${SSH_OPTS} ${REMOTE_USER}@${REMOTE_HOST} \
                         'docker image prune -f && \
                          docker images ${FULL_IMAGE_NAME} --format "{{.Tag}}" \
                          | grep -v latest \
@@ -252,7 +257,7 @@ pipeline {
             echo '==> Remote deployment FAILED! Attempting rollback...'
             script {
                 sh """
-                    ssh -o StrictHostKeyChecking=no ${REMOTE_USER}@${REMOTE_HOST} '
+                    ssh ${SSH_OPTS} ${REMOTE_USER}@${REMOTE_HOST} '
                         docker stop ${CONTAINER} 2>/dev/null || true
                         docker rm ${CONTAINER} 2>/dev/null || true
                         docker pull ${FULL_IMAGE_NAME}:latest
