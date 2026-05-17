@@ -11,6 +11,8 @@ class DailyInvoiceReportXlsx(models.AbstractModel):
 
     def generate_xlsx_report(self, workbook, data, objs):
         date = data.get('date', '')
+        zone = data.get('zone', '')
+        block_area = data.get('block_area', '')
         lines = data.get('lines', [])
 
         sheet = workbook.add_worksheet('Daily Invoice Report')
@@ -37,13 +39,21 @@ class DailyInvoiceReportXlsx(models.AbstractModel):
         company = self.env.company
         sheet.write(0, 0, company.name, bold)
         sheet.write(1, 0, f'Daily Invoice Report - {date}', bold)
+        row_idx = 2
+        if zone:
+            sheet.write(row_idx, 0, f'Zone: {zone}', bold)
+            row_idx += 1
+        if block_area:
+            sheet.write(row_idx, 0, f'Block Area: {block_area}', bold)
+            row_idx += 1
 
-        # Headers (row 4)
+        # Headers
+        header_row = row_idx + 1
         for col, title in enumerate(['Customer Name', 'Invoice Amount', 'Number of Invoices']):
-            sheet.write(4, col, title, header)
+            sheet.write(header_row, col, title, header)
 
         # Data rows
-        row = 5
+        row = header_row + 1
         for line in lines:
             sheet.write(row, 0, line['customer_name'], cell_fmt)
             sheet.write(row, 1, line['invoice_amount'], currency_fmt)

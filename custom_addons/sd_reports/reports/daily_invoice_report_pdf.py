@@ -13,6 +13,8 @@ class DailyInvoiceReportPDF(models.AbstractModel):
         return {
             'doc_ids': docids,
             'date': data.get('date'),
+            'zone': data.get('zone', ''),
+            'block_area': data.get('block_area', ''),
             'lines': data.get('lines', []),
             'total_amount': sum(l['invoice_amount'] for l in data.get('lines', [])),
             'total_invoices': sum(l['invoice_count'] for l in data.get('lines', [])),

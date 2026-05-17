@@ -17,6 +17,7 @@
         'account',
         'stock',
         'report_xlsx',
+        'sd_customer_zones',
     ],
     'data': [
         'security/ir.model.access.csv',
