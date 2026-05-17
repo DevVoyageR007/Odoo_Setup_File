@@ -37,6 +37,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && curl -sL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bookworm_amd64.deb -o /tmp/wkhtmltopdf.deb \
     && dpkg -i /tmp/wkhtmltopdf.deb \
     && rm -f /tmp/wkhtmltopdf.deb \
+    && apt-get install -y --no-install-recommends \
+    fonts-noto-core \
+    fonts-noto-cjk \
+    fonts-dejavu-core \
+    fonts-liberation \
+    && fc-cache -f \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/odoo
