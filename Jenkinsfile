@@ -10,14 +10,12 @@ pipeline {
         // Docker & App Config
         IMAGE_NAME   = 'usl-smart-distribution-erp'
         CONTAINER    = 'sd_erp'
-        PORT         = '8819'
+        PORT         = '8019'
         DB_USER      = 'distribution19'
         DB_PASSWORD  = 'distribution19'
         DB_HOST      = 'localhost'
         DB_PORT      = '5432'
-        // Use server IP, not localhost — Jenkins container can't reach host via localhost
         HEALTH_HOST  = '182.160.110.105'
-        // This path is inside the Jenkins container, mounted from host /opt/jenkins/
         ODOO_CONF    = '/opt/jenkins/odoo.conf'
         COMPOSE_FILE = 'docker-compose.yml'
     }
