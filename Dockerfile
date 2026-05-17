@@ -24,6 +24,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     postgresql-client \
     && rm -rf /var/lib/apt/lists/*
 
+# Install wkhtmltopdf for PDF report generation
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    wkhtmltopdf \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /opt/odoo
 
 # Install Python dependencies first (layer caching)
