@@ -24,9 +24,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     postgresql-client \
     && rm -rf /var/lib/apt/lists/*
 
-# Install wkhtmltopdf for PDF report generation
+# Install wkhtmltopdf for PDF report generation (not available in Debian Trixie repos)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    wkhtmltopdf \
+    xfonts-base \
+    xfonts-75dpi \
+    fontconfig \
+    libjpeg62-turbo \
+    libx11-6 \
+    libxext6 \
+    libxrender1 \
+    zlib1g \
+    && curl -sL https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bookworm_amd64.deb -o /tmp/wkhtmltopdf.deb \
+    && dpkg -i /tmp/wkhtmltopdf.deb \
+    && rm -f /tmp/wkhtmltopdf.deb \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/odoo
