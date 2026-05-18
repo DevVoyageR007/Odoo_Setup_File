@@ -1,5 +1,14 @@
 # -*- coding: utf-8 -*-
 from odoo import _, models
+from odoo.exceptions import UserError
+
+# Fields that trigger pricelist recomputation — when these are present
+# alongside discount, the discount change is from the pricelist, not
+# a manual edit by the user.
+_PRICELIST_TRIGGER_FIELDS = {
+    'product_uom_qty', 'product_id', 'price_unit',
+    'technical_price_unit', 'product_uom',
+}
 
 
 class SaleOrderLine(models.Model):
@@ -8,30 +17,21 @@ class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'
 
     def write(self, vals):
-        # Intercept direct discount changes from non-approvers
         if (
             'discount' in vals
             and not self.env.context.get('discount_approval_bypass')
-        ):
-            if not self.env.user.has_group(
+            and not (set(vals) & _PRICELIST_TRIGGER_FIELDS)
+            and not self.env.user.has_group(
                 'sd_discount_approval.group_sd_discount_approver'
-            ):
-                lines_to_intercept = self.filtered(
-                    lambda l: (
-                        not l.display_type
-                        and l.order_id.state in ('draft', 'sent')
-                        and l.discount != vals['discount']
+            )
+        ):
+            new_discount = vals.get('discount') or 0.0
+            for line in self:
+                current_discount = line.discount or 0.0
+                if abs(new_discount - current_discount) > 0.001:
+                    raise UserError(
+                        _('You do not have permission to modify the discount.')
                     )
-                )
-                if lines_to_intercept:
-                    lines_to_intercept._create_line_discount_approval(
-                        vals['discount']
-                    )
-                    # Remove discount so it's not applied
-                    del vals['discount']
-                    if not vals:
-                        return True
-
         return super().write(vals)
 
     def _create_line_discount_approval(self, new_discount):

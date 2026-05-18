@@ -30,6 +30,7 @@
         'security/ir.model.access.csv',
         'data/sd_discount_approval_data.xml',
         'wizard/sd_discount_confirm_wizard_views.xml',
+        'wizard/sd_discount_reject_wizard_views.xml',
         'views/sd_discount_approval_views.xml',
         'views/sd_discount_approval_menu.xml',
         'views/sd_sale_order_views.xml',

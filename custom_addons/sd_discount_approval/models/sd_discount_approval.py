@@ -25,12 +25,23 @@ class DiscountApproval(models.Model):
         ondelete='cascade',
         tracking=True,
         readonly=True,
-        states={'draft': [('readonly', False)]},
     )
     partner_id = fields.Many2one(
         'res.partner',
         string='Customer',
         related='sale_order_id.partner_id',
+        store=True,
+    )
+    zone_id = fields.Many2one(
+        'sd.zone',
+        string='Zone',
+        related='partner_id.zone_id',
+        store=True,
+    )
+    block_area_id = fields.Many2one(
+        'sd.block.area',
+        string='Block Area',
+        related='partner_id.block_area_id',
         store=True,
     )
     company_id = fields.Many2one(
@@ -43,38 +54,33 @@ class DiscountApproval(models.Model):
         related='sale_order_id.currency_id',
     )
     state = fields.Selection([
-        ('draft', 'Draft'),
         ('pending', 'Pending Approval'),
         ('approved', 'Approved'),
         ('rejected', 'Rejected'),
         ('applied', 'Applied'),
         ('cancelled', 'Cancelled'),
         ('confirmed_without_discount', 'Continued Without Discount'),
-    ], string='Status', default='draft', tracking=True, copy=False)
+    ], string='Status', default='pending', tracking=True, copy=False)
     discount_type = fields.Selection([
         ('per_line', 'Per Line'),
         ('global_percent', 'Global Discount (%)'),
         ('global_fixed', 'Fixed Amount'),
     ], string='Discount Type', required=True, tracking=True,
         readonly=True,
-        states={'draft': [('readonly', False)]},
     )
     discount_percentage = fields.Float(
         string='Discount (%)',
         digits='Discount',
         tracking=True,
         readonly=True,
-        states={'draft': [('readonly', False)]},
     )
     discount_amount = fields.Monetary(
         string='Discount Amount',
         readonly=True,
-        states={'draft': [('readonly', False)]},
     )
     reason = fields.Text(
         string='Reason',
         readonly=True,
-        states={'draft': [('readonly', False)]},
     )
     rejection_reason = fields.Text(
         string='Rejection Reason',
@@ -104,7 +110,6 @@ class DiscountApproval(models.Model):
         'approval_id',
         string='Approval Lines',
         readonly=True,
-        states={'draft': [('readonly', False)]},
     )
 
     # === CRUD ===
@@ -112,6 +117,18 @@ class DiscountApproval(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
+            so_id = vals.get('sale_order_id')
+            if so_id:
+                existing = self.search([
+                    ('sale_order_id', '=', so_id),
+                    ('state', 'in', ('pending', 'approved')),
+                ], limit=1)
+                if existing:
+                    raise UserError(_(
+                        'An active discount approval already exists for this '
+                        'Sales Order (%s).',
+                        existing.name,
+                    ))
             if vals.get('name', 'New') == 'New':
                 vals['name'] = self.env['ir.sequence'].next_by_code(
                     'sd.discount.approval'
@@ -119,30 +136,20 @@ class DiscountApproval(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
-        # Only allow state transitions after leaving draft
-        if self.state not in ('draft', False) and 'state' in vals and len(vals) == 1:
-            return super().write(vals)
-        if self.state not in ('draft', False) and any(
-            k != 'state' for k in vals
-        ):
-            # Allow only state changes for non-draft records
-            non_state_vals = {k: v for k, v in vals.items() if k != 'state'}
-            if non_state_vals:
+        # Allow state transitions with cleanup fields (rejection_reason,
+        # approved_by_id, approved_date) on existing records.
+        _allowed_with_state = {'rejection_reason', 'approved_by_id', 'approved_date'}
+        if self.state and 'state' in vals:
+            non_state_keys = {k for k in vals if k != 'state'}
+            if non_state_keys - _allowed_with_state:
                 raise UserError(_(
                     "You cannot modify this record. "
-                    "Only draft records can be edited."
+                    "Only state changes are allowed."
                 ))
+            return super().write(vals)
         return super().write(vals)
 
     # === Workflow Actions ===
-
-    def action_submit(self):
-        for rec in self:
-            if rec.state != 'draft':
-                raise UserError(_("Only draft requests can be submitted."))
-        self.write({'state': 'pending'})
-        for rec in self:
-            rec._send_approval_notification()
 
     def action_approve(self):
         for rec in self:
@@ -176,16 +183,16 @@ class DiscountApproval(models.Model):
 
     def action_cancel(self):
         for rec in self:
-            if rec.state in ('draft', 'pending'):
+            if rec.state == 'pending':
                 rec.write({'state': 'cancelled'})
 
-    def action_reset_to_draft(self):
+    def action_reset_to_pending(self):
         for rec in self:
-            if rec.state != 'rejected':
+            if rec.state not in ('rejected', 'cancelled'):
                 raise UserError(
-                    _("Only rejected requests can be reset to draft.")
+                    _("Only rejected or cancelled requests can be reset to pending.")
                 )
-        self.write({'state': 'draft', 'rejection_reason': False})
+        self.write({'state': 'pending', 'rejection_reason': False})
 
     # === Core Logic ===
 

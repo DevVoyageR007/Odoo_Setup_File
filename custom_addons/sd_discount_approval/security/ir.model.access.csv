@@ -2,3 +2,4 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_sd_discount_approval_approver,sd.discount.approval.approver,sd_discount_approval.model_sd_discount_approval,sd_discount_approval.group_sd_discount_approver,1,1,1,0
 access_sd_discount_approval_line_approver,sd.discount.approval.line.approver,sd_discount_approval.model_sd_discount_approval_line,sd_discount_approval.group_sd_discount_approver,1,1,1,0
 access_sd_discount_confirm_wizard,sd.discount.confirm.wizard,sd_discount_approval.model_sd_discount_confirm_wizard,sales_team.group_sale_salesman,1,1,1,0
+access_sd_discount_reject_wizard,sd.discount.reject.wizard,sd_discount_approval.model_sd_discount_reject_wizard,sd_discount_approval.group_sd_discount_approver,1,1,1,0
