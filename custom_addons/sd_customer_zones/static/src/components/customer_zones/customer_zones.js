@@ -8,11 +8,11 @@ export class CustomerZones extends Component {
     static template = "sd_customer_zones.CustomerZones";
     static props = {};
 
-    // Odoo's $o-colors palette (12 colors)
+    // Professional dark accent palette (12 colors)
     static ZONE_COLORS = [
-        '#8E8E8E', '#E44D4D', '#E87F33', '#E8C82D', '#4B87D9',
-        '#9F628F', '#DB8865', '#2BA8A0', '#4B5BE0', '#E04BA0',
-        '#4BC06A', '#9872E6',
+        '#34495e', '#c0392b', '#d35400', '#f39c12', '#2980b9',
+        '#8e44ad', '#e67e22', '#16a085', '#2c3e8c', '#9b59b6',
+        '#27ae60', '#6c5ce7',
     ];
 
     setup() {
