@@ -8,6 +8,13 @@ export class CustomerZones extends Component {
     static template = "sd_customer_zones.CustomerZones";
     static props = {};
 
+    // Odoo's $o-colors palette (12 colors)
+    static ZONE_COLORS = [
+        '#8E8E8E', '#E44D4D', '#E87F33', '#E8C82D', '#4B87D9',
+        '#9F628F', '#DB8865', '#2BA8A0', '#4B5BE0', '#E04BA0',
+        '#4BC06A', '#9872E6',
+    ];
+
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
@@ -18,13 +25,40 @@ export class CustomerZones extends Component {
             selectedZone: null,
             selectedBlockArea: null,
             blockAreas: [],
-            contacts: [],
+            allContacts: [],
+            searchQuery: "",
             loading: true,
+            summaryStats: {
+                totalContacts: 0,
+                todayInvoices: 0,
+                todayAmount: 0,
+                totalInvoices: 0,
+                totalAmount: 0,
+            },
         });
 
         onWillStart(async () => {
             await this.loadZones();
         });
+    }
+
+    get filteredContacts() {
+        const q = this.state.searchQuery.toLowerCase().trim();
+        if (!q) return this.state.allContacts;
+        return this.state.allContacts.filter(c =>
+            c.name.toLowerCase().includes(q) ||
+            (c.phone && c.phone.toLowerCase().includes(q)) ||
+            (c.email && c.email.toLowerCase().includes(q)) ||
+            (c.block_area_id && c.block_area_id[1].toLowerCase().includes(q))
+        );
+    }
+
+    getZoneAccentColor(colorIndex) {
+        return CustomerZones.ZONE_COLORS[colorIndex] || CustomerZones.ZONE_COLORS[0];
+    }
+
+    onSearchInput(ev) {
+        this.state.searchQuery = ev.target.value;
     }
 
     async loadZones() {
@@ -36,6 +70,87 @@ export class CustomerZones extends Component {
                 ["name", "code", "color", "partner_count", "block_area_count"],
                 { order: "name" },
             );
+
+            // Load invoice stats per zone
+            if (this.state.zones.length > 0) {
+                const zoneIds = this.state.zones.map(z => z.id);
+
+                // Get all active partners grouped by zone
+                const partners = await this.orm.searchRead(
+                    "res.partner",
+                    [["zone_id", "in", zoneIds]],
+                    ["id", "zone_id"],
+                    { limit: 5000 },
+                );
+
+                // Map partnerId -> zoneId
+                const partnerZoneMap = {};
+                const partnersByZone = {};
+                for (const p of partners) {
+                    const zid = p.zone_id[0];
+                    partnerZoneMap[p.id] = zid;
+                    if (!partnersByZone[zid]) partnersByZone[zid] = [];
+                    partnersByZone[zid].push(p.id);
+                }
+
+                const allPartnerIds = Object.keys(partnerZoneMap).map(Number);
+
+                if (allPartnerIds.length > 0) {
+                    // All-time invoices
+                    const allInvoices = await this.orm.searchRead(
+                        "account.move",
+                        [
+                            ["move_type", "=", "out_invoice"],
+                            ["state", "=", "posted"],
+                            ["partner_id", "in", allPartnerIds],
+                        ],
+                        ["partner_id", "amount_total_signed"],
+                        { limit: 10000 },
+                    );
+
+                    // Build zone invoice stats
+                    const zoneInvoiceMap = {};
+                    for (const zid of zoneIds) {
+                        zoneInvoiceMap[zid] = { invoiceCount: 0, invoiceTotal: 0, todayCount: 0, todayTotal: 0 };
+                    }
+                    for (const inv of allInvoices) {
+                        const pid = inv.partner_id[0];
+                        const zid = partnerZoneMap[pid];
+                        if (zid && zoneInvoiceMap[zid]) {
+                            zoneInvoiceMap[zid].invoiceCount += 1;
+                            zoneInvoiceMap[zid].invoiceTotal += inv.amount_total_signed;
+                        }
+                    }
+
+                    // Today's invoices
+                    const today = new Date().toISOString().split("T")[0];
+                    const todayInvoices = await this.orm.searchRead(
+                        "account.move",
+                        [
+                            ["move_type", "=", "out_invoice"],
+                            ["state", "=", "posted"],
+                            ["partner_id", "in", allPartnerIds],
+                            ["invoice_date", "=", today],
+                        ],
+                        ["partner_id", "amount_total_signed"],
+                        { limit: 10000 },
+                    );
+                    for (const inv of todayInvoices) {
+                        const pid = inv.partner_id[0];
+                        const zid = partnerZoneMap[pid];
+                        if (zid && zoneInvoiceMap[zid]) {
+                            zoneInvoiceMap[zid].todayCount += 1;
+                            zoneInvoiceMap[zid].todayTotal += inv.amount_total_signed;
+                        }
+                    }
+
+                    // Merge invoice stats into zone objects
+                    this.state.zones = this.state.zones.map(z => ({
+                        ...z,
+                        ...zoneInvoiceMap[z.id],
+                    }));
+                }
+            }
         } catch (e) {
             console.error("Failed to load zones:", e);
         }
@@ -46,6 +161,8 @@ export class CustomerZones extends Component {
         this.state.loading = true;
         this.state.selectedZone = zone;
         this.state.selectedBlockArea = null;
+        this.state.searchQuery = "";
+        this.state.allContacts = [];
         this.state.view = "zone_detail";
 
         try {
@@ -95,7 +212,11 @@ export class CustomerZones extends Component {
         );
 
         if (contacts.length === 0) {
-            this.state.contacts = [];
+            this.state.allContacts = [];
+            this.state.summaryStats = {
+                totalContacts: 0, todayInvoices: 0, todayAmount: 0,
+                totalInvoices: 0, totalAmount: 0,
+            };
             return;
         }
 
@@ -147,10 +268,26 @@ export class CustomerZones extends Component {
         }
 
         // Merge stats into contacts
-        this.state.contacts = contacts.map(c => {
+        this.state.allContacts = contacts.map(c => {
             const s = statsMap[c.id] || { invoiceCount: 0, invoiceTotal: 0, todayCount: 0, todayTotal: 0 };
             return { ...c, ...s };
         });
+
+        // Compute summary stats
+        const stats = {
+            totalContacts: this.state.allContacts.length,
+            todayInvoices: 0,
+            todayAmount: 0,
+            totalInvoices: 0,
+            totalAmount: 0,
+        };
+        for (const c of this.state.allContacts) {
+            stats.todayInvoices += c.todayCount;
+            stats.todayAmount += c.todayTotal;
+            stats.totalInvoices += c.invoiceCount;
+            stats.totalAmount += c.invoiceTotal;
+        }
+        this.state.summaryStats = stats;
     }
 
     back() {
@@ -158,8 +295,9 @@ export class CustomerZones extends Component {
             this.state.view = "zones";
             this.state.selectedZone = null;
             this.state.selectedBlockArea = null;
-            this.state.contacts = [];
+            this.state.allContacts = [];
             this.state.blockAreas = [];
+            this.state.searchQuery = "";
         }
     }
 
@@ -178,24 +316,6 @@ export class CustomerZones extends Component {
     formatAmount(value) {
         if (!value) return "0.00";
         return value.toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    getCardBgClass(colorIndex) {
-        const bgs = [
-            "bg-light", "bg-primary", "bg-success", "bg-warning",
-            "bg-danger", "bg-info", "bg-light", "bg-dark",
-            "bg-light", "bg-light", "bg-secondary", "bg-light",
-        ];
-        return bgs[colorIndex] || "bg-light";
-    }
-
-    getTextClass(colorIndex) {
-        const texts = [
-            "", "text-white", "text-white", "text-dark",
-            "text-white", "text-white", "", "text-white",
-            "", "", "text-white", "",
-        ];
-        return texts[colorIndex] || "";
     }
 }
 

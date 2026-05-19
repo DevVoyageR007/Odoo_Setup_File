@@ -33,6 +33,7 @@
     ],
     'assets': {
         'web.assets_backend': [
+            'sd_customer_zones/static/src/scss/sd_customer_zones.scss',
             'sd_customer_zones/static/src/components/**/*.js',
             'sd_customer_zones/static/src/components/**/*.xml',
         ],

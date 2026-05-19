@@ -41,12 +41,28 @@
         <field name="name">sd.block.area.list</field>
         <field name="model">sd.block.area</field>
         <field name="arch" type="xml">
-            <list string="Block Areas">
+            <list string="Block Areas" decoration-muted="active == False">
                 <field name="name"/>
                 <field name="code"/>
                 <field name="zone_id"/>
                 <field name="partner_count" string="Contacts"/>
+                <field name="active" column_invisible="1"/>
             </list>
+        </field>
+    </record>
+
+    <!-- ==================== Block Area Search View ==================== -->
+    <record id="sd_block_area_view_search" model="ir.ui.view">
+        <field name="name">sd.block.area.search</field>
+        <field name="model">sd.block.area</field>
+        <field name="arch" type="xml">
+            <search string="Search Block Areas">
+                <field name="name" string="Block Area"/>
+                <field name="code"/>
+                <field name="zone_id"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
+            </search>
         </field>
     </record>
 
@@ -55,6 +71,7 @@
         <field name="name">Block Areas</field>
         <field name="res_model">sd.block.area</field>
         <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="sd_block_area_view_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Create your first block area
