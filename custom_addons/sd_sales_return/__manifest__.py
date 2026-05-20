@@ -29,6 +29,8 @@
     ],
     'assets': {
         'web.assets_backend': [
+            'sd_sales_return/static/src/scss/sd_sales_return.scss',
+            'web/static/lib/Chart/Chart.js',
             'sd_sales_return/static/src/components/**/*.js',
             'sd_sales_return/static/src/**/*.xml',
         ],

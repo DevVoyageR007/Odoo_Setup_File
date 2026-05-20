@@ -11,25 +11,96 @@
             </div>
 
             <!-- STEP 1: Select Customer -->
-            <div t-if="!state.loading and state.step == 'select'" class="row justify-content-center">
-                <div class="col-12 col-lg-8">
-                    <div class="card shadow-sm">
-                        <div class="card-header bg-primary text-white">
-                            <h4 class="mb-0">Create Sales Return</h4>
+            <div t-if="!state.loading and state.step == 'select'">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-8">
+                        <!-- Page Header -->
+                        <div class="d-flex align-items-center mb-4">
+                            <h2 class="mb-0 fw-bold text-dark">
+                                <i class="fa fa-undo me-2" style="color: #2c3e50"/>
+                                Easy Sales Return Form
+                            </h2>
                         </div>
-                        <div class="card-body">
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Select Customer</label>
-                                <select class="form-select form-select-lg"
-                                    t-on-change="onPartnerSelected">
-                                    <option value="">-- Choose a customer --</option>
-                                    <option t-foreach="state.customers" t-as="cust" t-key="cust.id"
-                                        t-att-value="cust.id">
-                                        <t t-esc="cust.name"/>
-                                    </option>
-                                </select>
-                                <div class="form-text">
-                                    Only customers with confirmed sale orders will have returnable products.
+
+                        <!-- Create Sales Return card -->
+                        <div class="card shadow-sm">
+                            <div class="card-header" style="background: #2c3e50;">
+                                <h4 class="mb-0" style="color: #fff;">Create Sales Return</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Select Customer</label>
+                                    <select class="form-select form-select-lg"
+                                        t-on-change="onPartnerSelected">
+                                        <option value="">-- Choose a customer --</option>
+                                        <option t-foreach="state.customers" t-as="cust" t-key="cust.id"
+                                            t-att-value="cust.id">
+                                            <t t-esc="cust.name"/>
+                                        </option>
+                                    </select>
+                                    <div class="form-text">
+                                        Only customers with confirmed sale orders will have returnable products.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Return Stats Cards - 2 per row -->
+                        <div class="sd-return-stats-bar mt-3">
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="sd-return-stat sd-return-red">
+                                        <div class="sd-return-stat-icon"><i class="fa fa-undo"/></div>
+                                        <div>
+                                            <div class="sd-return-stat-value" t-esc="state.returnStats.today_count"/>
+                                            <div class="sd-return-stat-label">Today's Returns</div>
+                                        </div>
+                                        <div class="sd-return-stat-zone">
+                                            <i class="fa fa-map-marker"/>
+                                            <t t-esc="getZoneBreakdownToday()"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="sd-return-stat sd-return-teal">
+                                        <div class="sd-return-stat-icon"><i class="fa fa-money"/></div>
+                                        <div>
+                                            <div class="sd-return-stat-value" t-esc="formatAmount(state.returnStats.today_amount)"/>
+                                            <div class="sd-return-stat-label">Today's Amount</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="sd-return-stat sd-return-indigo">
+                                        <div class="sd-return-stat-icon"><i class="fa fa-file-text"/></div>
+                                        <div>
+                                            <div class="sd-return-stat-value" t-esc="state.returnStats.total_count"/>
+                                            <div class="sd-return-stat-label">Total Returns</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="sd-return-stat sd-return-dark">
+                                        <div class="sd-return-stat-icon"><i class="fa fa-bdt"/> ৳</div>
+                                        <div>
+                                            <div class="sd-return-stat-value" t-esc="formatAmount(state.returnStats.total_amount)"/>
+                                            <div class="sd-return-stat-label">Total Amount</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Monthly Return Chart -->
+                        <div class="card shadow-sm mt-3">
+                            <div class="card-header" style="background: #2c3e50; color: #fff;">
+                                <h6 class="mb-0" style="color: #fff;">
+                                    <i class="fa fa-bar-chart me-2"/>Monthly Return Overview
+                                </h6>
+                            </div>
+                            <div class="card-body p-3">
+                                <div style="position: relative; height: 280px;">
+                                    <canvas id="sdReturnMonthlyChart"/>
                                 </div>
                             </div>
                         </div>

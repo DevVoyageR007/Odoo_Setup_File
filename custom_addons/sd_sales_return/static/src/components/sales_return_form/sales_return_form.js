@@ -1,8 +1,10 @@
 /** @odoo-module **/
 
-import { Component, useState, onWillStart } from "@odoo/owl";
+import { Component, useState, onWillStart, onMounted, onPatched } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+
+let chartInstance = null;
 
 export class SalesReturnForm extends Component {
     static template = "sd_sales_return.SalesReturnForm";
@@ -24,10 +26,35 @@ export class SalesReturnForm extends Component {
             loading: false,
             step: "select",
             returnId: null,
+            returnStats: {
+                today_count: 0,
+                today_amount: 0,
+                pending_count: 0,
+                pending_amount: 0,
+                total_count: 0,
+                total_amount: 0,
+                zone_today: [],
+                zone_pending: [],
+            },
+            chartData: [],
         });
 
         onWillStart(async () => {
-            await this.loadCustomers();
+            await Promise.all([
+                this.loadCustomers(),
+                this.loadReturnStats(),
+                this.loadChartData(),
+            ]);
+        });
+
+        onMounted(() => {
+            this.renderChart();
+        });
+
+        onPatched(() => {
+            if (this.state.step === "select") {
+                setTimeout(() => this.renderChart(), 50);
+            }
         });
     }
 
@@ -43,6 +70,142 @@ export class SalesReturnForm extends Component {
             console.error("Failed to load customers:", e);
         }
         this.state.loading = false;
+    }
+
+    async loadReturnStats() {
+        try {
+            this.state.returnStats = await this.orm.call(
+                "sd.sales.return",
+                "get_return_zone_stats",
+                [],
+            );
+        } catch (e) {
+            console.error("Failed to load return stats:", e);
+        }
+    }
+
+    async loadChartData() {
+        try {
+            this.state.chartData = await this.orm.call(
+                "sd.sales.return",
+                "get_monthly_return_chart",
+                [],
+            );
+        } catch (e) {
+            console.error("Failed to load chart data:", e);
+        }
+    }
+
+    getZoneBreakdownToday() {
+        const zones = this.state.returnStats.zone_today || [];
+        if (zones.length === 0) return "No returns today";
+        return zones.map(z => `${z.name}: ${z.count}`).join(', ');
+    }
+
+    getZoneBreakdownPending() {
+        const zones = this.state.returnStats.zone_pending || [];
+        if (zones.length === 0) return "No pending";
+        return zones.map(z => `${z.name}: ${z.count}`).join(', ');
+    }
+
+    renderChart() {
+        const canvas = document.getElementById("sdReturnMonthlyChart");
+        if (!canvas || this.state.chartData.length === 0) return;
+
+        if (typeof Chart === "undefined") return;
+
+        if (chartInstance) {
+            chartInstance.destroy();
+            chartInstance = null;
+        }
+
+        const labels = this.state.chartData.map(d => d.label);
+        const qtyData = this.state.chartData.map(d => d.qty);
+        const amountData = this.state.chartData.map(d => d.amount);
+        const countData = this.state.chartData.map(d => d.count);
+
+        chartInstance = new Chart(canvas.getContext("2d"), {
+            type: "bar",
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: "Return Qty",
+                        data: qtyData,
+                        backgroundColor: "rgba(41, 128, 185, 0.7)",
+                        borderColor: "#2980b9",
+                        borderWidth: 1,
+                        yAxisID: "y",
+                        order: 2,
+                    },
+                    {
+                        label: "Return Amount",
+                        data: amountData,
+                        type: "line",
+                        borderColor: "#c0392b",
+                        backgroundColor: "rgba(192, 57, 43, 0.1)",
+                        borderWidth: 2,
+                        pointRadius: 4,
+                        pointBackgroundColor: "#c0392b",
+                        fill: true,
+                        yAxisID: "y1",
+                        order: 1,
+                    },
+                ],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: "index",
+                    intersect: false,
+                },
+                plugins: {
+                    legend: {
+                        position: "top",
+                        labels: {
+                            usePointStyle: true,
+                            font: { size: 11 },
+                        },
+                    },
+                    tooltip: {
+                        backgroundColor: "#2c3e50",
+                        titleFont: { size: 12 },
+                        bodyFont: { size: 11 },
+                        padding: 10,
+                        cornerRadius: 6,
+                    },
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 10 } },
+                    },
+                    y: {
+                        position: "left",
+                        title: {
+                            display: true,
+                            text: "Quantity",
+                            font: { size: 11 },
+                        },
+                        grid: { color: "rgba(0,0,0,0.05)" },
+                        ticks: { font: { size: 10 } },
+                        beginAtZero: true,
+                    },
+                    y1: {
+                        position: "right",
+                        title: {
+                            display: true,
+                            text: "Amount (BDT)",
+                            font: { size: 11 },
+                        },
+                        grid: { drawOnChartArea: false },
+                        ticks: { font: { size: 10 } },
+                        beginAtZero: true,
+                    },
+                },
+            },
+        });
     }
 
     async onPartnerSelected(ev) {
@@ -168,6 +331,8 @@ export class SalesReturnForm extends Component {
 
             this.state.returnId = returnId;
             this.state.step = "success";
+            this.loadReturnStats();
+            this.loadChartData();
         } catch (e) {
             console.error("Failed to create return:", e);
             this.notification.add(

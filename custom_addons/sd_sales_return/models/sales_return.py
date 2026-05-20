@@ -134,6 +134,97 @@ class SalesReturn(models.Model):
         ]
 
     @api.model
+    def get_return_zone_stats(self):
+        """Return sales return statistics grouped by partner zone."""
+        today = fields.Date.context_today(self)
+        domain_today = [('date', '=', today)]
+        domain_pending = [('state', '=', 'pending')]
+        domain_all = [('state', 'not in', ('draft', 'cancelled'))]
+
+        returns_today = self.search(domain_today)
+        returns_pending = self.search(domain_pending)
+        returns_all = self.search(domain_all)
+
+        today_count = len(returns_today)
+        today_amount = sum(returns_today.mapped('amount_total'))
+        pending_count = len(returns_pending)
+        total_count = len(returns_all)
+        total_amount = sum(returns_all.mapped('amount_total'))
+
+        # Zone breakdown for today
+        zone_stats = {}
+        for ret in returns_today:
+            zone = ret.partner_id.zone_id
+            key = zone.id if zone else 0
+            label = zone.name if zone else 'No Zone'
+            if key not in zone_stats:
+                zone_stats[key] = {'name': label, 'count': 0, 'amount': 0}
+            zone_stats[key]['count'] += 1
+            zone_stats[key]['amount'] += ret.amount_total
+
+        # Zone breakdown for pending
+        pending_zone_stats = {}
+        for ret in returns_pending:
+            zone = ret.partner_id.zone_id
+            key = zone.id if zone else 0
+            label = zone.name if zone else 'No Zone'
+            if key not in pending_zone_stats:
+                pending_zone_stats[key] = {'name': label, 'count': 0, 'amount': 0}
+            pending_zone_stats[key]['count'] += 1
+            pending_zone_stats[key]['amount'] += ret.amount_total
+
+        return {
+            'today_count': today_count,
+            'today_amount': today_amount,
+            'pending_count': pending_count,
+            'pending_amount': sum(returns_pending.mapped('amount_total')),
+            'total_count': total_count,
+            'total_amount': total_amount,
+            'zone_today': list(zone_stats.values()),
+            'zone_pending': list(pending_zone_stats.values()),
+        }
+
+    @api.model
+    def get_monthly_return_chart(self):
+        """Return last 12 months of return qty and amount for chart."""
+        from dateutil.relativedelta import relativedelta
+        today = fields.Date.context_today(self)
+        months = []
+        for i in range(11, -1, -1):
+            dt = today - relativedelta(months=i)
+            months.append({
+                'key': dt.strftime('%Y-%m'),
+                'label': dt.strftime('%b %Y'),
+            })
+
+        returns = self.search([
+            ('state', 'not in', ('draft', 'cancelled')),
+        ])
+
+        month_data = {}
+        for ret in returns:
+            if not ret.date:
+                continue
+            key = ret.date.strftime('%Y-%m')
+            if key not in month_data:
+                month_data[key] = {'qty': 0, 'amount': 0, 'count': 0}
+            month_data[key]['count'] += 1
+            month_data[key]['amount'] += ret.amount_total
+            for line in ret.return_line_ids:
+                month_data[key]['qty'] += line.qty_returned
+
+        result = []
+        for m in months:
+            data = month_data.get(m['key'], {'qty': 0, 'amount': 0, 'count': 0})
+            result.append({
+                'label': m['label'],
+                'qty': data['qty'],
+                'amount': data['amount'],
+                'count': data['count'],
+            })
+        return result
+
+    @api.model
     def get_sold_products(self, partner_id):
         """Get all products sold and delivered to a customer."""
         sale_orders = self.env['sale.order'].search([
