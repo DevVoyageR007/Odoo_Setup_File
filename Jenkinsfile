@@ -15,6 +15,7 @@ pipeline {
         DB_PASSWORD  = 'distribution19'
         DB_HOST      = 'localhost'
         DB_PORT      = '5432'
+        DB_NAME      = 'SDPL_DEMO_V2'
         HEALTH_HOST  = '182.160.110.105'
         ODOO_CONF    = '/opt/jenkins/odoo.conf'
         COMPOSE_FILE = 'docker-compose.yml'
@@ -168,7 +169,7 @@ pipeline {
                     docker exec ${CONTAINER} \
                         python3 odoo-bin \
                         -c /etc/odoo/odoo.conf \
-                        -d Jenkin_TEST \
+                        -d ${DB_NAME} \
                         -u ${env.CHANGED_ADDONS} \
                         --stop-after-init \
                         --no-http

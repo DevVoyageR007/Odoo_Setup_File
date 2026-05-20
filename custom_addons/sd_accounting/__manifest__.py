@@ -47,7 +47,6 @@ Dependencies:
         'data/account_group.xml',
         'data/account_account.xml',
         'data/account_journal.xml',
-        'data/account_payment_method_line.xml',
         'data/res_company.xml',
         'views/res_config_settings_views.xml',
         'menu.xml',
