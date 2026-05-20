@@ -15,7 +15,7 @@ pipeline {
         DB_PASSWORD  = 'distribution19'
         DB_HOST      = 'localhost'
         DB_PORT      = '5432'
-        DB_NAME      = 'SDPL_DEMO_V2'
+        DB_NAME      = 'SDPL_UAT'
         HEALTH_HOST  = '182.160.110.105'
         ODOO_CONF    = '/opt/jenkins/odoo.conf'
         COMPOSE_FILE = 'docker-compose.yml'
