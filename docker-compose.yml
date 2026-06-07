@@ -10,7 +10,7 @@ services:
     network_mode: host
     volumes:
       - odoo-filestore:/var/lib/odoo
-      - ./etc/odoo.conf:/etc/odoo/odoo.conf:ro
+      - /opt/jenkins/odoo.conf:/etc/odoo/odoo.conf:ro
     environment:
       - TZ=Asia/Dhaka
     healthcheck:

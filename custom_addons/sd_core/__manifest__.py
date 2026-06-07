@@ -35,18 +35,18 @@
         'security/sd_core_security.xml',
         'security/ir.model.access.csv',
         'data/ir_config_parameter.xml',
-        # Phase 5: Master Data Configuration
-        'data/res_partner_category.xml',
-        'data/product_category.xml',
-        'data/product_attribute.xml',
-        'data/uom_uom.xml',
-        'data/product_pricelist.xml',
-        'data/product_product.xml',
-        'data/res_partner.xml',
+        # Phase 5: Master Data Configuration (disabled — client will enter their own data)
+        # 'data/res_partner_category.xml',
+        # 'data/product_category.xml',
+        # 'data/product_attribute.xml',
+        # 'data/uom_uom.xml',
+        # 'data/product_pricelist.xml',
+        # 'data/product_product.xml',
+        # 'data/res_partner.xml',
         'views/res_config_settings_views.xml',
     ],
     'demo': [
-        'data/res_users_demo.xml',
+        # 'data/res_users_demo.xml',
     ],
     'assets': {
         'web.assets_backend': [

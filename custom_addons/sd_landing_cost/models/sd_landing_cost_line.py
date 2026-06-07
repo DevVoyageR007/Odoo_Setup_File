@@ -20,7 +20,7 @@ class LandingCostLine(models.Model):
         'product.product',
         string='Product',
         required=True,
-        domain=[('type', '=', 'product')],
+        domain=[('type', '=', 'consu')],
     )
     hs_code_id = fields.Many2one(
         'sd.hs.code',
@@ -144,9 +144,12 @@ class LandingCostLine(models.Model):
             self.description = self.product_id.display_name
             self.uom_id = self.product_id.uom_id
             self.product_unit_cost = self.product_id.standard_price
-            if self.product_id.hs_code:
+            hs_code_val = getattr(
+                self.product_id.product_tmpl_id, 'hs_code', False
+            )
+            if hs_code_val:
                 hs_code = self.env['sd.hs.code'].search(
-                    [('code', '=', self.product_id.hs_code)], limit=1
+                    [('code', '=', hs_code_val)], limit=1
                 )
                 self.hs_code_id = hs_code
             self.weight = self.product_id.weight * self.quantity

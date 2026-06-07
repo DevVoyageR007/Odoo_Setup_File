@@ -190,6 +190,11 @@
                     </group>
 
                     <!-- Tabs -->
+                    <div class="alert alert-warning" role="alert"
+                        style="margin-bottom:10px;"
+                        invisible="state != 'draft' or id">
+                        Please save this LC first before adding Amendments, Shipments, Documents, or other operation lines.
+                    </div>
                     <notebook>
                         <page string="Goods &amp; Instructions">
                             <group>
@@ -200,10 +205,12 @@
                             </group>
                         </page>
                         <page string="Amendments">
-                            <field name="amendment_ids" readonly="state in ('settled', 'closed')"/>
+                            <field name="amendment_ids"
+                                readonly="not id or state in ('settled', 'closed')"/>
                         </page>
                         <page string="Shipments">
-                            <field name="shipment_ids" readonly="state in ('settled', 'closed')"/>
+                            <field name="shipment_ids"
+                                readonly="not id or state in ('settled', 'closed')"/>
                         </page>
                         <page string="Documents">
                             <button name="action_generate_document_checklist"
@@ -211,19 +218,20 @@
                                 type="object" class="oe_highlight btn-sm"
                                 invisible="state in ('settled', 'closed')"
                                 groups="sd_lc_management.group_lc_manager"/>
-                            <field name="document_ids" readonly="state in ('settled', 'closed')"/>
+                            <field name="document_ids"
+                                readonly="not id or state in ('settled', 'closed')"/>
                         </page>
                         <page string="Bank Charges" groups="sd_lc_management.group_lc_manager">
-                            <field name="bank_charge_ids"/>
+                            <field name="bank_charge_ids" readonly="not id"/>
                             <group class="oe_subtotal_footer oe_right">
                                 <field name="bank_charge_total" widget="monetary"/>
                             </group>
                         </page>
                         <page string="Payments" groups="sd_lc_management.group_lc_manager">
-                            <field name="payment_ids"/>
+                            <field name="payment_ids" readonly="not id"/>
                         </page>
                         <page string="Alerts">
-                            <field name="alert_ids"/>
+                            <field name="alert_ids" readonly="not id"/>
                         </page>
                         <page string="Internal Notes">
                             <field name="notes"/>
