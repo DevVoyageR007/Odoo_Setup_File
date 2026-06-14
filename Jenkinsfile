@@ -19,6 +19,10 @@ pipeline {
         HEALTH_HOST  = '182.160.110.105'
         ODOO_CONF    = '/opt/jenkins/odoo.conf'
         COMPOSE_FILE = 'docker-compose.yml'
+
+        // Set to true to enable automatic module updates after deploy.
+        // Set to false to skip — you will update modules manually.
+        AUTO_MODULE_UPDATE = 'false'
     }
 
     // Only trigger on merge to main or jihad_dev
@@ -157,23 +161,29 @@ pipeline {
         }
 
         // -------------------------------------------------------
-        // Stage 7: Update changed Odoo modules
+        // Stage 7: Update changed Odoo modules (one at a time to avoid OOM)
         // -------------------------------------------------------
         stage('Update Modules') {
             when {
-                expression { env.SKIP_UPDATE != 'true' }
+                expression { env.SKIP_UPDATE != 'true' && env.AUTO_MODULE_UPDATE == 'true' }
             }
             steps {
-                echo "==> Updating changed modules: ${env.CHANGED_ADDONS}"
-                sh """
-                    docker exec ${CONTAINER} \
-                        python3 odoo-bin \
-                        -c /etc/odoo/odoo.conf \
-                        -d ${DB_NAME} \
-                        -u ${env.CHANGED_ADDONS} \
-                        --stop-after-init \
-                        --no-http
-                """
+                echo "==> Updating modules one at a time: ${env.CHANGED_ADDONS}"
+                script {
+                    def addons = env.CHANGED_ADDONS.split(',').collect { it.trim() }
+                    for (addon in addons) {
+                        echo "==> Upgrading module: ${addon}"
+                        sh """
+                            docker exec ${CONTAINER} \
+                                python3 odoo-bin \
+                                -c /etc/odoo/odoo.conf \
+                                -d ${DB_NAME} \
+                                -u ${addon} \
+                                --stop-after-init \
+                                --no-http
+                        """
+                    }
+                }
 
                 // Restart container after module update
                 sh "docker restart ${CONTAINER}"
