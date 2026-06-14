@@ -65,7 +65,7 @@ export class CustomerZones extends Component {
             this.state.blocks = await this.orm.searchRead(
                 "sd.block.area",
                 [["active", "=", true]],
-                ["name", "code", "partner_count"],
+                ["name", "code", "partner_count", "block_sales_person"],
                 { order: "name" },
             );
 

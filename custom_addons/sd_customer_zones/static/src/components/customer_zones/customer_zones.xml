@@ -51,6 +51,9 @@
                                 <div t-if="block.code" class="sd-zone-code">
                                     <t t-esc="block.code"/>
                                 </div>
+                                <div t-if="block.block_sales_person" class="sd-zone-code">
+                                    <t t-esc="block.block_sales_person[1]"/>
+                                </div>
                                 <div class="sd-zone-stats">
                                     <span class="sd-zone-stat-item">
                                         <i class="fa fa-users"/><strong><t t-esc="block.partner_count"/></strong> contacts
