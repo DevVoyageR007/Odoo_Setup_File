@@ -1,6 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_sd_zone_salesman,sd.zone.salesman,sd_customer_zones.model_sd_zone,sd_core.group_sd_sales_officer,1,0,0,0
-access_sd_zone_manager,sd.zone.manager,sd_customer_zones.model_sd_zone,sd_core.group_sd_sales_manager,1,1,1,1
 access_sd_block_area_salesman,sd.block.area.salesman,sd_customer_zones.model_sd_block_area,sd_core.group_sd_sales_officer,1,0,0,0
 access_sd_block_area_manager,sd.block.area.manager,sd_customer_zones.model_sd_block_area,sd_core.group_sd_sales_manager,1,1,1,1
 access_sd_res_partner_zone,res.partner.zone,sd_customer_zones.model_res_partner,sd_core.group_sd_sales_officer,1,1,1,0

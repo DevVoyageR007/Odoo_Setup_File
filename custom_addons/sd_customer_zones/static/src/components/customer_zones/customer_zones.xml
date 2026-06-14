@@ -7,74 +7,71 @@
             <!-- Loading -->
             <div t-if="state.loading" class="sd-loading">
                 <i class="fa fa-spinner fa-spin"/>
-                <p>Loading zones...</p>
+                <p>Loading blocks...</p>
             </div>
 
-            <!-- ==================== Zone Grid View ==================== -->
-            <div t-elif="state.view === 'zones'">
+            <!-- ==================== Block Grid View ==================== -->
+            <div t-elif="state.view === 'blocks'">
                 <!-- Page header -->
                 <div class="d-flex align-items-center mb-4">
                     <h4 class="mb-0 fw-bold text-dark">
                         <i class="fa fa-map-marker me-2" style="color: #34495e"/>
-                        Customer Zones
+                        Customer Blocks
                     </h4>
                     <span class="badge ms-3" style="background: #f0f2f5; color: #5a6b80; font-size: 12px;">
-                        <t t-esc="state.zones.length"/> zones
+                        <t t-esc="state.blocks.length"/> blocks
                     </span>
                 </div>
 
                 <!-- Empty state -->
-                <div t-if="state.zones.length === 0" class="sd-empty-state">
+                <div t-if="state.blocks.length === 0" class="sd-empty-state">
                     <i class="fa fa-map d-block"/>
-                    <h5>No Zones Found</h5>
-                    <p>Create zones from the Configuration menu to start organizing customers by area.</p>
+                    <h5>No Blocks Found</h5>
+                    <p>Create blocks from the Configuration menu to start organizing customers by area.</p>
                 </div>
 
-                <!-- Zone cards -->
+                <!-- Block cards -->
                 <div class="row">
-                    <div t-foreach="state.zones" t-as="zone" t-key="zone.id"
+                    <div t-foreach="state.blocks" t-as="block" t-key="block.id"
                          class="col-xl-3 col-lg-4 col-md-6 mb-4 d-flex">
                         <div class="sd-zone-card w-100 cursor-pointer o_animate_hover"
-                             t-att-style="'--zone-accent:' + getZoneAccentColor(zone.color)"
-                             t-on-click="() => this.selectZone(zone)">
+                             t-att-style="'--zone-accent:' + getBlockAccentColor(block.colorIndex || block_index)"
+                             t-on-click="() => this.selectBlock(block)">
                             <!-- Dark sidebar -->
                             <div class="sd-zone-sidebar"
-                                 t-att-style="'background-color:' + getZoneAccentColor(zone.color)">
+                                 t-att-style="'background-color:' + getBlockAccentColor(block.colorIndex || block_index)">
                                 <div class="sd-zone-sidebar-icon">
                                     <i class="fa fa-map-marker"/>
                                 </div>
-                                <div class="sd-zone-sidebar-label">ZONE</div>
+                                <div class="sd-zone-sidebar-label">BLOCK</div>
                             </div>
                             <!-- Card body -->
                             <div class="sd-zone-body">
-                                <div class="sd-zone-name"><t t-esc="zone.name"/></div>
-                                <div t-if="zone.code" class="sd-zone-code">
-                                    <t t-esc="zone.code"/>
+                                <div class="sd-zone-name"><t t-esc="block.name"/></div>
+                                <div t-if="block.code" class="sd-zone-code">
+                                    <t t-esc="block.code"/>
                                 </div>
                                 <div class="sd-zone-stats">
                                     <span class="sd-zone-stat-item">
-                                        <i class="fa fa-users"/><strong><t t-esc="zone.partner_count"/></strong> contacts
-                                    </span>
-                                    <span class="sd-zone-stat-item">
-                                        <i class="fa fa-map-marker"/><strong><t t-esc="zone.block_area_count"/></strong> blocks
+                                        <i class="fa fa-users"/><strong><t t-esc="block.partner_count"/></strong> contacts
                                     </span>
                                 </div>
                                 <div class="sd-zone-invoice-bar">
                                     <div class="sd-zone-inv-item">
                                         <span class="sd-zone-inv-label">Today</span>
-                                        <span class="sd-zone-inv-value today"><t t-esc="zone.todayCount || 0"/> inv</span>
+                                        <span class="sd-zone-inv-value today"><t t-esc="block.todayCount || 0"/> inv</span>
                                     </div>
                                     <div class="sd-zone-inv-item">
                                         <span class="sd-zone-inv-label">Today Amt</span>
-                                        <span class="sd-zone-inv-value today"><t t-esc="formatAmount(zone.todayTotal || 0)"/></span>
+                                        <span class="sd-zone-inv-value today"><t t-esc="formatAmount(block.todayTotal || 0)"/></span>
                                     </div>
                                     <div class="sd-zone-inv-item">
                                         <span class="sd-zone-inv-label">Total</span>
-                                        <span class="sd-zone-inv-value"><t t-esc="zone.invoiceCount || 0"/> inv</span>
+                                        <span class="sd-zone-inv-value"><t t-esc="block.invoiceCount || 0"/> inv</span>
                                     </div>
                                     <div class="sd-zone-inv-item">
                                         <span class="sd-zone-inv-label">Total Amt</span>
-                                        <span class="sd-zone-inv-value"><t t-esc="formatAmount(zone.invoiceTotal || 0)"/></span>
+                                        <span class="sd-zone-inv-value"><t t-esc="formatAmount(block.invoiceTotal || 0)"/></span>
                                     </div>
                                 </div>
                             </div>
@@ -83,15 +80,15 @@
                 </div>
             </div>
 
-            <!-- ==================== Zone Detail View ==================== -->
-            <div t-elif="state.view === 'zone_detail'">
+            <!-- ==================== Block Detail View ==================== -->
+            <div t-elif="state.view === 'block_detail'">
                 <!-- Breadcrumb -->
                 <div class="sd-breadcrumb">
                     <button class="sd-breadcrumb-back" t-on-click="back">
-                        <i class="fa fa-arrow-left"/> Customer Zones
+                        <i class="fa fa-arrow-left"/> Customer Blocks
                     </button>
                     <span class="sd-breadcrumb-sep">/</span>
-                    <span class="sd-breadcrumb-current" t-esc="state.selectedZone.name"/>
+                    <span class="sd-breadcrumb-current" t-esc="state.selectedBlock.name"/>
                 </div>
 
                 <!-- Summary Stats Bar -->
@@ -102,22 +99,12 @@
                             <div class="sd-summary-stat-value" t-esc="state.summaryStats.totalContacts"/>
                             <div class="sd-summary-stat-label">Total Contacts</div>
                         </div>
-                        <div class="sd-summary-filter">
-                            <i class="fa fa-filter"/>
-                            <t t-if="state.selectedBlockArea" t-esc="state.selectedBlockArea.name"/>
-                            <t t-else="">All</t>
-                        </div>
                     </div>
                     <div class="sd-summary-stat sd-stat-teal">
                         <div class="sd-summary-icon"><i class="fa fa-file-text-o"/></div>
                         <div class="sd-summary-content">
                             <div class="sd-summary-stat-value" t-esc="state.summaryStats.todayInvoices"/>
                             <div class="sd-summary-stat-label">Today's Invoices</div>
-                        </div>
-                        <div class="sd-summary-filter">
-                            <i class="fa fa-filter"/>
-                            <t t-if="state.selectedBlockArea" t-esc="state.selectedBlockArea.name"/>
-                            <t t-else="">All</t>
                         </div>
                     </div>
                     <div class="sd-summary-stat sd-stat-amber">
@@ -126,22 +113,12 @@
                             <div class="sd-summary-stat-value" t-esc="formatAmount(state.summaryStats.todayAmount)"/>
                             <div class="sd-summary-stat-label">Today's Amount</div>
                         </div>
-                        <div class="sd-summary-filter">
-                            <i class="fa fa-filter"/>
-                            <t t-if="state.selectedBlockArea" t-esc="state.selectedBlockArea.name"/>
-                            <t t-else="">All</t>
-                        </div>
                     </div>
                     <div class="sd-summary-stat sd-stat-indigo">
                         <div class="sd-summary-icon"><i class="fa fa-file-text"/></div>
                         <div class="sd-summary-content">
                             <div class="sd-summary-stat-value" t-esc="state.summaryStats.totalInvoices"/>
                             <div class="sd-summary-stat-label">Total Invoices</div>
-                        </div>
-                        <div class="sd-summary-filter">
-                            <i class="fa fa-filter"/>
-                            <t t-if="state.selectedBlockArea" t-esc="state.selectedBlockArea.name"/>
-                            <t t-else="">All</t>
                         </div>
                     </div>
                     <div class="sd-summary-stat sd-stat-dark">
@@ -150,33 +127,6 @@
                             <div class="sd-summary-stat-value" t-esc="formatAmount(state.summaryStats.totalAmount)"/>
                             <div class="sd-summary-stat-label">Total Amount</div>
                         </div>
-                        <div class="sd-summary-filter">
-                            <i class="fa fa-filter"/>
-                            <t t-if="state.selectedBlockArea" t-esc="state.selectedBlockArea.name"/>
-                            <t t-else="">All</t>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Block Area Section -->
-                <div t-if="state.blockAreas.length > 0" class="sd-block-section">
-                    <div class="sd-block-section-title">
-                        <i class="fa fa-map-marker"/> Block Areas
-                    </div>
-                    <div class="sd-block-pills">
-                        <span class="sd-block-pill"
-                              t-att-class="state.selectedBlockArea === null ? 'active' : ''"
-                              t-on-click="clearBlockAreaFilter">
-                            <i class="fa fa-th-large me-1"/> All
-                            <span class="ms-1" style="opacity: 0.7">(<t t-esc="state.selectedZone.partner_count"/>)</span>
-                        </span>
-                        <span t-foreach="state.blockAreas" t-as="ba" t-key="ba.id"
-                              class="sd-block-pill"
-                              t-att-class="state.selectedBlockArea &amp;&amp; state.selectedBlockArea.id === ba.id ? 'active' : ''"
-                              t-on-click="() => this.selectBlockArea(ba)">
-                            <t t-esc="ba.name"/>
-                            <span class="ms-1" style="opacity: 0.7">(<t t-esc="ba.partner_count"/>)</span>
-                        </span>
                     </div>
                 </div>
 
@@ -197,7 +147,7 @@
                         No contacts match "<t t-esc="state.searchQuery"/>". Try a different search term.
                     </p>
                     <p t-else="">
-                        No contacts assigned to this zone or block area yet.
+                        No contacts assigned to this block yet.
                     </p>
                 </div>
 
@@ -208,7 +158,6 @@
                                 <th>Name</th>
                                 <th>Phone</th>
                                 <th>Email</th>
-                                <th>Block Area</th>
                                 <th class="text-center">Today</th>
                                 <th class="text-end">Today Amount</th>
                                 <th class="text-center">Total</th>
@@ -226,11 +175,6 @@
                                 </td>
                                 <td><t t-esc="c.phone"/></td>
                                 <td><t t-esc="c.email"/></td>
-                                <td>
-                                    <span t-if="c.block_area_id" class="sd-block-tag">
-                                        <t t-esc="c.block_area_id[1]"/>
-                                    </span>
-                                </td>
                                 <td class="text-center">
                                     <span t-att-class="c.todayCount > 0 ? 'sd-invoice-badge has-invoices' : 'sd-invoice-badge no-invoices'">
                                         <t t-esc="c.todayCount"/>

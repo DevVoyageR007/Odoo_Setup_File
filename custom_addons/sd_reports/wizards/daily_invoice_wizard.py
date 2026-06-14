@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 
 
 class DailyInvoiceWizard(models.TransientModel):
@@ -11,27 +11,15 @@ class DailyInvoiceWizard(models.TransientModel):
     date = fields.Date(
         string='Date', required=True, default=fields.Date.today,
     )
-    zone_id = fields.Many2one(
-        'sd.zone', string='Zone',
-    )
     block_area_id = fields.Many2one(
-        'sd.block.area', string='Block Area',
-        domain="[('zone_id', '=', zone_id)]",
+        'sd.block.area', string='Block',
     )
-
-    @api.onchange('zone_id')
-    def _onchange_zone_id(self):
-        if self.block_area_id and self.block_area_id.zone_id != self.zone_id:
-            self.block_area_id = False
 
     def _get_invoice_data(self):
         """Fetch invoice data grouped by customer for the given date."""
         self.ensure_one()
         params = [self.date]
         extra_where = ''
-        if self.zone_id:
-            extra_where += ' AND rp.zone_id = %s'
-            params.append(self.zone_id.id)
         if self.block_area_id:
             extra_where += ' AND rp.block_area_id = %s'
             params.append(self.block_area_id.id)
@@ -65,7 +53,6 @@ class DailyInvoiceWizard(models.TransientModel):
         self.ensure_one()
         data = {
             'date': self.date.isoformat(),
-            'zone': self.zone_id.display_name if self.zone_id else '',
             'block_area': self.block_area_id.display_name if self.block_area_id else '',
             'lines': self._get_invoice_data(),
         }
@@ -78,7 +65,6 @@ class DailyInvoiceWizard(models.TransientModel):
         self.ensure_one()
         data = {
             'date': self.date.isoformat(),
-            'zone': self.zone_id.display_name if self.zone_id else '',
             'block_area': self.block_area_id.display_name if self.block_area_id else '',
             'lines': self._get_invoice_data(),
         }

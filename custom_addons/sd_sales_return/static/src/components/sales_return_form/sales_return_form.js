@@ -33,8 +33,8 @@ export class SalesReturnForm extends Component {
                 pending_amount: 0,
                 total_count: 0,
                 total_amount: 0,
-                zone_today: [],
-                zone_pending: [],
+                block_today: [],
+                block_pending: [],
             },
             chartData: [],
         });
@@ -76,7 +76,7 @@ export class SalesReturnForm extends Component {
         try {
             this.state.returnStats = await this.orm.call(
                 "sd.sales.return",
-                "get_return_zone_stats",
+                "get_return_block_stats",
                 [],
             );
         } catch (e) {
@@ -96,16 +96,16 @@ export class SalesReturnForm extends Component {
         }
     }
 
-    getZoneBreakdownToday() {
-        const zones = this.state.returnStats.zone_today || [];
-        if (zones.length === 0) return "No returns today";
-        return zones.map(z => `${z.name}: ${z.count}`).join(', ');
+    getBlockBreakdownToday() {
+        const blocks = this.state.returnStats.block_today || [];
+        if (blocks.length === 0) return "No returns today";
+        return blocks.map(b => `${b.name}: ${b.count}`).join(', ');
     }
 
-    getZoneBreakdownPending() {
-        const zones = this.state.returnStats.zone_pending || [];
-        if (zones.length === 0) return "No pending";
-        return zones.map(z => `${z.name}: ${z.count}`).join(', ');
+    getBlockBreakdownPending() {
+        const blocks = this.state.returnStats.block_pending || [];
+        if (blocks.length === 0) return "No pending";
+        return blocks.map(b => `${b.name}: ${b.count}`).join(', ');
     }
 
     renderChart() {

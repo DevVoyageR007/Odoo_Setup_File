@@ -134,8 +134,8 @@ class SalesReturn(models.Model):
         ]
 
     @api.model
-    def get_return_zone_stats(self):
-        """Return sales return statistics grouped by partner zone."""
+    def get_return_block_stats(self):
+        """Return sales return statistics grouped by partner block."""
         today = fields.Date.context_today(self)
         domain_today = [('date', '=', today)]
         domain_pending = [('state', '=', 'pending')]
@@ -151,27 +151,27 @@ class SalesReturn(models.Model):
         total_count = len(returns_all)
         total_amount = sum(returns_all.mapped('amount_total'))
 
-        # Zone breakdown for today
-        zone_stats = {}
+        # Block breakdown for today
+        block_stats = {}
         for ret in returns_today:
-            zone = ret.partner_id.zone_id
-            key = zone.id if zone else 0
-            label = zone.name if zone else 'No Zone'
-            if key not in zone_stats:
-                zone_stats[key] = {'name': label, 'count': 0, 'amount': 0}
-            zone_stats[key]['count'] += 1
-            zone_stats[key]['amount'] += ret.amount_total
+            block = ret.partner_id.block_area_id
+            key = block.id if block else 0
+            label = block.name if block else 'No Block'
+            if key not in block_stats:
+                block_stats[key] = {'name': label, 'count': 0, 'amount': 0}
+            block_stats[key]['count'] += 1
+            block_stats[key]['amount'] += ret.amount_total
 
-        # Zone breakdown for pending
-        pending_zone_stats = {}
+        # Block breakdown for pending
+        pending_block_stats = {}
         for ret in returns_pending:
-            zone = ret.partner_id.zone_id
-            key = zone.id if zone else 0
-            label = zone.name if zone else 'No Zone'
-            if key not in pending_zone_stats:
-                pending_zone_stats[key] = {'name': label, 'count': 0, 'amount': 0}
-            pending_zone_stats[key]['count'] += 1
-            pending_zone_stats[key]['amount'] += ret.amount_total
+            block = ret.partner_id.block_area_id
+            key = block.id if block else 0
+            label = block.name if block else 'No Block'
+            if key not in pending_block_stats:
+                pending_block_stats[key] = {'name': label, 'count': 0, 'amount': 0}
+            pending_block_stats[key]['count'] += 1
+            pending_block_stats[key]['amount'] += ret.amount_total
 
         return {
             'today_count': today_count,
@@ -180,8 +180,8 @@ class SalesReturn(models.Model):
             'pending_amount': sum(returns_pending.mapped('amount_total')),
             'total_count': total_count,
             'total_amount': total_amount,
-            'zone_today': list(zone_stats.values()),
-            'zone_pending': list(pending_zone_stats.values()),
+            'block_today': list(block_stats.values()),
+            'block_pending': list(pending_block_stats.values()),
         }
 
     @api.model

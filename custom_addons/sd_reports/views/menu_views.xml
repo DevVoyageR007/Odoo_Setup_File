@@ -14,6 +14,13 @@
         action="action_daily_invoice_wizard"
         sequence="10"/>
 
+    <!-- Gross Margin Report action menu -->
+    <menuitem id="menu_gross_margin_report"
+        name="Product Gross Margin Report"
+        parent="sd_reports_dashboard.menu_sd_reporting_root"
+        action="action_gross_margin_wizard"
+        sequence="40"/>
+
     <!-- MIS Report parent menu under Inventory > Reporting -->
     <menuitem id="menu_mis_report_inventory"
         name="MIS Report"

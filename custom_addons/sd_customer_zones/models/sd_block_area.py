@@ -3,15 +3,15 @@ from odoo import _, api, fields, models
 
 
 class BlockArea(models.Model):
-    """Block area within a zone for customer grouping."""
+    """Block for customer grouping."""
 
     _name = 'sd.block.area'
-    _description = 'Block Area'
+    _description = 'Block'
     _inherit = ['mail.thread']
-    _order = 'zone_id, name'
+    _order = 'name'
 
     name = fields.Char(
-        string='Block Area Name',
+        string='Block Name',
         required=True,
         tracking=True,
     )
@@ -20,14 +20,12 @@ class BlockArea(models.Model):
         size=10,
         tracking=True,
     )
-    zone_id = fields.Many2one(
-        'sd.zone',
-        string='Zone',
-        required=True,
-        ondelete='restrict',
-        tracking=True,
-    )
     active = fields.Boolean(default=True)
+    company_id = fields.Many2one(
+        'res.company',
+        string='Company',
+        default=lambda self: self.env.company,
+    )
     partner_ids = fields.One2many(
         'res.partner',
         'block_area_id',
@@ -38,7 +36,7 @@ class BlockArea(models.Model):
     )
 
     _sql_constraints = [
-        ('name_zone_uniq', 'UNIQUE(name, zone_id)', 'Block area name must be unique per zone!'),
+        ('name_uniq', 'UNIQUE(name, company_id)', 'Block name must be unique per company!'),
     ]
 
     @api.depends('partner_ids')

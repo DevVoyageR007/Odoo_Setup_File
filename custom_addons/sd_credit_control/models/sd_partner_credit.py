@@ -109,10 +109,17 @@ class ResPartner(models.Model):
             total_days_late = 0
             count = 0
             for inv in paid_invoices:
-                if inv.invoice_date_due and inv.payment_date:
-                    days_late = (inv.payment_date - inv.invoice_date_due).days
-                    total_days_late += max(0, days_late)
-                    count += 1
+                if inv.invoice_date_due:
+                    payment_lines = inv.line_ids.filtered(
+                        lambda l: l.account_id.account_type == 'asset_receivable'
+                        and l.reconciled
+                    )
+                    payment_dates = payment_lines.mapped('date')
+                    last_payment = max(payment_dates) if payment_dates else False
+                    if last_payment:
+                        days_late = (last_payment - inv.invoice_date_due).days
+                        total_days_late += max(0, days_late)
+                        count += 1
 
             avg_days = total_days_late / count if count else 0
 

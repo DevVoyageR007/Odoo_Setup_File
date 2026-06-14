@@ -29,11 +29,8 @@
                             <td style="padding: 4px 0;"><strong>Date:</strong> <t t-esc="date"/></td>
                             <td style="text-align: right; padding: 4px 0;"><strong>Currency:</strong> <t t-esc="currency.name"/></td>
                         </tr>
-                        <tr t-if="zone">
-                            <td style="padding: 4px 0;" colspan="2"><strong>Zone:</strong> <t t-esc="zone"/></td>
-                        </tr>
                         <tr t-if="block_area">
-                            <td style="padding: 4px 0;" colspan="2"><strong>Block Area:</strong> <t t-esc="block_area"/></td>
+                            <td style="padding: 4px 0;" colspan="2"><strong>Block:</strong> <t t-esc="block_area"/></td>
                         </tr>
                     </table>
 

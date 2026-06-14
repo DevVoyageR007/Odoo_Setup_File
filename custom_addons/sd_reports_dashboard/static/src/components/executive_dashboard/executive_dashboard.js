@@ -54,6 +54,13 @@ export class ExecutiveDashboard extends Component {
         return value >= 0 ? 'text-success' : 'text-danger';
     }
 
+    getAgingPercent(receivables, bucket) {
+        const total = receivables.total || 0;
+        if (total === 0) return 0;
+        const value = receivables.aging[bucket] || 0;
+        return Math.max((value / total) * 100, 0).toFixed(1);
+    }
+
     openSalesOrders() {
         this.action.doAction({
             type: 'ir.actions.act_window',

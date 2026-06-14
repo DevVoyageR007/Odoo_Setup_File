@@ -9,7 +9,7 @@ export class CustomerZones extends Component {
     static props = {};
 
     // Professional dark accent palette (12 colors)
-    static ZONE_COLORS = [
+    static BLOCK_COLORS = [
         '#34495e', '#c0392b', '#d35400', '#f39c12', '#2980b9',
         '#8e44ad', '#e67e22', '#16a085', '#2c3e8c', '#9b59b6',
         '#27ae60', '#6c5ce7',
@@ -20,11 +20,9 @@ export class CustomerZones extends Component {
         this.action = useService("action");
 
         this.state = useState({
-            view: "zones",
-            zones: [],
-            selectedZone: null,
-            selectedBlockArea: null,
-            blockAreas: [],
+            view: "blocks",
+            blocks: [],
+            selectedBlock: null,
             allContacts: [],
             searchQuery: "",
             loading: true,
@@ -38,7 +36,7 @@ export class CustomerZones extends Component {
         });
 
         onWillStart(async () => {
-            await this.loadZones();
+            await this.loadBlocks();
         });
     }
 
@@ -53,47 +51,47 @@ export class CustomerZones extends Component {
         );
     }
 
-    getZoneAccentColor(colorIndex) {
-        return CustomerZones.ZONE_COLORS[colorIndex] || CustomerZones.ZONE_COLORS[0];
+    getBlockAccentColor(index) {
+        return CustomerZones.BLOCK_COLORS[index % CustomerZones.BLOCK_COLORS.length];
     }
 
     onSearchInput(ev) {
         this.state.searchQuery = ev.target.value;
     }
 
-    async loadZones() {
+    async loadBlocks() {
         this.state.loading = true;
         try {
-            this.state.zones = await this.orm.searchRead(
-                "sd.zone",
+            this.state.blocks = await this.orm.searchRead(
+                "sd.block.area",
                 [["active", "=", true]],
-                ["name", "code", "color", "partner_count", "block_area_count"],
+                ["name", "code", "partner_count"],
                 { order: "name" },
             );
 
-            // Load invoice stats per zone
-            if (this.state.zones.length > 0) {
-                const zoneIds = this.state.zones.map(z => z.id);
+            // Load invoice stats per block
+            if (this.state.blocks.length > 0) {
+                const blockIds = this.state.blocks.map(b => b.id);
 
-                // Get all active partners grouped by zone
+                // Get all active partners grouped by block
                 const partners = await this.orm.searchRead(
                     "res.partner",
-                    [["zone_id", "in", zoneIds]],
-                    ["id", "zone_id"],
+                    [["block_area_id", "in", blockIds]],
+                    ["id", "block_area_id"],
                     { limit: 5000 },
                 );
 
-                // Map partnerId -> zoneId
-                const partnerZoneMap = {};
-                const partnersByZone = {};
+                // Map partnerId -> blockId
+                const partnerBlockMap = {};
+                const partnersByBlock = {};
                 for (const p of partners) {
-                    const zid = p.zone_id[0];
-                    partnerZoneMap[p.id] = zid;
-                    if (!partnersByZone[zid]) partnersByZone[zid] = [];
-                    partnersByZone[zid].push(p.id);
+                    const bid = p.block_area_id[0];
+                    partnerBlockMap[p.id] = bid;
+                    if (!partnersByBlock[bid]) partnersByBlock[bid] = [];
+                    partnersByBlock[bid].push(p.id);
                 }
 
-                const allPartnerIds = Object.keys(partnerZoneMap).map(Number);
+                const allPartnerIds = Object.keys(partnerBlockMap).map(Number);
 
                 if (allPartnerIds.length > 0) {
                     // All-time invoices
@@ -108,17 +106,17 @@ export class CustomerZones extends Component {
                         { limit: 10000 },
                     );
 
-                    // Build zone invoice stats
-                    const zoneInvoiceMap = {};
-                    for (const zid of zoneIds) {
-                        zoneInvoiceMap[zid] = { invoiceCount: 0, invoiceTotal: 0, todayCount: 0, todayTotal: 0 };
+                    // Build block invoice stats
+                    const blockInvoiceMap = {};
+                    for (const bid of blockIds) {
+                        blockInvoiceMap[bid] = { invoiceCount: 0, invoiceTotal: 0, todayCount: 0, todayTotal: 0 };
                     }
                     for (const inv of allInvoices) {
                         const pid = inv.partner_id[0];
-                        const zid = partnerZoneMap[pid];
-                        if (zid && zoneInvoiceMap[zid]) {
-                            zoneInvoiceMap[zid].invoiceCount += 1;
-                            zoneInvoiceMap[zid].invoiceTotal += inv.amount_total_signed;
+                        const bid = partnerBlockMap[pid];
+                        if (bid && blockInvoiceMap[bid]) {
+                            blockInvoiceMap[bid].invoiceCount += 1;
+                            blockInvoiceMap[bid].invoiceTotal += inv.amount_total_signed;
                         }
                     }
 
@@ -137,68 +135,38 @@ export class CustomerZones extends Component {
                     );
                     for (const inv of todayInvoices) {
                         const pid = inv.partner_id[0];
-                        const zid = partnerZoneMap[pid];
-                        if (zid && zoneInvoiceMap[zid]) {
-                            zoneInvoiceMap[zid].todayCount += 1;
-                            zoneInvoiceMap[zid].todayTotal += inv.amount_total_signed;
+                        const bid = partnerBlockMap[pid];
+                        if (bid && blockInvoiceMap[bid]) {
+                            blockInvoiceMap[bid].todayCount += 1;
+                            blockInvoiceMap[bid].todayTotal += inv.amount_total_signed;
                         }
                     }
 
-                    // Merge invoice stats into zone objects
-                    this.state.zones = this.state.zones.map(z => ({
-                        ...z,
-                        ...zoneInvoiceMap[z.id],
+                    // Merge invoice stats into block objects
+                    this.state.blocks = this.state.blocks.map((b, idx) => ({
+                        ...b,
+                        colorIndex: idx,
+                        ...blockInvoiceMap[b.id],
                     }));
                 }
             }
         } catch (e) {
-            console.error("Failed to load zones:", e);
+            console.error("Failed to load blocks:", e);
         }
         this.state.loading = false;
     }
 
-    async selectZone(zone) {
+    async selectBlock(block) {
         this.state.loading = true;
-        this.state.selectedZone = zone;
-        this.state.selectedBlockArea = null;
+        this.state.selectedBlock = block;
         this.state.searchQuery = "";
         this.state.allContacts = [];
-        this.state.view = "zone_detail";
+        this.state.view = "block_detail";
 
         try {
-            this.state.blockAreas = await this.orm.searchRead(
-                "sd.block.area",
-                [["zone_id", "=", zone.id], ["active", "=", true]],
-                ["name", "code", "partner_count"],
-                { order: "name" },
-            );
-            await this._loadContacts([["zone_id", "=", zone.id]]);
+            await this._loadContacts([["block_area_id", "=", block.id]]);
         } catch (e) {
-            console.error("Failed to load zone detail:", e);
-        }
-        this.state.loading = false;
-    }
-
-    async selectBlockArea(blockArea) {
-        this.state.selectedBlockArea = blockArea;
-        this.state.loading = true;
-        try {
-            await this._loadContacts([["block_area_id", "=", blockArea.id]]);
-        } catch (e) {
-            console.error("Failed to load block area contacts:", e);
-        }
-        this.state.loading = false;
-    }
-
-    async clearBlockAreaFilter() {
-        this.state.selectedBlockArea = null;
-        this.state.loading = true;
-        try {
-            await this._loadContacts([
-                ["zone_id", "=", this.state.selectedZone.id],
-            ]);
-        } catch (e) {
-            console.error("Failed to load contacts:", e);
+            console.error("Failed to load block detail:", e);
         }
         this.state.loading = false;
     }
@@ -207,7 +175,7 @@ export class CustomerZones extends Component {
         const contacts = await this.orm.searchRead(
             "res.partner",
             domain,
-            ["name", "phone", "email", "block_area_id", "zone_id", "is_company"],
+            ["name", "phone", "email", "block_area_id", "is_company"],
             { order: "name", limit: 200 },
         );
 
@@ -291,12 +259,10 @@ export class CustomerZones extends Component {
     }
 
     back() {
-        if (this.state.view === "zone_detail") {
-            this.state.view = "zones";
-            this.state.selectedZone = null;
-            this.state.selectedBlockArea = null;
+        if (this.state.view === "block_detail") {
+            this.state.view = "blocks";
+            this.state.selectedBlock = null;
             this.state.allContacts = [];
-            this.state.blockAreas = [];
             this.state.searchQuery = "";
         }
     }

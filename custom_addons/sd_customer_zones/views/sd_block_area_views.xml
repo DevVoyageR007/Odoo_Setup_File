@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- ==================== Block Area Form View ==================== -->
+    <!-- ==================== Block Form View ==================== -->
     <record id="sd_block_area_view_form" model="ir.ui.view">
         <field name="name">sd.block.area.form</field>
         <field name="model">sd.block.area</field>
         <field name="arch" type="xml">
-            <form string="Block Area">
+            <form string="Block">
                 <sheet>
                     <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
                             invisible="active == True"/>
@@ -18,13 +18,13 @@
                     </div>
                     <div class="oe_title">
                         <h1>
-                            <field name="name" placeholder="Block Area Name"/>
+                            <field name="name" placeholder="Block Name"/>
                         </h1>
                     </div>
                     <group>
                         <group>
-                            <field name="zone_id"/>
                             <field name="code" placeholder="e.g. MPA"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
                         </group>
                         <group>
                             <field name="active"/>
@@ -36,45 +36,44 @@
         </field>
     </record>
 
-    <!-- ==================== Block Area List View ==================== -->
+    <!-- ==================== Block List View ==================== -->
     <record id="sd_block_area_view_list" model="ir.ui.view">
         <field name="name">sd.block.area.list</field>
         <field name="model">sd.block.area</field>
         <field name="arch" type="xml">
-            <list string="Block Areas" decoration-muted="active == False">
+            <list string="Blocks" decoration-muted="active == False">
                 <field name="name"/>
                 <field name="code"/>
-                <field name="zone_id"/>
                 <field name="partner_count" string="Contacts"/>
                 <field name="active" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company"/>
             </list>
         </field>
     </record>
 
-    <!-- ==================== Block Area Search View ==================== -->
+    <!-- ==================== Block Search View ==================== -->
     <record id="sd_block_area_view_search" model="ir.ui.view">
         <field name="name">sd.block.area.search</field>
         <field name="model">sd.block.area</field>
         <field name="arch" type="xml">
-            <search string="Search Block Areas">
-                <field name="name" string="Block Area"/>
+            <search string="Search Blocks">
+                <field name="name" string="Block"/>
                 <field name="code"/>
-                <field name="zone_id"/>
                 <separator/>
                 <filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
             </search>
         </field>
     </record>
 
-    <!-- ==================== Block Area Action ==================== -->
+    <!-- ==================== Block Action ==================== -->
     <record id="sd_block_area_action" model="ir.actions.act_window">
-        <field name="name">Block Areas</field>
+        <field name="name">Blocks</field>
         <field name="res_model">sd.block.area</field>
         <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="sd_block_area_view_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
-                Create your first block area
+                Create your first block
             </p>
         </field>
     </record>

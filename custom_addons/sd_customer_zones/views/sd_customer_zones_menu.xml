@@ -1,25 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Contacts > Customer Zones (OWL card view) -->
+    <!-- Contacts > Customer Blocks (OWL card view) -->
     <menuitem id="menu_sd_customer_zones"
-              name="Customer Zones"
+              name="Customer Blocks"
               parent="contacts.menu_contacts"
               action="action_sd_customer_zones"
               sequence="10"/>
 
-    <!-- Contacts > Configuration > Zones -->
-    <menuitem id="menu_sd_zone_config"
-              name="Zones"
-              parent="contacts.res_partner_menu_config"
-              action="sd_zone_action"
-              sequence="30"/>
-
-    <!-- Contacts > Configuration > Block Areas -->
+    <!-- Contacts > Configuration > Blocks -->
     <menuitem id="menu_sd_block_area_config"
-              name="Block Areas"
+              name="Blocks"
               parent="contacts.res_partner_menu_config"
               action="sd_block_area_action"
-              sequence="31"/>
+              sequence="30"/>
 
 </odoo>

@@ -26,6 +26,7 @@
         'views/sales_return_action.xml',
         'views/sales_return_menu.xml',
         'views/sale_order_views.xml',
+        'views/product_template.xml',
     ],
     'assets': {
         'web.assets_backend': [

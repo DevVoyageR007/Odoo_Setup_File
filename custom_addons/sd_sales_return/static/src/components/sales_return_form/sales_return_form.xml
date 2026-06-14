@@ -55,9 +55,9 @@
                                             <div class="sd-return-stat-value" t-esc="state.returnStats.today_count"/>
                                             <div class="sd-return-stat-label">Today's Returns</div>
                                         </div>
-                                        <div class="sd-return-stat-zone">
+                                        <div class="sd-return-stat-block">
                                             <i class="fa fa-map-marker"/>
-                                            <t t-esc="getZoneBreakdownToday()"/>
+                                            <t t-esc="getBlockBreakdownToday()"/>
                                         </div>
                                     </div>
                                 </div>

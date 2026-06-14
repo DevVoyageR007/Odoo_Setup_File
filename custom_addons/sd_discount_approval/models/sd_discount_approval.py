@@ -32,15 +32,9 @@ class DiscountApproval(models.Model):
         related='sale_order_id.partner_id',
         store=True,
     )
-    zone_id = fields.Many2one(
-        'sd.zone',
-        string='Zone',
-        related='partner_id.zone_id',
-        store=True,
-    )
     block_area_id = fields.Many2one(
         'sd.block.area',
-        string='Block Area',
+        string='Block',
         related='partner_id.block_area_id',
         store=True,
     )

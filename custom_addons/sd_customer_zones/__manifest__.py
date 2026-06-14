@@ -3,16 +3,15 @@
     'name': 'Smart Distribution Customer Zones',
     'version': '19.0.1.0.0',
     'category': 'Smart Distribution/Sales',
-    'summary': 'Customer zone and block area management with visual map view',
+    'summary': 'Customer block management with visual map view',
     'description': """
         Smart Distribution Customer Zones
         ==================================
 
-        Geographic zone management for customers:
-        * Zone and Block Area hierarchy
-        * Visual card/tile grid view for zone browsing
-        * Contact assignment to zones and block areas
-        * Interactive OWL-based zone map
+        Block management for customers:
+        * Simple block assignment on contacts
+        * Visual card/tile grid view for block browsing
+        * Interactive OWL-based block map
     """,
     'author': 'Unisoft Systems Ltd',
     'website': 'https://www.unisoft-bd.com',
@@ -25,7 +24,6 @@
     'data': [
         'security/sd_customer_zones_security.xml',
         'security/ir.model.access.csv',
-        'views/sd_zone_views.xml',
         'views/sd_block_area_views.xml',
         'views/sd_res_partner_views.xml',
         'views/sd_customer_zones_action.xml',

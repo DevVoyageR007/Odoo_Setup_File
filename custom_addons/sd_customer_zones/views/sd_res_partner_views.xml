@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Add Zone and Block Area fields to contact form -->
+    <!-- Add Block field to contact form -->
     <record id="res_partner_view_zone" model="ir.ui.view">
-        <field name="name">res.partner.zone</field>
+        <field name="name">res.partner.block</field>
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='category_id']" position="after">
-                <separator string="Zone Assignment"/>
-                <field name="zone_id" placeholder="e.g. Dhaka North" options="{'no_create': True}"/>
+                <separator string="Block Assignment"/>
                 <field name="block_area_id" placeholder="e.g. Mirpur Block A" options="{'no_create': True, 'no_open': True}"/>
             </xpath>
         </field>

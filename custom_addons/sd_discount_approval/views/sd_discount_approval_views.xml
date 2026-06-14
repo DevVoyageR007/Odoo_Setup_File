@@ -40,7 +40,6 @@
                         <group string="Sales Order">
                             <field name="sale_order_id"/>
                             <field name="partner_id"/>
-                            <field name="zone_id"/>
                             <field name="block_area_id"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                         </group>
@@ -98,7 +97,6 @@
                 <field name="name"/>
                 <field name="sale_order_id"/>
                 <field name="partner_id"/>
-                <field name="zone_id"/>
                 <field name="block_area_id"/>
                 <field name="discount_type"/>
                 <field name="discount_percentage" string="Discount (%)"/>
