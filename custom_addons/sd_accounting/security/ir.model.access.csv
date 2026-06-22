@@ -1,1 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_payment_term_manager,access.payment.term.manager,account.model_account_payment_term,sd_accounting.group_payment_term_manager,1,1,1,0
+access_payment_term_line_manager,access.payment.term.line.manager,account.model_account_payment_term_line,sd_accounting.group_payment_term_manager,1,1,1,0

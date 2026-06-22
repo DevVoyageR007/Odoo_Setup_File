@@ -9,7 +9,10 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='category_id']" position="after">
                 <separator string="Block Assignment"/>
-                <field name="block_area_id" placeholder="e.g. Mirpur Block A" options="{'no_create': True, 'no_open': True}"/>
+                <field name="block_area_id" placeholder="e.g. Mirpur Block A"/>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="before">
+                <field name="customer_type"/>
             </xpath>
         </field>
     </record>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="menu_payment_terms_in_contacts"
+        name="Payment Terms"
+        parent="contacts.menu_contacts"
+        action="account.action_payment_term_form"
+        groups="sd_accounting.group_payment_term_manager"/>
+</odoo>

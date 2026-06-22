@@ -12,3 +12,7 @@ class ResPartner(models.Model):
         string='Block',
         tracking=True,
     )
+    customer_type = fields.Char(
+        string='Customer Type',
+        tracking=True,
+    )

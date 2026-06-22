@@ -49,7 +49,7 @@ Dependencies:
         'data/account_journal.xml',
         'data/res_company.xml',
         'views/res_config_settings_views.xml',
-        'menu.xml',
+        'views/menu.xml',
     ],
     'demo': [],
     'installable': True,
