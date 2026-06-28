@@ -28,6 +28,7 @@
                             <field name="company_id" groups="base.group_multi_company"/>
                         </group>
                         <group>
+                            <field name="block_incharge" widget="many2one_avatar_user"/>
                             <field name="active"/>
                         </group>
                     </group>
@@ -45,6 +46,7 @@
             <list string="Blocks" decoration-muted="active == False">
                 <field name="name"/>
                 <field name="block_sales_person"/>
+                <field name="block_incharge"/>
                 <field name="code"/>
                 <field name="partner_count" string="Contacts"/>
                 <field name="active" column_invisible="1"/>

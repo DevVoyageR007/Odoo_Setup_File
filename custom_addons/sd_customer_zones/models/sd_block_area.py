@@ -26,6 +26,12 @@ class BlockArea(models.Model):
         domain=[('share', '=', False)],
         tracking=True,
     )
+    block_incharge = fields.Many2one(
+        'res.users',
+        string='Block Incharge',
+        domain=[('share', '=', False)],
+        tracking=True,
+    )
     active = fields.Boolean(default=True)
     company_id = fields.Many2one(
         'res.company',
