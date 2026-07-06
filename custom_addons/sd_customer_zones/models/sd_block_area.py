@@ -20,14 +20,21 @@ class BlockArea(models.Model):
         size=10,
         tracking=True,
     )
-    block_sales_person = fields.Many2one(
+    block_sales_person = fields.Many2many(
         'res.users',
+        relation='sd_block_area_sales_person_rel',
+        column1='block_area_id',
+        column2='user_id',
         string='Block Sale Person',
         domain=[('share', '=', False)],
         tracking=True,
     )
-    block_incharge = fields.Many2one(
+
+    block_incharge = fields.Many2many(
         'res.users',
+        relation='sd_block_area_incharge_rel',
+        column1='block_area_id',
+        column2='user_id',
         string='Block Incharge',
         domain=[('share', '=', False)],
         tracking=True,
