@@ -32,15 +32,3 @@ class ResUsers(models.Model):
                                   ondelete='restrict', auto_join=True,
                                   help='Related employee based on the'
                                        ' data of the user')
-
-    @api.model_create_multi
-    def create(self, vals):
-        """Overrides the default 'create' method to create an employee record
-        when a new user is created."""
-        result = super(ResUsers, self).create(vals)
-        result['employee_id'] = self.env['hr.employee'].sudo().create({
-            'name': result['name'],
-            'user_id': result['id'],
-            'private_street': result['partner_id'].id
-        })
-        return result
