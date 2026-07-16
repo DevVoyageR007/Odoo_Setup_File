@@ -10,6 +10,7 @@
             <xpath expr="//field[@name='category_id']" position="after">
                 <separator string="Block Assignment"/>
                 <field name="block_area_id" placeholder="e.g. Mirpur Block A"/>
+                <field name="division" placeholder="e.g. Dhaka"/>
                 <field name="block_incharge_ids" invisible="1"/>
                 <field name="block_salesperson_ids" invisible="1"/>
                 <field name="incharge" invisible="not block_area_id" domain="[('id', 'in', block_incharge_ids)]"/>

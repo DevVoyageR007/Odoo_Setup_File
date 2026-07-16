@@ -28,6 +28,9 @@ class ResPartner(models.Model):
         'res.users',
         string='Incharge',
     )
+    division = fields.Char(
+        string='Division',
+    )
 
     @api.depends('block_area_id', 'block_area_id.block_incharge')
     def _compute_block_incharge_ids(self):
