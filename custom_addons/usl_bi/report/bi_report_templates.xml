@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =============================================================== -->
+    <!-- BI Export QWeb Report Templates                                  -->
+    <!--                                                                  -->
+    <!-- NOTE: ``_render_qweb_pdf(..., data=...)`` turns every key of the -->
+    <!-- data dict into a top-level template variable — the templates     -->
+    <!-- therefore read ``export_data`` / ``title`` / ``export_date``     -->
+    <!-- directly. The previous ``ctx.get(...)`` form never compiled on   -->
+    <!-- Odoo 19 (QWebError: SyntaxError), so every PDF render of these   -->
+    <!-- templates failed silently. Callers that must pass the keys:      -->
+    <!-- usl_bi export wizard, usl_api /api/v1/bi/export, and the         -->
+    <!-- scheduled-report dispatcher.                                     -->
+    <!-- =============================================================== -->
+
+    <!-- BI Export PDF Report Template -->
+    <template id="report_bi_export"
+              name="BI Export Report">
+        <t t-name="usl_bi.report_bi_export">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center mb-4">
+                            <h2>
+                                <t t-out="title or 'BI Export'"/>
+                            </h2>
+                            <p class="text-muted">
+                                Generated: <t t-out="export_date or ''"/>
+                            </p>
+                        </div>
+
+                        <t t-if="export_data">
+                            <!-- Summary section -->
+                            <h4>Export Summary</h4>
+                            <table class="table table-bordered mb-4">
+                                <thead>
+                                    <tr class="table-primary">
+                                        <th>Metric</th>
+                                        <th>Value</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="export_data"
+                                       t-as="row">
+                                        <tr>
+                                            <td>
+                                                <strong>
+                                                    <t t-out="row.get('widget') or row.get('title') or 'Metric'"/>
+                                                </strong>
+                                            </td>
+                                            <td class="text-center">
+                                                <t t-out="row.get('display') or row.get('value') or '-'"/>
+                                            </td>
+                                            <td class="text-muted">
+                                                <t t-out="row.get('last_computed') or ''"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <t t-if="not export_data">
+                            <div class="alert alert-info">
+                                No data available for export.
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Scheduled Report QWeb Template -->
+    <template id="report_bi_scheduled"
+              name="Scheduled BI Report">
+        <t t-name="usl_bi.report_bi_scheduled">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center mb-4">
+                            <h2>
+                                <t t-out="report_name or 'Scheduled Report'"/>
+                            </h2>
+                            <p class="text-muted">
+                                Period: <t t-out="date_from or 'N/A'"/>
+                                —
+                                <t t-out="date_to or 'N/A'"/>
+                            </p>
+                        </div>
+
+                        <t t-if="dashboard_data">
+                            <div t-foreach="dashboard_data"
+                                 t-as="widget">
+                                <div class="card mb-3">
+                                    <div class="card-header">
+                                        <strong>
+                                            <t t-out="widget.get('title') or 'Widget'"/>
+                                        </strong>
+                                    </div>
+                                    <div class="card-body text-center">
+                                        <h1 class="display-4">
+                                            <t t-out="widget.get('display') or widget.get('value') or '-'"/>
+                                        </h1>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <t t-if="not dashboard_data">
+                            <div class="alert alert-info">
+                                No dashboard data for this period.
+                            </div>
+                        </t>
+
+                        <div class="footer text-muted mt-4">
+                            <p class="small">
+                                Generated by UniSoft ERP —
+                                <t t-out="export_date or ''"/>
+                            </p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

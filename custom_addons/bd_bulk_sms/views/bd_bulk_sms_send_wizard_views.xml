@@ -1,0 +1,35 @@
+<odoo>
+    <record id="view_bd_bulk_sms_send_wizard_form" model="ir.ui.view">
+        <field name="name">bd.bulk.sms.send.wizard.form</field>
+        <field name="model">bd.bulk.sms.send.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send Bulk SMS">
+                <group>
+                    <field name="partner_ids" widget="many2many_tags"
+                           placeholder="Select contacts — multiple allowed..."/>
+                    <field name="numbers" placeholder="8801XXXXXXXXX, 8801YYYYYYYYY — comma or new line separated, any format"/>
+                </group>
+                <group string="Message">
+                    <field name="body" nolabel="1" placeholder="Write the SMS that goes to every recipient above..."/>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Send" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bd_bulk_sms_send_wizard" model="ir.actions.act_window">
+        <field name="name">Send Bulk SMS</field>
+        <field name="res_model">bd.bulk.sms.send.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_bd_bulk_sms_send_action"
+              name="Send Bulk SMS"
+              parent="phone_validation.phone_menu_main"
+              action="action_bd_bulk_sms_send_wizard"
+              sequence="3"/>
+</odoo>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- ===============================================================
+         Scheduled report seeds — RFP §7.9 financial-reporting cadences
+         mapped onto the seeded dashboards. All seeded PAUSED: no email
+         leaves the system until an administrator reviews recipients and
+         activates (recipients default to BI groups, never hardcoded
+         addresses — configure on each form).
+         =============================================================== -->
+
+    <!-- Monthly P&L pack to the board — auto by the 8th (RFP §7.9) -->
+    <record id="sched_monthly_pl" model="usl.bi.scheduled.report">
+        <field name="name">Monthly P&amp;L Pack (by 8th)</field>
+        <field name="dashboard_id" ref="dashboard_financial"/>
+        <field name="interval_type">monthly</field>
+        <field name="day_of_month">8</field>
+        <field name="hour">8</field>
+        <field name="export_format">pdf</field>
+        <field name="email_subject">Monthly P&amp;L Pack — auto distribution</field>
+        <field name="recipient_group_ids"
+               eval="[(6, 0, [ref('group_usl_bi_executive')])]"/>
+        <field name="state">paused</field>
+    </record>
+
+    <!-- MRR/ARR movement report — auto by the 5th (RFP §7.9) -->
+    <record id="sched_mrr_arr" model="usl.bi.scheduled.report">
+        <field name="name">MRR / ARR Movement (by 5th)</field>
+        <field name="dashboard_id" ref="dashboard_sales"/>
+        <field name="interval_type">monthly</field>
+        <field name="day_of_month">5</field>
+        <field name="hour">8</field>
+        <field name="export_format">xlsx</field>
+        <field name="email_subject">MRR / ARR Movement Report</field>
+        <field name="recipient_group_ids"
+               eval="[(6, 0, [ref('group_usl_bi_executive'),
+                              ref('group_usl_bi_management')])]"/>
+        <field name="state">paused</field>
+    </record>
+
+    <!-- AR aging + billing status — weekly Mondays (RFP §7.9) -->
+    <record id="sched_ar_aging" model="usl.bi.scheduled.report">
+        <field name="name">AR Aging + Billing Status (Mon)</field>
+        <field name="dashboard_id" ref="dashboard_financial"/>
+        <field name="interval_type">weekly</field>
+        <field name="day_of_week">0</field>
+        <field name="hour">9</field>
+        <field name="export_format">xlsx</field>
+        <field name="email_subject">AR Aging + Billing Status — weekly</field>
+        <field name="recipient_group_ids"
+               eval="[(6, 0, [ref('group_usl_bi_financial')])]"/>
+        <field name="state">paused</field>
+    </record>
+
+    <!-- Cash-flow forecast — monthly by the 5th → GM (RFP §7.9) -->
+    <record id="sched_cashflow" model="usl.bi.scheduled.report">
+        <field name="name">Cash-flow Forecast (by 5th)</field>
+        <field name="dashboard_id" ref="dashboard_financial"/>
+        <field name="interval_type">monthly</field>
+        <field name="day_of_month">5</field>
+        <field name="hour">8</field>
+        <field name="export_format">pdf</field>
+        <field name="email_subject">Cash-flow Forecast</field>
+        <field name="recipient_group_ids"
+               eval="[(6, 0, [ref('group_usl_bi_management')])]"/>
+        <field name="state">paused</field>
+    </record>
+
+    <!-- Engagement-model mix report — monthly by the 8th (RFP §7.9) -->
+    <record id="sched_em_mix" model="usl.bi.scheduled.report">
+        <field name="name">Engagement-Model Mix (by 8th)</field>
+        <field name="dashboard_id" ref="dashboard_project"/>
+        <field name="interval_type">monthly</field>
+        <field name="day_of_month">8</field>
+        <field name="hour">8</field>
+        <field name="export_format">xlsx</field>
+        <field name="email_subject">Engagement-Model Mix Report</field>
+        <field name="recipient_group_ids"
+               eval="[(6, 0, [ref('group_usl_bi_management')])]"/>
+        <field name="state">paused</field>
+    </record>
+</odoo>

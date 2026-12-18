@@ -1,0 +1,10 @@
+<odoo>
+  <record id="ir_cron_recurring_bill_check" model="ir.cron">
+    <field name="name">Recurring Bill Check</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_check_recurring()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+  </record>
+</odoo>

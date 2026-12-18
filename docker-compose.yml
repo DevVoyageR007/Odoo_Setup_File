@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: sd_erp
+    container_name: odoo
     restart: unless-stopped
     # Host networking: container shares the host network stack.
     # This lets Odoo reach PostgreSQL on localhost:5432 directly.

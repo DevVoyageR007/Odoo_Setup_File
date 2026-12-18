@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Extended role-based dashboards (Purchase, Inventory, Employee, Portal, System Health, Management) -->
+    <!-- CRM Dashboard removed (19.0.1.7.7): the crm module is not used on
+         this deployment. Existing databases are cleaned up by the
+         19.0.1.7.7 post-migration. -->
+
+    <!-- Management Dashboard (GM) -->
+    <record id="dashboard_management" model="usl.bi.dashboard">
+        <!-- Shared across every company: one dashboard per type,
+             data is scoped per viewer at query time. -->
+        <field name="company_id" eval="False"/>
+        <field name="name">Management Dashboard</field>
+        <field name="dashboard_type">management</field>
+        <field name="sequence">12</field>
+        <field name="refresh_interval">realtime</field>
+    </record>
+
+    <!-- Purchase Dashboard -->
+    <!-- Inventory Dashboard -->
+    <!-- Employee Self-Service Dashboard -->
+    <record id="dashboard_employee" model="usl.bi.dashboard">
+        <!-- Shared across every company: one dashboard per type,
+             data is scoped per viewer at query time. -->
+        <field name="company_id" eval="False"/>
+        <field name="name">Employee Dashboard</field>
+        <field name="dashboard_type">employee</field>
+        <field name="sequence">48</field>
+        <field name="refresh_interval">realtime</field>
+    </record>
+
+    <!-- Client Portal Dashboard -->
+    <!-- Vendor Portal Dashboard -->
+    <!-- System Health Dashboard -->
+    <!-- =============================================================== -->
+    <!-- Management Dashboard Widgets                                     -->
+    <!-- =============================================================== -->
+
+    <record id="widget_mgmt_revenue_mtd" model="usl.bi.dashboard.widget">
+        <field name="title">Revenue (MTD)</field>
+        <field name="dashboard_id" ref="dashboard_management"/>
+        <field name="sequence">10</field>
+        <!-- Income-account revenue MTD — matches the migrated Unisoft
+             accounting data (journal-line based; no invoices).  See
+             widget_exec_revenue in dashboard_data.xml. -->
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","in",["income","income_other"]),("parent_state","=","posted"),("date",">=","__CURRENT_MONTH_START__")]</field>
+        <field name="aggregate_field">balance</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="value_multiplier">-1.0</field>
+        <field name="chart_type">number</field>
+        <field name="color">#16a34a</field>
+        <field name="icon">fa-money</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","in",["income","income_other"]),("parent_state","=","posted"),("date",">=","__CURRENT_MONTH_START__")]</field>
+    </record>
+    <record id="widget_mgmt_active_projects" model="usl.bi.dashboard.widget">
+        <field name="title">Active Projects</field>
+        <field name="dashboard_id" ref="dashboard_management"/>
+        <field name="sequence">15</field>
+        <field name="query_model">project.project</field>
+        <field name="query_domain">[("active","=",True)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#2563eb</field>
+        <field name="icon">fa-folder-open</field>
+        <field name="width">25</field>
+    </record>
+    <record id="widget_mgmt_headcount" model="usl.bi.dashboard.widget">
+        <field name="title">Headcount</field>
+        <field name="dashboard_id" ref="dashboard_management"/>
+        <field name="sequence">20</field>
+        <field name="query_model">hr.employee</field>
+        <field name="query_domain">[("active","=",True)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#7c3aed</field>
+        <field name="icon">fa-users</field>
+        <field name="width">25</field>
+    </record>
+    <record id="widget_mgmt_pipeline" model="usl.bi.dashboard.widget">
+        <field name="title">Sales Pipeline</field>
+        <field name="dashboard_id" ref="dashboard_management"/>
+        <field name="sequence">25</field>
+        <field name="query_model">crm.lead</field>
+        <field name="query_domain">[("active","=",True),("type","=","opportunity")]</field>
+        <field name="aggregate_field">expected_revenue</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="chart_type">number</field>
+        <field name="color">#f59e0b</field>
+        <field name="icon">fa-line-chart</field>
+        <field name="width">25</field>
+    </record>
+    <record id="widget_mgmt_revenue_trend" model="usl.bi.dashboard.widget">
+        <field name="title">Revenue Trend (12 Months)</field>
+        <field name="dashboard_id" ref="dashboard_management"/>
+        <field name="sequence">30</field>
+        <!-- Income-account revenue by month (see widget_exec_revenue). -->
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","in",["income","income_other"]),("parent_state","=","posted"),("date",">=","__12_MONTHS_AGO__")]</field>
+        <field name="aggregate_field">balance</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="value_multiplier">-1.0</field>
+        <field name="chart_type">area</field>
+        <field name="group_by_field">date:month</field>
+        <field name="color">#06bea0</field>
+        <field name="width">50</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","in",["income","income_other"]),("parent_state","=","posted")]</field>
+    </record>
+    <record id="widget_mgmt_programme_rag" model="usl.bi.dashboard.widget">
+        <field name="title">Programme RAG Status</field>
+        <field name="dashboard_id" ref="dashboard_management"/>
+        <field name="sequence">35</field>
+        <field name="query_model">usl.programme</field>
+        <field name="query_domain">[]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">status_summary</field>
+        <field name="group_by_field">rag_status</field>
+        <field name="color">#06bea0</field>
+        <field name="width">50</field>
+    </record>
+    <record id="widget_mgmt_recent_activity" model="usl.bi.dashboard.widget">
+        <field name="title">Recent Project Activity</field>
+        <field name="dashboard_id" ref="dashboard_management"/>
+        <field name="sequence">40</field>
+        <field name="query_model">project.task</field>
+        <field name="query_domain">[("is_closed","=",False)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">timeline</field>
+        <field name="color">#6366f1</field>
+        <field name="width">100</field>
+    </record>
+
+    <!-- =============================================================== -->
+    <!-- Purchase Dashboard Widgets                                       -->
+    <!-- =============================================================== -->
+
+    <!-- =============================================================== -->
+    <!-- Inventory Dashboard Widgets                                      -->
+    <!-- =============================================================== -->
+
+    <!-- =============================================================== -->
+    <!-- Employee Dashboard Widgets                                       -->
+    <!-- =============================================================== -->
+
+    <record id="widget_emp_my_tasks" model="usl.bi.dashboard.widget">
+        <field name="title">My Open Tasks</field>
+        <field name="dashboard_id" ref="dashboard_employee"/>
+        <field name="sequence">10</field>
+        <field name="query_model">project.task</field>
+        <field name="query_domain">[("is_closed","=",False)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#2563eb</field>
+        <field name="icon">fa-tasks</field>
+        <field name="width">33</field>
+    </record>
+    <record id="widget_emp_overdue_tasks" model="usl.bi.dashboard.widget">
+        <field name="title">Overdue Tasks</field>
+        <field name="dashboard_id" ref="dashboard_employee"/>
+        <field name="sequence">15</field>
+        <field name="query_model">project.task</field>
+        <field name="query_domain">[("is_closed","=",False),("date_deadline","&lt;","__TODAY__")]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#dc2626</field>
+        <field name="icon">fa-exclamation-circle</field>
+        <field name="width">33</field>
+    </record>
+    <record id="widget_emp_leave_requests" model="usl.bi.dashboard.widget">
+        <field name="title">Pending Leave Requests</field>
+        <field name="dashboard_id" ref="dashboard_employee"/>
+        <field name="sequence">20</field>
+        <field name="query_model">hr.leave</field>
+        <field name="query_domain">[("state","in",["confirm","validate1"])]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#f59e0b</field>
+        <field name="icon">fa-calendar</field>
+        <field name="width">33</field>
+    </record>
+    <record id="widget_emp_task_progress" model="usl.bi.dashboard.widget">
+        <field name="title">Task Completion Rate</field>
+        <field name="dashboard_id" ref="dashboard_employee"/>
+        <field name="sequence">30</field>
+        <field name="query_model">project.task</field>
+        <field name="query_domain">[]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">progress</field>
+        <field name="group_by_field">stage_id</field>
+        <field name="color">#06bea0</field>
+        <field name="width">50</field>
+    </record>
+    <record id="widget_emp_recent_activity" model="usl.bi.dashboard.widget">
+        <field name="title">Recent Task Activity</field>
+        <field name="dashboard_id" ref="dashboard_employee"/>
+        <field name="sequence">35</field>
+        <field name="query_model">project.task</field>
+        <field name="query_domain">[]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">timeline</field>
+        <field name="color">#6366f1</field>
+        <field name="width">50</field>
+    </record>
+
+    <!-- =============================================================== -->
+    <!-- Client Portal Dashboard Widgets                                  -->
+    <!-- =============================================================== -->
+
+    <!-- =============================================================== -->
+    <!-- Vendor Portal Dashboard Widgets                                  -->
+    <!-- =============================================================== -->
+
+    <!-- =============================================================== -->
+    <!-- System Health Dashboard Widgets                                  -->
+    <!-- =============================================================== -->
+
+    <!-- =============================================================== -->
+    <!-- QA / Quality Dashboard (QA Engineer & QA Lead)                   -->
+    <!--                                                                 -->
+    <!-- Visible ONLY to the QA roles (group_usl_bi_qa, implied by the    -->
+    <!-- usl_security_profile QA/Release profile → usl_test_mgmt QA       -->
+    <!-- groups). Widgets query usl_test_mgmt models (test.plan.link and  -->
+    <!-- quality.gate) and gracefully skip when that module is absent.    -->
+    <!-- =============================================================== -->
+
+    <!-- Row 1: Test execution KPIs -->
+    <!-- Row 2: Quality KPIs -->
+    <!-- Row 3: Charts -->
+</odoo>

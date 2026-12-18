@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard Actions -->
+    <record id="action_usl_bi_dashboard" model="ir.actions.act_window">
+        <field name="name">BI Dashboards</field>
+        <field name="res_model">usl.bi.dashboard</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_usl_bi_dashboard_search"/>
+    </record>
+
+    <record id="action_usl_bi_dashboard_widget" model="ir.actions.act_window">
+        <field name="name">KPI Widgets</field>
+        <field name="res_model">usl.bi.dashboard.widget</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_usl_bi_custom_report" model="ir.actions.act_window">
+        <field name="name">Custom Reports</field>
+        <field name="res_model">usl.bi.custom.report</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_usl_bi_scheduled_report" model="ir.actions.act_window">
+        <field name="name">Scheduled Reports</field>
+        <field name="res_model">usl.bi.scheduled.report</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_usl_bi_grafana_config" model="ir.actions.act_window">
+        <field name="name">Grafana Configuration</field>
+        <field name="res_model">usl.bi.grafana.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_usl_bi_report_builder_wizard" model="ir.actions.act_window">
+        <field name="name">Build Custom Report</field>
+        <field name="res_model">usl.bi.report.builder.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Smart Home Action: auto-routes user to role-appropriate dashboard.
+         Dashboard access is controlled by menu visibility (menu_access.xml) +
+         Python-level check (user_can_access_dashboard_type).
+         ir.actions.client does NOT support groups_id in Odoo 19. -->
+    <record id="action_usl_bi_smart_home" model="ir.actions.client">
+        <field name="name">Smart Home Dashboard</field>
+        <field name="tag">usl_bi_dashboard_renderer</field>
+        <field name="params">{"dashboard_type": "smart_home"}</field>
+    </record>
+
+    <!-- Per-dashboard ir.actions.client records and <menuitem> entries are
+         no longer declared here. They are generated dynamically by
+         usl.bi.dashboard on create/write/unlink (see _create_menu /
+         _update_menu / _unlink_menu). The BI root menu and the structural
+         submenus (All Dashboards, Build Report, Scheduled Reports,
+         Configuration) stay XML-driven. Legacy per-dashboard menus on
+         upgraded databases are removed by the 19.0.1.6.2 migration. -->
+
+    <!-- Menus -->
+    <menuitem id="menu_usl_bi_root"
+              name="Business Intelligence"
+              sequence="3"
+              groups="group_usl_bi_viewer"
+              web_icon="usl_bi,static/description/icon.png"/>
+
+    <!-- sequence 49: right after the last seeded dashboard menu
+         (Employee Dashboard, 48) and before Scheduled Reports (50).
+         Per-dashboard submenus are numbered by usl.bi.dashboard.sequence
+         (Executive 10 … Employee 48), so 30 put this item in their
+         middle. -->
+    <menuitem id="menu_usl_bi_dashboards"
+              name="All Dashboards"
+              parent="menu_usl_bi_root"
+              sequence="49"
+              action="action_usl_bi_dashboard"
+              groups="group_usl_bi_analyst"/>
+
+    <!-- "Custom Reports" menu is intentionally REMOVED from the BI navigation.
+         The <menuitem> that used to live here has been deleted so it is never
+         created on fresh installs. The <delete> below removes the record on
+         EXISTING databases when the module is upgraded (`odoo -u usl_bi`),
+         which is required because Odoo does not garbage-collect menu records
+         that are removed from the XML. <delete> is a no-op (warning) when the
+         xmlid does not exist, so this is safe on brand-new databases too.
+         NOTE: ir.ui.menu loading uses active_test=False, so active=False would
+         NOT hide it - the record must actually be deleted. The act_window
+         (action_usl_bi_custom_report), model and views are kept for API use. -->
+
+    <menuitem id="menu_usl_bi_report_builder"
+              name="Build Report"
+              parent="menu_usl_bi_root"
+              sequence="40"
+              action="action_usl_bi_report_builder_wizard"
+              groups="group_usl_bi_analyst"/>
+
+    <menuitem id="menu_usl_bi_scheduled_reports"
+              name="Scheduled Reports"
+              parent="menu_usl_bi_root"
+              sequence="50"
+              action="action_usl_bi_scheduled_report"
+              groups="group_usl_bi_admin"/>
+
+    <menuitem id="menu_usl_bi_configuration"
+              name="Configuration"
+              parent="menu_usl_bi_root"
+              sequence="90"
+              groups="group_usl_bi_admin">
+        <menuitem id="menu_usl_bi_grafana_config"
+                  name="Grafana"
+                  sequence="10"
+                  action="action_usl_bi_grafana_config"/>
+        <menuitem id="menu_usl_bi_widgets"
+                  name="KPI Widgets"
+                  sequence="20"
+                  action="action_usl_bi_dashboard_widget"/>
+    </menuitem>
+</odoo>

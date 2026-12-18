@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ -->
+    <!-- ACTION: Add kanban to the default view_mode                  -->
+    <!-- ============================================================ -->
+    <record id="hr_attendance.hr_attendance_action" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- TREE VIEW: Enhanced decorations + sum on worked_hours       -->
+    <!-- ============================================================ -->
+    <record id="view_attendance_tree_inherit" model="ir.ui.view">
+        <field name="name">hr.attendance.tree.usl</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="priority" eval="30"/>
+        <field name="arch" type="xml">
+            <!-- Add decoration for currently-working (yellow) -->
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-warning">check_out == False and check_in != False</attribute>
+            </xpath>
+            <!-- Add total sum on worked_hours -->
+            <xpath expr="//field[@name='worked_hours']" position="attributes">
+                <attribute name="sum">Total Hours</attribute>
+            </xpath>
+            <!-- Add engine-computed fields after worked_hours -->
+            <xpath expr="//field[@name='worked_hours']" position="after">
+                <field name="attendance_status" string="Status" optional="show"/>
+                <field name="overtime_minutes" string="OT (min)" optional="hide" sum="Total OT"/>
+                <field name="late_minutes" string="Late (min)" optional="hide"/>
+                <field name="early_leave_minutes" string="Early Leave (min)" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- KANBAN VIEW: Enhanced card with IN/OUT badges + hours       -->
+    <!-- ============================================================ -->
+    <record id="view_attendance_kanban_inherit" model="ir.ui.view">
+        <field name="name">hr.attendance.kanban.usl</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_hr_attendance_kanban"/>
+        <field name="priority" eval="30"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='card']" position="replace">
+                <t t-name="card">
+                    <div class="oe_kanban_card oe_kanban_global_click">
+                        <div class="o_kanban_record_top">
+                            <div class="o_kanban_record_headings">
+                                <strong class="o_kanban_record_title">
+                                    <field name="employee_id"
+                                           widget="many2one_avatar_employee"
+                                           options="{'display_avatar_name': True}"
+                                           class="fs-5 fw-bold mb-2"/>
+                                </strong>
+                            </div>
+                        </div>
+                        <div class="o_kanban_record_body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    <i class="fa fa-sign-in text-success me-1" role="img" title="Check In"/>
+                                    <strong>IN:</strong>
+                                    <field name="check_in" widget="date"/>
+                                </div>
+                                <div t-if="record.check_out.raw_value">
+                                    <i class="fa fa-sign-out text-danger me-1" role="img" title="Check Out"/>
+                                    <strong>OUT:</strong>
+                                    <field name="check_out" widget="date"/>
+                                </div>
+                                <div t-if="!record.check_out.raw_value" class="text-warning fw-bold">
+                                    <i class="fa fa-circle me-1" role="img" title="Active"/>
+                                    In Office
+                                </div>
+                            </div>
+                            <div t-if="record.worked_hours.raw_value" class="d-flex gap-2 align-items-center">
+                                <span class="badge bg-primary rounded-pill fs-6">
+                                    <i class="fa fa-clock-o me-1" role="img" title="Hours"/>
+                                    <field name="worked_hours" widget="float_time"/>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- SEARCH VIEW: Add useful non-duplicate filters               -->
+    <!-- ============================================================ -->
+    <record id="view_attendance_search_inherit" model="ir.ui.view">
+        <field name="name">hr.attendance.search.usl</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_filter"/>
+        <field name="priority" eval="30"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="filter_missing_checkout" string="Missing Check-Out"
+                        domain="[('check_out','=',False),('check_in','!=',False)]"
+                        help="Employees who checked in but haven't checked out yet"/>
+                <separator/>
+                <filter name="filter_group_department" string="Department"
+                        context="{'group_by':'department_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- FORM VIEW: Status badge bar before sheet                   -->
+    <!-- ============================================================ -->
+    <record id="view_attendance_form_inherit" model="ir.ui.view">
+        <field name="name">hr.attendance.form.usl</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="priority" eval="30"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="d-flex flex-wrap gap-2 px-3" name="attendance_status_bar">
+                    <field name="attendance_status"
+                           widget="badge"
+                           decoration-success="attendance_status == 'present'"
+                           decoration-warning="attendance_status in ('late','early_out','half_day')"
+                           decoration-danger="attendance_status in ('late_early','missing_checkout')"/>
+                    <field name="worked_hours" widget="float_time"/>
+                    <field name="overtime_minutes" string="Overtime (min)"/>
+                    <field name="late_minutes" string="Late (min)"/>
+                    <field name="early_leave_minutes" string="Early Leave (min)"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ═══════════════════════════════════════════════════════════════
+         Late / Absent Attendance Report
+
+         Faithful reproduction of the legacy "Salary Deduction Due to
+         Delay" PDF design (same renderer family: QWeb → wkhtmltopdf),
+         minus the Branch field and the Deduction Amount column.
+
+         Design tokens taken from the legacy sample:
+           company name   Lato Regular 15.4pt, black, centered + underline
+           address        Lato Regular 10.2pt, black, centered
+           contact line   Lato Regular 10.2pt, black, centered + underline
+           title          Lato Regular 14.1pt, black, centered
+           period line    Lato Regular 9pt,   black, centered
+           table header   bg #CCCCCC, Lato Bold 9pt, #212529
+           group rows     bg #E6E1E1, Lato Bold 9pt
+           data rows      white,     Lato Regular 9pt, #212529
+           borders        #DEE2E6
+           footer         7.7pt: black rule, datetime / website / Page x / y
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- One printable document (Late or Absent).  Called with:
+         section_title, days_title, section (the groups dict),
+         data (the wizard payload), show_threshold. -->
+    <template id="attendance_report_article">
+        <div class="article">
+            <style>
+                /* Each article is re-rendered inside web.minimal_layout,
+                     whose body carries the Bootstrap "container" class —
+                     neutralise it so the table spans the full
+                     wkhtmltopdf content width (the legacy report's
+                     24pt→571pt band). */
+                body.o_body_pdf.container,
+                body.o_body_pdf.container &gt; div,
+                #wrapwrap {
+                    padding: 0 !important;
+                    margin: 0 !important;
+                    max-width: none !important;
+                    width: auto !important;
+                    background: #fff !important;
+                }
+                body.o_body_pdf {
+                    font-family: 'Lato', 'Helvetica Neue', Helvetica,
+                                 Arial, sans-serif !important;
+                    color: #212529;
+                }
+                table.usl-att-report {
+                    width: 100%;
+                    border-collapse: collapse;
+                    table-layout: fixed;
+                }
+                table.usl-att-report th,
+                table.usl-att-report td {
+                    border: 1px solid #DEE2E6;
+                    font-size: 9pt;
+                    color: #212529;
+                    padding: 3.5pt 4pt;
+                    text-align: left;
+                    vertical-align: middle;
+                    word-wrap: break-word;
+                }
+                table.usl-att-report th {
+                    background-color: #CCCCCC;
+                    font-weight: 700;
+                    padding: 5pt 4pt;
+                }
+                table.usl-att-report th.usl-col-sl,
+                table.usl-att-report td.usl-col-sl {
+                    text-align: center;
+                }
+                table.usl-att-report tr.usl-group td {
+                    background-color: #E6E1E1;
+                    font-weight: 700;
+                    padding: 2pt 4pt;
+                }
+                table.usl-att-report tr.usl-total td {
+                    font-weight: 700;
+                }
+            </style>
+
+            <!-- ── Company letterhead ─────────────────────────────── -->
+            <div style="text-align: center;">
+                <span style="display: inline-block; font-size: 15.4pt;
+                             color: #000; border-bottom: 1pt solid #000;
+                             padding-bottom: 2pt;"
+                      t-esc="company['name']"/>
+            </div>
+            <div style="text-align: center; font-size: 10.2pt; color: #000;
+                        margin-top: 4pt;"
+                 t-esc="company['street']"/>
+            <div style="text-align: center; margin-top: 3pt;">
+                <span t-if="company['contact']"
+                      style="display: inline-block; font-size: 10.2pt;
+                             color: #000; border-bottom: 1pt solid #000;
+                             padding-bottom: 1pt;"
+                      t-esc="company['contact']"/>
+            </div>
+
+            <!-- ── Title + period ─────────────────────────────────── -->
+            <div style="text-align: center; font-size: 14.1pt; color: #000;
+                        margin-top: 14pt;"
+                 t-esc="section_title"/>
+            <div style="text-align: center; font-size: 9pt; color: #000;
+                        margin-top: 3pt;">
+                <t t-esc="'From: %s  To: %s' % (period['from'],
+                                                period['to'])"/>
+                <t t-if="show_threshold"
+                   t-esc="'  (employees with more than %s late day%s)'
+                          % (threshold,
+                             's' if threshold != 1 else '')"/>
+            </div>
+
+            <!-- ── Table ──────────────────────────────────────────── -->
+            <table class="usl-att-report" style="margin-top: 9pt;">
+                <colgroup>
+                    <col style="width: 4.60%"/>   <!-- SL -->
+                    <col style="width: 14.02%"/>  <!-- Emp Code -->
+                    <col style="width: 23.45%"/>  <!-- Employee Name -->
+                    <col style="width: 31.26%"/>  <!-- Designation -->
+                    <col style="width: 12.64%"/>  <!-- Job Type -->
+                    <col style="width: 14.02%"/>  <!-- Late/Absent Days -->
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th class="usl-col-sl">SL</th>
+                        <th>Emp Code</th>
+                        <th>Employee Name</th>
+                        <th>Designation</th>
+                        <th>Job Type</th>
+                        <th t-esc="days_title"/>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-set="sl" t-value="0"/>
+                    <t t-foreach="section['groups']" t-as="group">
+                        <tr class="usl-group">
+                            <td colspan="3"
+                                t-esc="'Department: %s'
+                                       % (group['department'] or 'General')"/>
+                            <td colspan="3"/>
+                        </tr>
+                        <t t-foreach="group['rows']" t-as="row">
+                            <t t-set="sl" t-value="sl + 1"/>
+                            <tr>
+                                <td class="usl-col-sl" t-esc="sl"/>
+                                <td t-esc="row['code']"/>
+                                <td t-esc="row['name']"/>
+                                <td t-esc="row['designation']"/>
+                                <td t-esc="row['job_type']"/>
+                                <td t-esc="row['days']"/>
+                            </tr>
+                        </t>
+                    </t>
+                    <t t-if="not section['groups']">
+                        <tr>
+                            <td colspan="6" style="text-align: center;">
+                                No records found for the selected criteria.
+                            </td>
+                        </tr>
+                    </t>
+                    <tr class="usl-total">
+                        <td colspan="5">Total</td>
+                        <td t-esc="section['total_days']"/>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <!-- Main report: one article per selected document ("both" renders
+         two separate documents in one PDF, page-broken), shared footer. -->
+    <template id="report_attendance_late_absent">
+        <t t-call="web.html_container">
+            <t t-set="show_threshold"
+               t-value="mode != 'absent' and threshold &gt; 0"/>
+
+            <t t-if="mode in ('late', 'both')">
+                <t t-set="section_title" t-value="'Late Attendance Report'"/>
+                <t t-set="days_title" t-value="'Late Days'"/>
+                <t t-set="section" t-value="late"/>
+                <t t-call="usl_attendances.attendance_report_article"/>
+            </t>
+
+            <t t-if="mode in ('absent', 'both')">
+                <t t-set="section_title" t-value="'Absent Report'"/>
+                <t t-set="days_title" t-value="'Absent Days'"/>
+                <t t-set="section" t-value="absent"/>
+                <t t-call="usl_attendances.attendance_report_article"/>
+            </t>
+
+            <!-- ── Shared footer: black rule + datetime / website /
+                 page numbers (spans replaced by wkhtmltopdf) ───────── -->
+            <div class="footer">
+                <style>
+                    /* The footer is re-rendered inside
+                         web.minimal_layout (Bootstrap container body) —
+                         neutralise it so the rule spans the full content
+                         width, like the article. */
+                    body.o_body_pdf.container,
+                    body.o_body_pdf.container &gt; div {
+                        padding: 0 !important;
+                        margin: 0 !important;
+                        max-width: none !important;
+                        width: auto !important;
+                        background: #fff !important;
+                    }
+                    body.o_body_pdf {
+                        font-family: 'Lato', 'Helvetica Neue', Helvetica,
+                                     Arial, sans-serif !important;
+                    }
+                </style>
+                <div style="display: table; width: 100%;
+                            border-top: 1pt solid #000;
+                            font-size: 7.7pt; color: #000;
+                            padding-top: 3pt;">
+                    <div style="display: table-cell; text-align: left;"
+                         t-esc="print_datetime"/>
+                    <div style="display: table-cell; text-align: center;"
+                         t-esc="company['website']"/>
+                    <div style="display: table-cell; text-align: right;">
+                        Page: <span class="page"/> / <span class="topage"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ── Report action ──────────────────────────────────────────── -->
+    <record id="action_report_attendance_late_absent" model="ir.actions.report">
+        <field name="name">Late / Absent Attendance Report</field>
+        <field name="model">usl.attendance.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_attendances.report_attendance_late_absent</field>
+        <field name="report_file">usl_attendances.report_attendance_late_absent</field>
+        <field name="print_report_name">'Late-Absent Report %s-%s' % (object.month, object.year)</field>
+        <field name="paperformat_id" ref="paperformat_usl_attendance_report"/>
+    </record>
+</odoo>

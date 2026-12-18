@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_usl_bi_dashboard_widget_form" model="ir.ui.view">
+        <field name="name">usl.bi.dashboard.widget.form</field>
+        <field name="model">usl.bi.dashboard.widget</field>
+        <field name="arch" type="xml">
+            <form string="KPI Widget">
+                <header>
+                    <button name="action_refresh_widget" string="Refresh Data" type="object" class="btn-primary"/>
+                    <button name="action_drill_down" string="Drill Down" type="object" class="btn-secondary"/>
+                    <field name="active" widget="boolean_toggle" string="Active"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="title"/></h1></div>
+                    <notebook>
+                        <page string="Configuration" name="config">
+                            <group>
+                                <group string="Identity">
+                                    <field name="title" required="1"/>
+                                    <field name="dashboard_id" required="1"/>
+                                    <field name="sequence"/>
+                                    <field name="chart_type"/>
+                                </group>
+                                <group string="Display">
+                                    <field name="color" widget="color"/>
+                                    <field name="icon"/>
+                                    <field name="width"/>
+                                    <field name="height"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Data Source" name="source">
+                            <group>
+                                <field name="query_model" required="1"
+                                       placeholder="e.g., account.move, project.project"/>
+                                <field name="query_domain"
+                                       placeholder='[["state","=","posted"]]'/>
+                                <field name="query_fields"
+                                       placeholder="name,amount_total,state"/>
+                            </group>
+                            <group string="Aggregation">
+                                <field name="aggregate_field"/>
+                                <field name="aggregate_operation"/>
+                                <field name="value_multiplier"/>
+                                <field name="group_by_field"
+                                       placeholder="e.g., stage_id, invoice_date:month"/>
+                                <field name="top_n"
+                                       placeholder="0 = show all groups"/>
+                            </group>
+                            <group string="Refresh">
+                                <field name="refresh_interval_override"/>
+                            </group>
+                        </page>
+                        <page string="Drill-Down" name="drilldown">
+                            <group>
+                                <field name="drill_down_model"
+                                       placeholder="Defaults to query_model"/>
+                                <field name="drill_down_domain"/>
+                                <field name="drill_down_action"/>
+                            </group>
+                        </page>
+                        <page string="Cache" name="cache" groups="usl_bi.group_usl_bi_admin">
+                            <group>
+                                <field name="cached_value"/>
+                                <field name="cached_value_display" groups="usl_bi.group_usl_bi_admin"/>
+                                <field name="last_computed"/>
+                                <field name="is_stale" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_usl_bi_dashboard_widget_list" model="ir.ui.view">
+        <field name="name">usl.bi.dashboard.widget.list</field>
+        <field name="model">usl.bi.dashboard.widget</field>
+        <field name="arch" type="xml">
+            <list string="KPI Widgets" multi_edit="1">
+                <field name="dashboard_id"/>
+                <field name="sequence" widget="handle"/>
+                <field name="title"/>
+                <field name="chart_type" widget="badge"/>
+                <field name="query_model"/>
+                <field name="cached_value_display" groups="usl_bi.group_usl_bi_admin"/>
+                <field name="is_stale" widget="boolean_toggle"/>
+                <field name="last_computed" optional="show"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+</odoo>

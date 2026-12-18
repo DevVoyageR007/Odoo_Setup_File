@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="usl_bi.DashboardRenderer" owl="1">
+        <div class="usl-bi-dashboard usl-bi-dashboard--modern"
+             t-att-data-dashboard-id="props.dashboardId"
+             t-att-data-dashboard-type="state.dashboardType or ''">
+            <!-- ═══════════════ HEADER ═══════════════ -->
+            <div class="usl-bi-dashboard__header">
+                <div class="usl-bi-dashboard__header-left">
+                    <div class="usl-bi-dashboard__title-row">
+                        <h1 class="usl-bi-dashboard__title" t-out="state.dashboardName or 'BI Dashboard'"/>
+                        <span t-if="state.dashboardTypeLabel"
+                              class="usl-bi-dashboard__badge"
+                              t-out="state.dashboardTypeLabel"/>
+                    </div>
+                    <div class="usl-bi-dashboard__stats" t-if="state.widgets.length > 0">
+                        <span class="usl-bi-dashboard__stat">
+                            <i class="fa fa-th-large"/> <t t-out="state.widgetStats.total"/> widgets
+                        </span>
+                        <span class="usl-bi-dashboard__stat" t-if="state.widgetStats.kpi > 0">
+                            <i class="fa fa-hashtag"/> <t t-out="state.widgetStats.kpi"/> KPIs
+                        </span>
+                        <span class="usl-bi-dashboard__stat" t-if="state.widgetStats.charts > 0">
+                            <i class="fa fa-bar-chart"/> <t t-out="state.widgetStats.charts"/> charts
+                        </span>
+                        <span class="usl-bi-dashboard__stat usl-bi-dashboard__stat--warning"
+                              t-if="state.widgetStats.stale > 0">
+                            <i class="fa fa-clock-o"/> <t t-out="state.widgetStats.stale"/> stale
+                        </span>
+                    </div>
+                </div>
+                <div class="usl-bi-dashboard__toolbar">
+                    <!-- Auto-refresh toggle -->
+                    <div class="usl-bi-dashboard__auto-refresh" t-if="state.widgets.length > 0">
+                        <label class="usl-bi-dashboard__auto-refresh-label">
+                            <input type="checkbox"
+                                   t-model="state.autoRefresh"
+                                   t-on-change="toggleAutoRefresh"/>
+                            <span>Auto</span>
+                        </label>
+                        <select class="usl-bi-dashboard__auto-refresh-interval"
+                                t-if="state.autoRefresh"
+                                t-model="state.autoRefreshInterval"
+                                t-on-change="onAutoRefreshIntervalChange">
+                            <option value="30">30s</option>
+                            <option value="60">1m</option>
+                            <option value="300">5m</option>
+                            <option value="900">15m</option>
+                        </select>
+                    </div>
+
+                    <!-- Refresh button -->
+                    <button class="btn btn-primary usl-bi-dashboard__refresh-btn"
+                            t-on-click="onRefresh"
+                            t-att-disabled="state.loading">
+                        <i class="fa fa-refresh" t-att-class="state.loading ? 'fa-spin' : ''"/>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ═══════════════ ACCESS DENIED ═══════════════ -->
+            <div t-if="state.accessDenied" class="usl-bi-dashboard__access-denied">
+                <i class="fa fa-lock fa-3x"/>
+                <p class="usl-bi-dashboard__access-denied-title">Access Restricted</p>
+                <p class="usl-bi-dashboard__access-denied-text">
+                    This dashboard is not available for your role. Contact your administrator
+                    if you believe you should have access.
+                </p>
+            </div>
+
+            <!-- ═══════════════ ERROR STATE ═══════════════ -->
+            <div t-if="state.error and !state.accessDenied" class="alert alert-danger" role="alert">
+                <i class="fa fa-exclamation-circle"/>
+                <strong>Error:</strong> <t t-out="state.error"/>
+            </div>
+
+            <!-- ═══════════════ LOADING STATE ═══════════════ -->
+            <div t-if="state.loading and state.widgets.length === 0" class="usl-bi-dashboard__loading">
+                <div class="usl-bi-dashboard__loading-spinner">
+                    <i class="fa fa-spinner fa-spin fa-3x"/>
+                </div>
+                <p class="usl-bi-dashboard__loading-text">Loading dashboard widgets…</p>
+            </div>
+
+            <!-- ═══════════════ EMPTY STATE ═══════════════ -->
+            <div t-if="!state.loading and state.widgets.length === 0 and !state.error"
+                 class="usl-bi-dashboard__empty">
+                <i class="fa fa-bar-chart fa-4x usl-bi-dashboard__empty-icon"/>
+                <p class="usl-bi-dashboard__empty-title">No widgets configured for this dashboard.</p>
+                <p class="usl-bi-dashboard__empty-subtitle">
+                    Go to Business Intelligence > All Dashboards to add KPI widgets.
+                </p>
+            </div>
+
+            <!-- ═══════════════ WIDGET GRID ═══════════════ -->
+            <div t-if="state.widgets.length > 0" class="usl-bi-dashboard__grid">
+                <t t-foreach="state.widgets" t-as="widget" t-key="widget.id">
+
+                    <!-- ═══ KPI CARD (number, gauge) ═══ -->
+                    <t t-if="widget.chart_type == 'number' or widget.chart_type == 'gauge'">
+                        <div class="usl-bi-dashboard__widget usl-bi-dashboard__widget--kpi"
+                             t-att-class="{
+                                 'usl-bi-dashboard__widget--small': widget.width == 25,
+                                 'usl-bi-dashboard__widget--third': widget.width == 33,
+                                 'usl-bi-dashboard__widget--medium': widget.width == 50,
+                                 'usl-bi-dashboard__widget--large': widget.width == 75,
+                                 'usl-bi-dashboard__widget--full': widget.width == 100,
+                                 'usl-bi-dashboard__widget--tall': widget.height == 'tall',
+                                 'usl-bi-dashboard__widget--stale': widget.is_stale,
+                             }"
+                             t-att-style="widget.color ? '--widget-accent: ' + widget.color : ''"
+                             t-on-click="() => this.onWidgetClick(widget)"
+                             t-att-title="widget.model ? 'Click to drill down: ' + widget.model : null">
+
+                            <!-- Stale badge -->
+                            <div t-if="widget.is_stale" class="usl-bi-dashboard__widget__stale-badge">
+                                <i class="fa fa-clock-o"/> Stale
+                            </div>
+
+                            <div class="usl-bi-dashboard__kpi-body">
+                                <div class="usl-bi-dashboard__kpi-value-row">
+                                    <i t-if="widget.icon"
+                                       t-att-class="'fa ' + widget.icon"
+                                       class="usl-bi-dashboard__kpi-icon"
+                                       t-att-style="widget.color ? 'color: ' + widget.color : ''"/>
+                                    <span class="usl-bi-dashboard__kpi-value"
+                                          t-att-style="widget.color ? 'color: ' + widget.color : ''"
+                                          t-out="widget.display or '—'"/>
+                                </div>
+
+                                <!-- Trend indicator -->
+                                <div t-if="widget.trend" class="usl-bi-dashboard__kpi-trend">
+                                    <span class="usl-bi-dashboard__kpi-trend-arrow"
+                                          t-att-class="{
+                                              'usl-bi-dashboard__kpi-trend--up': widget.trend.direction == 'up',
+                                              'usl-bi-dashboard__kpi-trend--down': widget.trend.direction == 'down',
+                                              'usl-bi-dashboard__kpi-trend--neutral': widget.trend.direction == 'neutral',
+                                          }">
+                                        <i t-att-class="{
+                                            'fa fa-arrow-up': widget.trend.direction == 'up',
+                                            'fa fa-arrow-down': widget.trend.direction == 'down',
+                                            'fa fa-minus': widget.trend.direction == 'neutral',
+                                        }"/>
+                                        <t t-out="Math.abs(widget.trend.change_pct)"/>%
+                                    </span>
+                                    <span class="usl-bi-dashboard__kpi-trend-label">vs prev. period</span>
+                                </div>
+
+                                <div class="usl-bi-dashboard__kpi-title" t-out="widget.title"/>
+
+                                <!-- Sparkline mini chart -->
+                                <div t-if="widget.trend and widget.trend.sparkline and widget.trend.sparkline.length > 0"
+                                     class="usl-bi-dashboard__kpi-sparkline">
+                                    <canvas t-att-id="'usl_bi_sparkline_' + widget.id"
+                                            t-att-data-widget-id="widget.id"/>
+                                </div>
+                            </div>
+
+                            <!-- Drill-down hint -->
+                            <div t-if="widget.model" class="usl-bi-dashboard__widget__drill-hint">
+                                <i class="fa fa-external-link"/> Click to view <t t-out="widget.model"/>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- ═══ CHART WIDGETS (bar, line, area, pie, donut) ═══ -->
+                    <t t-if="widget.chart_type == 'bar' or widget.chart_type == 'line' or widget.chart_type == 'area' or widget.chart_type == 'pie' or widget.chart_type == 'donut'">
+                        <div class="usl-bi-dashboard__widget usl-bi-dashboard__widget--chart"
+                             t-att-class="{
+                                 'usl-bi-dashboard__widget--small': widget.width == 25,
+                                 'usl-bi-dashboard__widget--third': widget.width == 33,
+                                 'usl-bi-dashboard__widget--medium': widget.width == 50,
+                                 'usl-bi-dashboard__widget--large': widget.width == 75,
+                                 'usl-bi-dashboard__widget--full': widget.width == 100,
+                                 'usl-bi-dashboard__widget--tall': widget.height == 'tall',
+                                 'usl-bi-dashboard__widget--stale': widget.is_stale,
+                                 'usl-bi-dashboard__widget--interactive': widget.chart_data and widget.chart_data.length > 0,
+                             }"
+                             t-on-click="() => this.onWidgetClick(widget)"
+                             t-att-title="widget.model ? 'Click to drill down: ' + widget.model : null">
+
+                            <!-- Stale badge -->
+                            <div t-if="widget.is_stale" class="usl-bi-dashboard__widget__stale-badge">
+                                <i class="fa fa-clock-o"/> Stale
+                            </div>
+
+                            <div class="usl-bi-dashboard__chart-header">
+                                <span class="usl-bi-dashboard__chart-title" t-out="widget.title"/>
+                                <span class="usl-bi-dashboard__chart-summary"
+                                      t-att-style="widget.color ? 'color: ' + widget.color : ''"
+                                      t-out="widget.display"/>
+                            </div>
+
+                            <!-- Chart canvas -->
+                            <div t-if="widget.chart_data and widget.chart_data.length > 0"
+                                 class="usl-bi-dashboard__chart-container">
+                                <canvas t-att-id="'usl_bi_chart_' + widget.id"
+                                        t-att-data-widget-id="widget.id"/>
+                            </div>
+
+                            <!-- Fallback: no chart data -->
+                            <div t-if="!widget.chart_data or widget.chart_data.length == 0"
+                                 class="usl-bi-dashboard__chart-fallback">
+                                <span class="usl-bi-dashboard__chart-fallback-value"
+                                      t-att-style="widget.color ? 'color: ' + widget.color : ''"
+                                      t-out="widget.display or '—'"/>
+                                <span class="usl-bi-dashboard__chart-fallback-label">No grouped data available</span>
+                            </div>
+
+                            <div class="usl-bi-dashboard__chart-footer" t-if="widget.chart_data and widget.chart_data.length > 0">
+                                <i t-att-class="{
+                                    'fa fa-bar-chart': widget.chart_type == 'bar',
+                                    'fa fa-line-chart': widget.chart_type == 'line',
+                                    'fa fa-area-chart': widget.chart_type == 'area',
+                                    'fa fa-pie-chart': widget.chart_type == 'pie' or widget.chart_type == 'donut',
+                                }"/>
+                                <span t-out="widget.chart_data.length + ' groups'"/>
+                            </div>
+
+                            <!-- Drill-down hint -->
+                            <div t-if="widget.model" class="usl-bi-dashboard__widget__drill-hint">
+                                <i class="fa fa-external-link"/> Click to view <t t-out="widget.model"/>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- ═══ PROGRESS BAR ═══ -->
+                    <t t-if="widget.chart_type == 'progress'">
+                        <div class="usl-bi-dashboard__widget usl-bi-dashboard__widget--progress"
+                             t-att-class="{
+                                 'usl-bi-dashboard__widget--small': widget.width == 25,
+                                 'usl-bi-dashboard__widget--third': widget.width == 33,
+                                 'usl-bi-dashboard__widget--medium': widget.width == 50,
+                                 'usl-bi-dashboard__widget--large': widget.width == 75,
+                                 'usl-bi-dashboard__widget--full': widget.width == 100,
+                                 'usl-bi-dashboard__widget--stale': widget.is_stale,
+                             }"
+                             t-att-style="widget.color ? '--widget-accent: ' + widget.color : ''">
+                            <div class="usl-bi-dashboard__progress-header">
+                                <span class="usl-bi-dashboard__progress-title" t-out="widget.title"/>
+                                <span class="usl-bi-dashboard__progress-value"
+                                      t-att-style="widget.color ? 'color: ' + widget.color : ''"
+                                      t-out="widget.display or '—'"/>
+                            </div>
+                            <div class="usl-bi-dashboard__progress-track">
+                                <div class="usl-bi-dashboard__progress-fill"
+                                     t-att-style="'width: ' + (widget.value > 100 ? 100 : (widget.value || 0)) + '%; background: ' + (widget.color || '#06bea0')"/>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- ═══ SPARKLINE / TREND KPI ═══ -->
+                    <t t-if="widget.chart_type == 'sparkline'">
+                        <div class="usl-bi-dashboard__widget usl-bi-dashboard__widget--kpi"
+                             t-att-class="{
+                                 'usl-bi-dashboard__widget--small': widget.width == 25,
+                                 'usl-bi-dashboard__widget--third': widget.width == 33,
+                                 'usl-bi-dashboard__widget--medium': widget.width == 50,
+                                 'usl-bi-dashboard__widget--large': widget.width == 75,
+                                 'usl-bi-dashboard__widget--full': widget.width == 100,
+                                 'usl-bi-dashboard__widget--tall': widget.height == 'tall',
+                                 'usl-bi-dashboard__widget--stale': widget.is_stale,
+                             }"
+                             t-att-style="widget.color ? '--widget-accent: ' + widget.color : ''"
+                             t-on-click="() => this.onWidgetClick(widget)">
+                            <div class="usl-bi-dashboard__kpi-body">
+                                <div class="usl-bi-dashboard__kpi-value-row">
+                                    <span class="usl-bi-dashboard__kpi-value"
+                                          t-att-style="widget.color ? 'color: ' + widget.color : ''"
+                                          t-out="widget.display or '—'"/>
+                                </div>
+                                <div t-if="widget.trend" class="usl-bi-dashboard__kpi-trend">
+                                    <span class="usl-bi-dashboard__kpi-trend-arrow"
+                                          t-att-class="{
+                                              'usl-bi-dashboard__kpi-trend--up': widget.trend.direction == 'up',
+                                              'usl-bi-dashboard__kpi-trend--down': widget.trend.direction == 'down',
+                                              'usl-bi-dashboard__kpi-trend--neutral': widget.trend.direction == 'neutral',
+                                          }">
+                                        <i t-att-class="{
+                                            'fa fa-arrow-up': widget.trend.direction == 'up',
+                                            'fa fa-arrow-down': widget.trend.direction == 'down',
+                                            'fa fa-minus': widget.trend.direction == 'neutral',
+                                        }"/>
+                                        <t t-out="Math.abs(widget.trend.change_pct)"/>%
+                                    </span>
+                                </div>
+                                <div class="usl-bi-dashboard__kpi-title" t-out="widget.title"/>
+                                <div t-if="widget.trend and widget.trend.sparkline"
+                                     class="usl-bi-dashboard__kpi-sparkline">
+                                    <canvas t-att-id="'usl_bi_sparkline_' + widget.id"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- ═══ ACTIVITY TIMELINE ═══ -->
+                    <t t-if="widget.chart_type == 'timeline'">
+                        <div class="usl-bi-dashboard__widget usl-bi-dashboard__widget--timeline"
+                             t-att-class="{
+                                 'usl-bi-dashboard__widget--small': widget.width == 25,
+                                 'usl-bi-dashboard__widget--third': widget.width == 33,
+                                 'usl-bi-dashboard__widget--medium': widget.width == 50,
+                                 'usl-bi-dashboard__widget--large': widget.width == 75,
+                                 'usl-bi-dashboard__widget--full': widget.width == 100,
+                                 'usl-bi-dashboard__widget--stale': widget.is_stale,
+                             }">
+                            <div class="usl-bi-dashboard__timeline-header">
+                                <span class="usl-bi-dashboard__timeline-title" t-out="widget.title"/>
+                            </div>
+                            <div class="usl-bi-dashboard__timeline-list">
+                                <t t-if="widget.chart_data and widget.chart_data.length > 0">
+                                    <div t-foreach="widget.chart_data.slice(0, 8)" t-as="entry" t-key="entry_index"
+                                         class="usl-bi-dashboard__timeline-item">
+                                        <div class="usl-bi-dashboard__timeline-dot"
+                                             t-att-style="widget.color ? 'background: ' + widget.color : ''"/>
+                                        <div class="usl-bi-dashboard__timeline-content">
+                                            <span class="usl-bi-dashboard__timeline-entry-title" t-out="entry.title"/>
+                                            <span class="usl-bi-dashboard__timeline-entry-date" t-out="entry.date"/>
+                                            <span t-if="entry.description" class="usl-bi-dashboard__timeline-entry-desc"
+                                                  t-out="entry.description"/>
+                                        </div>
+                                        <span t-if="entry.state_label"
+                                              class="usl-bi-dashboard__timeline-badge"
+                                              t-out="entry.state_label"/>
+                                    </div>
+                                </t>
+                                <div t-if="!widget.chart_data or widget.chart_data.length == 0"
+                                     class="usl-bi-dashboard__timeline-empty">
+                                    No recent activity
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- ═══ STATUS SUMMARY ═══ -->
+                    <t t-if="widget.chart_type == 'status_summary'">
+                        <div class="usl-bi-dashboard__widget usl-bi-dashboard__widget--status"
+                             t-att-class="{
+                                 'usl-bi-dashboard__widget--small': widget.width == 25,
+                                 'usl-bi-dashboard__widget--third': widget.width == 33,
+                                 'usl-bi-dashboard__widget--medium': widget.width == 50,
+                                 'usl-bi-dashboard__widget--large': widget.width == 75,
+                                 'usl-bi-dashboard__widget--full': widget.width == 100,
+                                 'usl-bi-dashboard__widget--stale': widget.is_stale,
+                             }">
+                            <div class="usl-bi-dashboard__status-header">
+                                <span class="usl-bi-dashboard__status-title" t-out="widget.title"/>
+                                <span class="usl-bi-dashboard__status-total"
+                                      t-att-style="widget.color ? 'color: ' + widget.color : ''"
+                                      t-out="widget.display"/>
+                            </div>
+                            <div class="usl-bi-dashboard__status-grid">
+                                <t t-if="widget.chart_data and widget.chart_data.length > 0">
+                                    <div t-foreach="widget.chart_data" t-as="item" t-key="item.label"
+                                         class="usl-bi-dashboard__status-item">
+                                        <div class="usl-bi-dashboard__status-item-count" t-out="item.count"/>
+                                        <div class="usl-bi-dashboard__status-item-label" t-out="item.label"/>
+                                        <div class="usl-bi-dashboard__status-item-bar">
+                                            <div class="usl-bi-dashboard__status-item-fill"
+                                                 t-att-style="'width: ' + (item.pct || 0) + '%'"/>
+                                        </div>
+                                    </div>
+                                </t>
+                                <div t-if="!widget.chart_data or widget.chart_data.length == 0"
+                                     class="usl-bi-dashboard__status-empty">
+                                    No status data available
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- ═══ LIST / TABLE ═══ -->
+                    <t t-if="widget.chart_type == 'list'">
+                        <div class="usl-bi-dashboard__widget usl-bi-dashboard__widget--list"
+                             t-att-class="{
+                                 'usl-bi-dashboard__widget--small': widget.width == 25,
+                                 'usl-bi-dashboard__widget--third': widget.width == 33,
+                                 'usl-bi-dashboard__widget--medium': widget.width == 50,
+                                 'usl-bi-dashboard__widget--large': widget.width == 75,
+                                 'usl-bi-dashboard__widget--full': widget.width == 100,
+                                 'usl-bi-dashboard__widget--tall': widget.height == 'tall',
+                                 'usl-bi-dashboard__widget--stale': widget.is_stale,
+                             }"
+                             t-on-click="() => this.onWidgetClick(widget)">
+                            <div class="usl-bi-dashboard__list-title" t-out="widget.title"/>
+                            <div class="usl-bi-dashboard__list-value"
+                                 t-att-style="widget.color ? 'color: ' + widget.color : ''">
+                                <t t-out="widget.display or '—'"/>
+                            </div>
+                            <table t-if="widget.chart_data and widget.chart_data.length > 0"
+                                   class="usl-bi-dashboard__mini-table">
+                                <tbody>
+                                    <tr t-foreach="widget.chart_data.slice(0, 6)" t-as="row" t-key="row.label">
+                                        <td class="usl-bi-dashboard__mini-table-label" t-out="row.label"/>
+                                        <td class="usl-bi-dashboard__mini-table-value" t-out="row.display || row.value"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="usl-bi-dashboard__list-subtitle">Click to view all records</div>
+                        </div>
+                    </t>
+
+                </t>
+            </div>
+
+            <!-- ═══════════════ FOOTER ═══════════════ -->
+            <div t-if="state.widgets.length > 0 and !state.loading" class="usl-bi-dashboard__footer">
+                <span t-if="state.lastRefreshed">
+                    <i class="fa fa-clock-o"/> Last refreshed: <t t-out="state.lastRefreshed"/>
+                </span>
+                <span t-if="state.autoRefresh" class="usl-bi-dashboard__footer-auto">
+                    <i class="fa fa-repeat"/> Auto-refresh: every <t t-out="state.autoRefreshInterval"/>s
+                </span>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="usl_chatbot.AiChatMenu">
+        <div class="o_ai_chat_systray" t-if="state.canUse">
+            <button class="o_nav_entry o_ai_chat_button" t-att-class="state.open ? 'is-open' : ''"
+                    type="button"
+                    title="UniERP AI Assistant"
+                    aria-label="UniERP AI Assistant"
+                    t-on-click="toggle">
+                <span class="o_ai_badge">AI</span>
+                <span class="o_ai_chat_pulse" t-if="!state.open"/>
+            </button>
+
+            <div class="o_ai_chat_panel" t-if="state.open"
+                 role="dialog" aria-label="AI Assistant chat">
+                <div class="o_ai_chat_header">
+                    <div class="o_ai_chat_avatar">
+                        <span class="o_ai_badge">AI</span>
+                    </div>
+                    <div class="o_ai_chat_title">
+                        <b>UniERP AI Assistant</b>
+                        <span class="o_ai_chat_sub"><i class="o_ai_status_dot"/>Online</span>
+                    </div>
+                    <button class="o_ai_chat_clear" title="New conversation"
+                            t-on-click="clear" t-if="!state.busy">↺</button>
+                    <button class="o_ai_chat_close" title="Close"
+                            t-on-click="toggle">✕</button>
+                </div>
+
+                <div class="o_ai_chat_body">
+                    <t t-foreach="state.messages" t-as="msg" t-key="msg_index">
+                        <div t-attf-class="o_ai_chat_msg o_ai_#{msg.role}">
+                            <div class="o_ai_msg_bubble" t-esc="msg.content"/>
+                        </div>
+                    </t>
+                    <div class="o_ai_chat_msg o_ai_assistant" t-if="state.busy">
+                        <div class="o_ai_msg_bubble o_ai_typing">
+                            <span/><span/><span/>
+                        </div>
+                    </div>
+                    <div class="o_ai_chips" t-if="state.messages.length &lt;= 1 &amp;&amp; !state.busy">
+                        <button type="button" class="o_ai_chip"
+                                t-on-click="quickAsk">Show my pending tasks</button>
+                        <button type="button" class="o_ai_chip"
+                                t-on-click="quickAsk">Who's present today?</button>
+                        <button type="button" class="o_ai_chip"
+                                t-on-click="quickAsk">My leave balance</button>
+                        <button type="button" class="o_ai_chip"
+                                t-on-click="quickAsk">Unpaid invoices</button>
+                        <button type="button" class="o_ai_chip"
+                                t-on-click="quickAsk">Today's sales</button>
+                        <button type="button" class="o_ai_chip"
+                                t-on-click="quickAsk">Who is absent today?</button>
+                        <button type="button" class="o_ai_chip"
+                                t-on-click="quickAsk">Where is General Ledger?</button>
+                    </div>
+                    <div class="o_ai_chat_error" t-if="state.error"
+                         t-esc="state.error"/>
+                </div>
+
+                <div class="o_ai_chat_input">
+                    <input type="text" placeholder="Ask anything…"
+                           t-att-disabled="state.busy ? 'disabled' : undefined"
+                           t-model="state.draft"
+                           t-on-keydown="onKeydown"/>
+                    <button class="btn btn-primary o_ai_send" type="button"
+                            t-att-disabled="state.busy || !state.draft.trim()"
+                            t-on-click="send">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A4 portrait with the legacy report's geometry: ~24pt (8.5mm)
+         side margins, content starting ~28pt (10mm) from the top and a
+         ~42pt (15mm) footer zone at the bottom. -->
+    <record id="paperformat_usl_attendance_report" model="report.paperformat">
+        <field name="name">USL Attendance Report A4</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">8.5</field>
+        <field name="margin_right">8.5</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+</odoo>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_usl_bi" model="ir.module.category">
+        <field name="name">BI Dashboard</field>
+        <field name="description">BI dashboards, reports, and analytics</field>
+    </record>
+
+    <!-- Privilege: renders the "BI Dashboard" section in the user form's
+         Access Rights tab as a single dropdown  No / User / Administrator.
+         Groups without a privilege_id do not appear in that tab (they stay
+         assignable via the technical "Extra Rights" section in debug mode). -->
+    <record id="res_groups_privilege_usl_bi" model="res.groups.privilege">
+        <field name="name">Dashboards</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="module_category_usl_bi"/>
+        <field name="description">Grant access to the Business Intelligence app. Users only see the dashboards explicitly assigned to them.</field>
+        <!-- placeholder defaults to "No" -->
+    </record>
+
+    <!-- Base read access — no privilege: hidden from the Access Rights tab,
+         implied by every other BI group. -->
+    <record id="group_usl_bi_viewer" model="res.groups">
+        <field name="name">BI Viewer</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Can view the BI app; only assigned dashboards are visible.</field>
+    </record>
+
+    <!-- "User" level of the dropdown: sees exactly the dashboards assigned
+         in their user form (bi_dashboard_ids). -->
+    <record id="group_usl_bi_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_usl_bi"/>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_viewer'))]"/>
+        <field name="comment">Can view only the dashboards assigned in their user form.</field>
+    </record>
+
+    <!-- Analyst: extra right (report builder), not a dropdown level. -->
+    <record id="group_usl_bi_analyst" model="res.groups">
+        <field name="name">BI Analyst</field>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_user'))]"/>
+        <field name="comment">Can create custom reports, export data, and configure dashboards.</field>
+    </record>
+
+    <!-- "Administrator" level of the dropdown: unrestricted BI access. -->
+    <record id="group_usl_bi_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_usl_bi"/>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_analyst'))]"/>
+        <field name="comment">Full BI access: manage dashboards, scheduled reports, Grafana config, and system settings.</field>
+    </record>
+
+    <!-- Role-based dashboard access groups (legacy, hidden from the tab).
+         They imply the User level so legacy role-holders show as "User" in
+         the dropdown and keep their viewer ACLs; per-dashboard visibility
+         is governed by explicit assignments either way. -->
+    <record id="group_usl_bi_executive" model="res.groups">
+        <field name="name">BI — Executive Dashboard</field>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_user'))]"/>
+    </record>
+
+    <record id="group_usl_bi_financial" model="res.groups">
+        <field name="name">BI — Financial Dashboard</field>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_user'))]"/>
+    </record>
+
+    <record id="group_usl_bi_management" model="res.groups">
+        <field name="name">BI — Management Dashboard</field>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_user'))]"/>
+    </record>
+
+    <record id="group_usl_bi_purchase" model="res.groups">
+        <field name="name">BI — Purchase Dashboard</field>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_user'))]"/>
+    </record>
+
+    <record id="group_usl_bi_inventory" model="res.groups">
+        <field name="name">BI — Inventory Dashboard</field>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_user'))]"/>
+    </record>
+
+    <record id="group_usl_bi_crm" model="res.groups">
+        <field name="name">BI — CRM Dashboard</field>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_user'))]"/>
+    </record>
+
+    <record id="group_usl_bi_employee" model="res.groups">
+        <field name="name">BI — Employee Dashboard</field>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_user'))]"/>
+    </record>
+
+    <record id="group_usl_bi_programme" model="res.groups">
+        <field name="name">BI — Programme Dashboard</field>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_user'))]"/>
+    </record>
+
+    <record id="group_usl_bi_qa" model="res.groups">
+        <field name="name">BI — QA / Quality Dashboard</field>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_user'))]"/>
+        <field name="comment">QA Engineer &amp; QA Lead dashboard access. Implied by the
+            usl_security_profile QA/Release profile, which in turn implies the
+            usl_test_mgmt QA groups.</field>
+    </record>
+
+    <!-- Portal Client Dashboard
+         NOTE: Do NOT imply base.group_portal here. In Odoo 19 the user-type groups
+         (User / Portal / Public) are mutually exclusive (res.users._check_disjoint_groups),
+         so a user cannot be internal (base.group_user) and portal at the same time. Internal
+         staff are granted this group through the BI Viewer hierarchy below; implying the portal
+         group would flip them to portal type and raise a ValidationError on module upgrade.
+         Portal users already hold base.group_portal by virtue of their user type, so assign
+         them this group for the BI dashboard record rules only. -->
+    <record id="group_usl_bi_portal_client" model="res.groups">
+        <field name="name">BI — Client Portal Dashboard</field>
+        <!-- Explicitly clear any previously-implied portal group (self-healing). -->
+        <field name="implied_ids" eval="[(6, 0, [])]"/>
+    </record>
+
+    <!-- Portal Vendor Dashboard
+         Same rationale as group_usl_bi_portal_client above. -->
+    <record id="group_usl_bi_portal_vendor" model="res.groups">
+        <field name="name">BI — Vendor Portal Dashboard</field>
+        <field name="implied_ids" eval="[(6, 0, [])]"/>
+    </record>
+
+    <record id="group_usl_bi_system_health" model="res.groups">
+        <field name="name">BI — System Health Dashboard</field>
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_admin'))]"/>
+    </record>
+    <!-- Grant the Odoo administrator (base.group_system) all roles in usl_bi -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_usl_bi_viewer')), (4, ref('group_usl_bi_analyst')), (4, ref('group_usl_bi_admin')), (4, ref('group_usl_bi_executive')), (4, ref('group_usl_bi_financial')), (4, ref('group_usl_bi_management')), (4, ref('group_usl_bi_purchase')), (4, ref('group_usl_bi_inventory')), (4, ref('group_usl_bi_crm')), (4, ref('group_usl_bi_employee')), (4, ref('group_usl_bi_programme')), (4, ref('group_usl_bi_qa')), (4, ref('group_usl_bi_portal_client')), (4, ref('group_usl_bi_portal_vendor')), (4, ref('group_usl_bi_system_health'))]"/>
+    </record>
+
+</odoo>

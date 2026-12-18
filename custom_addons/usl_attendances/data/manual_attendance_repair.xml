@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    ═══════════════════════════════════════════════════════════════════
+    One-time repair for requests flipped to "approved" without review
+    ═══════════════════════════════════════════════════════════════════
+    Before v19.0.1.6.0 the statusbar in the request form was clickable,
+    so an approver without the officer group (e.g. a Settings admin, who
+    could not see the Approve button) could set the status to Approved
+    with a plain write — no reviewer, no review date, no attendance
+    record.  ``_repair_unreviewed_approved`` moves such records back to
+    "submitted" so HR can approve them properly.
+
+    NOT noupdate: it must also run on module UPGRADE of existing
+    databases.  The method itself is guarded by an ir.config_parameter
+    flag, so it runs at most once per database.
+    -->
+    <function model="manual.attendance.request"
+              name="_repair_unreviewed_approved"/>
+</odoo>

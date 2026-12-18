@@ -1,8 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_sd_integration_config_manager,sd.integration.config.manager,model_sd_integration_config,sd_core.group_sd_admin,1,1,1,1
-access_sd_payment_transaction_manager,sd.payment.transaction.manager,model_sd_payment_transaction,sd_core.group_sd_admin,1,1,1,1
-access_sd_exchange_rate_manager,sd.exchange.rate.manager,model_sd_exchange_rate,sd_core.group_sd_admin,1,1,1,1
-access_sd_sms_log_manager,sd.sms.log.manager,model_sd_sms_log,sd_core.group_sd_admin,1,1,1,1
-access_sd_integration_log_manager,sd.integration.log.manager,model_sd_integration_log,sd_core.group_sd_admin,1,1,1,1
-access_sd_exchange_rate_user,sd.exchange.rate.user,model_sd_exchange_rate,sd_core.group_sd_accounts_manager,1,0,0,0
-access_sd_sms_log_user,sd.sms.log.user,model_sd_sms_log,sd_core.group_sd_accounts_manager,1,0,0,0

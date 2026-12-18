@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="usl_bi.ReportBuilderDnD" owl="1">
+        <div class="report-builder-dnd">
+            <div class="row">
+                <div class="col-md-4"><h6>Available Fields</h6>
+                    <div class="field-list available-fields">
+                        <t t-foreach="this.getAvailableFields()" t-as="field" t-key="field.name">
+                            <div class="field-chip" draggable="true" t-on-dragstart="(ev) => this.onDragStart(ev, field)">
+                                <t t-out="field.label"/></div>
+                        </t>
+                    </div>
+                </div>
+                <div class="col-md-8"><h6>Report Fields (drag here)</h6>
+                    <div class="field-list selected-fields"
+                         t-on-dragover="(ev) => this.onDragOver(ev, 'selected')"
+                         t-on-drop="(ev) => this.onDrop(ev, 'selected')">
+                        <t t-if="state.selectedFields.length === 0">
+                            <p class="text-muted text-center py-4">Drag fields to build your report</p>
+                        </t>
+                        <div t-foreach="state.selectedFields" t-as="field" t-key="field_index" class="field-chip selected">
+                            <t t-out="field.label"/>
+                            <button class="btn btn-sm btn-link text-danger" t-on-click="() => this.removeField(field_index)">✕</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

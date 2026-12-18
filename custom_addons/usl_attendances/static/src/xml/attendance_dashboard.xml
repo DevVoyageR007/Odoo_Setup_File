@@ -1,0 +1,912 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+<t t-name="usl_attendances.AttendanceDashboard" owl="1">
+<div class="usl-attendance-dashboard">
+
+    <!-- ================================================================ -->
+    <!-- LOADING                                                           -->
+    <!-- ================================================================ -->
+    <t t-if="state.loading">
+        <div class="dashboard-loading">
+            <div class="dashboard-loading__spinner"/>
+            <p>Loading attendances…</p>
+        </div>
+    </t>
+
+    <!-- ================================================================ -->
+    <!-- ERROR                                                             -->
+    <!-- ================================================================ -->
+    <t t-elif="state.error">
+        <div class="dashboard-error">
+            <i class="fa fa-exclamation-circle"/>
+            <h4>Unable to load dashboard</h4>
+            <p t-out="state.error"/>
+            <button class="btn btn-primary btn-sm" t-on-click="() => this._fetchData()">
+                <i class="fa fa-refresh me-1"/> Retry
+            </button>
+        </div>
+    </t>
+
+    <!-- ================================================================ -->
+    <!-- SELF-SERVICE: NO EMPLOYEE LINKED                                  -->
+    <!-- The server resolved the logged-in user to NO hr.employee. Show a  -->
+    <!-- controlled empty state — never another employee's data, never the -->
+    <!-- first row of a matrix, never a blank page.                        -->
+    <!-- ================================================================ -->
+    <t t-elif="selfService and state.noEmployee">
+        <div class="dashboard-empty">
+            <div class="dashboard-empty__icon">
+                <i class="fa fa-user-circle-o"/>
+            </div>
+            <h4>No employee record is linked to your user</h4>
+            <p>
+                Your attendance data cannot be shown because no employee
+                record is linked to your user account.
+                Please contact HR to link your employee record.
+            </p>
+        </div>
+    </t>
+
+    <!-- ================================================================ -->
+    <!-- DASHBOARD                                                         -->
+    <!-- ================================================================ -->
+    <t t-else="">
+        <!-- ── DEVICE STATUS BAR ───────────────────────────────────── -->
+        <t t-if="!selfService"><DeviceStatusBar/></t>
+
+        <!-- ── HEADER ──────────────────────────────────────────────── -->
+        <div class="dashboard-header">
+            <div class="dashboard-header__left">
+                <h2>Attendance Dashboard</h2>
+                <span class="dashboard-header__badge" t-out="state.matrix.month_label"/>
+                <span class="dashboard-header__dot">·</span>
+                <span class="dashboard-header__period" t-out="periodLabel"/>
+            </div>
+            <div class="dashboard-header__right">
+                <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this._fetchData()"
+                        title="Refresh data">
+                    <i class="fa fa-refresh"/>
+                </button>
+                <t t-if="!selfService">
+                <button class="btn btn-sm btn-outline-primary" t-on-click="openAttendanceList">
+                    <i class="fa fa-external-link me-1"/> Full Attendance List
+                </button>
+                <button class="btn btn-sm btn-outline-danger" t-on-click="openReportWizard"
+                        title="Download the monthly Late/Absent attendance report PDF">
+                    <i class="fa fa-file-pdf-o me-1"/> Download Report
+                </button>
+                </t>
+            </div>
+        </div>
+
+        <!-- ── KPI CARDS (HR only) ──────────────────────────────────── -->
+        <t t-if="!selfService">
+        <div class="kpi-grid">
+            <div class="kpi-card kpi-card--neutral">
+                <div class="kpi-card__accent"/>
+                <div class="kpi-card__body">
+                    <div class="kpi-card__icon-wrap kpi-card__icon-wrap--neutral">
+                        <i class="fa fa-users"/>
+                    </div>
+                    <div class="kpi-card__text">
+                        <span class="kpi-card__label">Total Employees</span>
+                        <span class="kpi-card__value" t-out="state.kpi.total_employees"/>
+                    </div>
+                </div>
+            </div>
+            <div class="kpi-card kpi-card--success">
+                <div class="kpi-card__accent"/>
+                <div class="kpi-card__body">
+                    <div class="kpi-card__icon-wrap kpi-card__icon-wrap--success">
+                        <i class="fa fa-check-circle"/>
+                    </div>
+                    <div class="kpi-card__text">
+                        <span class="kpi-card__label">Present</span>
+                        <span class="kpi-card__value" t-out="state.kpi.present_today"/>
+                        <span class="kpi-card__trend up" t-out="state.kpi.attendance_rate + '%'"/>
+                    </div>
+                </div>
+            </div>
+            <div class="kpi-card kpi-card--danger">
+                <div class="kpi-card__accent"/>
+                <div class="kpi-card__body">
+                    <div class="kpi-card__icon-wrap kpi-card__icon-wrap--danger">
+                        <i class="fa fa-times-circle"/>
+                    </div>
+                    <div class="kpi-card__text">
+                        <span class="kpi-card__label">Absent</span>
+                        <span class="kpi-card__value" t-out="state.kpi.absent_today"/>
+                    </div>
+                </div>
+            </div>
+            <div class="kpi-card kpi-card--warning">
+                <div class="kpi-card__accent"/>
+                <div class="kpi-card__body">
+                    <div class="kpi-card__icon-wrap kpi-card__icon-wrap--warning">
+                        <i class="fa fa-clock-o"/>
+                    </div>
+                    <div class="kpi-card__text">
+                        <span class="kpi-card__label">Late Arrivals</span>
+                        <span class="kpi-card__value" t-out="state.kpi.late_today"/>
+                    </div>
+                </div>
+            </div>
+            <div class="kpi-card kpi-card--info">
+                <div class="kpi-card__accent"/>
+                <div class="kpi-card__body">
+                    <div class="kpi-card__icon-wrap kpi-card__icon-wrap--info">
+                        <i class="fa fa-calendar-minus-o"/>
+                    </div>
+                    <div class="kpi-card__text">
+                        <span class="kpi-card__label">On Leave</span>
+                        <span class="kpi-card__value" t-out="state.kpi.on_leave_today"/>
+                    </div>
+                </div>
+            </div>
+            <div class="kpi-card kpi-card--purple">
+                <div class="kpi-card__accent"/>
+                <div class="kpi-card__body">
+                    <div class="kpi-card__icon-wrap kpi-card__icon-wrap--purple">
+                        <i class="fa fa-hourglass-half"/>
+                    </div>
+                    <div class="kpi-card__text">
+                        <span class="kpi-card__label">Hours</span>
+                        <span class="kpi-card__value" t-out="formatHours(state.kpi.total_hours_today)"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </t>
+
+        <!-- ── DEPARTMENT BREAKDOWN CARDS (HR only) ──────────────────── -->
+        <t t-if="!selfService and state.department_summary.length">
+            <DepartmentBreakdown departments="state.department_summary"/>
+        </t>
+
+        <!-- ── SELF-SERVICE: Attendance Summary KPI Cards ────────────── -->
+        <!-- myRow = the viewer's OWN row, matched by the server-resolved
+             current employee id — never employees[0]. -->
+        <t t-if="selfService and myRow">
+        <t t-set="emp_kpi" t-value="myRow"/>
+        <t t-set="stats_kpi" t-value="employeeCardStats"/>
+        <t t-set="totalWorkDays" t-value="state.matrix.dates.length - (emp_kpi.leave_days or 0) - (emp_kpi.holiday_days or 0)"/>
+        <t t-set="attRate" t-value="totalWorkDays > 0 ? Math.round(emp_kpi.present_days / totalWorkDays * 100) : 0"/>
+        <div class="my-attendance-summary">
+            <div class="my-attendance-summary__card">
+                <div class="my-attendance-summary__icon my-attendance-summary__icon--green">
+                    <i class="fa fa-check-circle"/>
+                </div>
+                <div class="my-attendance-summary__text">
+                    <span class="my-attendance-summary__label">Present Days</span>
+                    <span class="my-attendance-summary__value" t-out="emp_kpi.present_days"/>
+                </div>
+            </div>
+            <div class="my-attendance-summary__card">
+                <div class="my-attendance-summary__icon my-attendance-summary__icon--red">
+                    <i class="fa fa-times-circle"/>
+                </div>
+                <div class="my-attendance-summary__text">
+                    <span class="my-attendance-summary__label">Absent Days</span>
+                    <span class="my-attendance-summary__value" t-out="emp_kpi.absent_days"/>
+                </div>
+            </div>
+            <div class="my-attendance-summary__card">
+                <div class="my-attendance-summary__icon my-attendance-summary__icon--yellow">
+                    <i class="fa fa-clock-o"/>
+                </div>
+                <div class="my-attendance-summary__text">
+                    <span class="my-attendance-summary__label">Late Days</span>
+                    <span class="my-attendance-summary__value" t-out="stats_kpi.lateDays"/>
+                </div>
+            </div>
+            <div class="my-attendance-summary__card">
+                <div class="my-attendance-summary__icon my-attendance-summary__icon--purple">
+                    <i class="fa fa-hourglass-half"/>
+                </div>
+                <div class="my-attendance-summary__text">
+                    <span class="my-attendance-summary__label">Worked Hours</span>
+                    <span class="my-attendance-summary__value" t-out="emp_kpi.worked_hours + 'h'"/>
+                </div>
+            </div>
+            <div class="my-attendance-summary__card">
+                <div class="my-attendance-summary__icon my-attendance-summary__icon--green">
+                    <i class="fa fa-plus-circle"/>
+                </div>
+                <div class="my-attendance-summary__text">
+                    <span class="my-attendance-summary__label">Overtime</span>
+                    <span class="my-attendance-summary__value" t-out="formatOvertime(stats_kpi.overtime)"/>
+                </div>
+            </div>
+            <div class="my-attendance-summary__card">
+                <div class="my-attendance-summary__icon my-attendance-summary__icon--yellow">
+                    <i class="fa fa-calendar-minus-o"/>
+                </div>
+                <div class="my-attendance-summary__text">
+                    <span class="my-attendance-summary__label">Leave Days</span>
+                    <span class="my-attendance-summary__value" t-out="(emp_kpi.leave_days or 0)"/>
+                </div>
+            </div>
+            <div class="my-attendance-summary__card">
+                <div class="my-attendance-summary__icon my-attendance-summary__icon--purple">
+                    <i class="fa fa-calendar-times-o"/>
+                </div>
+                <div class="my-attendance-summary__text">
+                    <span class="my-attendance-summary__label">Holiday Days</span>
+                    <span class="my-attendance-summary__value" t-out="(emp_kpi.holiday_days or 0)"/>
+                </div>
+            </div>
+            <div class="my-attendance-summary__card">
+                <div class="my-attendance-summary__icon my-attendance-summary__icon--purple">
+                    <i class="fa fa-calendar-check-o"/>
+                </div>
+                <div class="my-attendance-summary__text">
+                    <span class="my-attendance-summary__label">Attendance Rate</span>
+                    <span class="my-attendance-summary__value" t-out="attRate + '%'"/>
+                </div>
+            </div>
+        </div>
+        </t>
+
+        <!-- ── FILTER CARD ──────────────────────────────────────────── -->
+        <!-- One card, clearly aligned rows:
+             · period pills
+             · ROW 1 — organisational: Department · Job Position · Job Title · Employee
+             · ROW 2 — attendance: Month · Year · Status · Punch Type · Device
+             Option lists are computed server-side from real records and
+             narrowed by the other selections (cascading). -->
+        <div class="filter-bar">
+            <div class="filter-bar__pills">
+                <button t-foreach="['today','this_week','this_month','last_30_days']" t-as="p" t-key="p"
+                        class="filter-pill"
+                        t-att-class="state.period === p ? 'filter-pill--active' : ''"
+                        t-on-click="() => this.onPeriodClick(p)">
+                    <t t-esc="p === 'today' ? 'Today' : p === 'this_week' ? 'This Week' : p === 'this_month' ? 'This Month' : '30 Days'"/>
+                </button>
+            </div>
+            <t t-if="selfService">
+            <div class="filter-bar__selects">
+                <SearchableSelect options="state.filters.months" value="state.month" placeholder="'Select Month'" onChange="(id) => this.onFilterChanged('month', id)"/>
+                <SearchableSelect options="state.filters.years" value="state.year" placeholder="'Select Year'" onChange="(id) => this.onFilterChanged('year', id)"/>
+            </div>
+            </t>
+            <t t-if="!selfService">
+            <div class="filter-bar__grid filter-bar__grid--org">
+                <div class="filter-field">
+                    <label class="filter-field__label">Department</label>
+                    <SearchableSelect
+                        options="state.filters.departments"
+                        value="state.department_id"
+                        placeholder="'All Departments'"
+                        onChange="(id) => this.onOrgFilterChanged('department_id', id)"
+                    />
+                </div>
+                <div class="filter-field">
+                    <label class="filter-field__label">Job Position</label>
+                    <SearchableSelect
+                        options="state.filters.job_positions"
+                        value="state.job_position_id"
+                        placeholder="'All Job Positions'"
+                        onChange="(id) => this.onOrgFilterChanged('job_position_id', id)"
+                    />
+                </div>
+                <div class="filter-field">
+                    <label class="filter-field__label">Job Title</label>
+                    <SearchableSelect
+                        options="state.filters.job_titles"
+                        value="state.job_title"
+                        placeholder="'All Job Titles'"
+                        onChange="(id) => this.onOrgFilterChanged('job_title', id)"
+                    />
+                </div>
+                <div class="filter-field">
+                    <label class="filter-field__label">Employee</label>
+                    <SearchableSelect
+                        options="state.filters.employees"
+                        value="state.employee_id"
+                        placeholder="'All Employees'"
+                        onChange="(id) => this.onFilterChanged('employee_id', id)"
+                    />
+                </div>
+            </div>
+            <div class="filter-bar__grid filter-bar__grid--attendance">
+                <div class="filter-field">
+                    <label class="filter-field__label">Month</label>
+                    <SearchableSelect
+                        options="state.filters.months"
+                        value="state.month"
+                        placeholder="'Select Month'"
+                        onChange="(id) => this.onFilterChanged('month', id)"
+                    />
+                </div>
+                <div class="filter-field">
+                    <label class="filter-field__label">Year</label>
+                    <SearchableSelect
+                        options="state.filters.years"
+                        value="state.year"
+                        placeholder="'Select Year'"
+                        onChange="(id) => this.onFilterChanged('year', id)"
+                    />
+                </div>
+                <div class="filter-field">
+                    <label class="filter-field__label">Status</label>
+                    <SearchableSelect
+                        options="state.filters.statuses"
+                        value="state.status"
+                        placeholder="'All Statuses'"
+                        onChange="(id) => this.onFilterChanged('status', id)"
+                    />
+                </div>
+                <div class="filter-field">
+                    <label class="filter-field__label">Punch Type</label>
+                    <SearchableSelect
+                        options="state.filters.punch_types"
+                        value="state.punch_type"
+                        placeholder="'All Punch Types'"
+                        onChange="(id) => this.onFilterChanged('punch_type', id)"
+                    />
+                </div>
+                <div class="filter-field">
+                    <label class="filter-field__label">Device</label>
+                    <SearchableSelect
+                        options="state.filters.devices"
+                        value="state.device_id"
+                        placeholder="'All Devices'"
+                        onChange="(id) => this.onFilterChanged('device_id', id)"
+                    />
+                </div>
+            </div>
+            </t>
+        </div>
+
+        <!-- ── MAIN CONTENT: Matrix + Activity Feed sidebar ─────────── -->
+        <div class="dashboard-main">
+            <div class="dashboard-main__matrix">
+                <!-- ATTENDANCE MATRIX (HR only) -->
+                <t t-if="!selfService">
+                <div class="panel">
+                    <div class="panel__header">
+                        <h5><i class="fa fa-table me-2"/>Monthly Attendance Matrix</h5>
+                        <span class="panel__header-meta" t-out="state.matrix.employees.length + ' employees'"/>
+                    </div>
+                    <div class="panel__body panel__body--flush">
+                        <t t-if="state.matrix.employees.length">
+                            <div class="matrix-wrap">
+                                <div class="matrix-scroll">
+                                    <!-- Dynamic min-width = employee column (220px) +
+                                         day-count × 52px.  With table-layout: fixed +
+                                         width:100% this means: when the card is wide
+                                         enough the table fills 100% (columns stretch);
+                                         when there are too many day columns the table
+                                         exceeds the card → `.matrix-scroll` scrolls. -->
+                                    <table class="matrix-table"
+                                           t-att-style="'min-width: calc(220px + ' + state.matrix.dates.length + ' * 52px)'">
+                                        <thead>
+                                            <tr>
+                                                <th class="matrix-col--sticky matrix-col--employee">Employee</th>
+                                                <th t-foreach="state.matrix.dates" t-as="d" t-key="d.day"
+                                                    class="matrix-col--day"
+                                                    t-att-class="d.weekday === 'Fri' or d.weekday === 'Sat' ? 'matrix-col--day matrix-col--weekend' : 'matrix-col--day'">
+                                                    <div class="matrix-day-num" t-out="d.day"/>
+                                                    <div class="matrix-day-name" t-out="d.weekday"/>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="state.matrix.employees" t-as="emp" t-key="emp.id"
+                                                class="matrix-row">
+                                                <td class="matrix-col--sticky matrix-col--employee">
+                                                    <div class="matrix-employee">
+                                                        <img t-att-src="emp.avatar_url" class="matrix-employee__avatar"
+                                                             width="32" height="32" alt=""
+                                                             t-on-error="(ev) => ev.target.src = '/web/static/img/placeholder.png'"/>
+                                                        <div class="matrix-employee__info">
+                                                            <span class="matrix-employee__name"
+                                                                  t-on-click.stop="() => this.onEmployeeClick(emp.id)"
+                                                                  t-out="emp.name"/>
+                                                            <span class="matrix-employee__role" t-out="emp.designation"/>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td t-foreach="state.matrix.dates" t-as="d" t-key="d.day"
+                                                    class="matrix-cell"
+                                                    t-att-class="'matrix-cell ' + statusClass(emp.daily_status[d.day] ? emp.daily_status[d.day].status : '')"
+                                                    t-att-title="cellTitle(emp.daily_status[d.day])"
+                                                    t-on-click="(ev) => this.onCellClick(emp.id, emp.name, d.date, ev)">
+                                                    <span class="matrix-cell__label"
+                                                          t-out="cellLabel(emp.daily_status[d.day])"/>
+                                                    <t t-if="emp.daily_status[d.day] and emp.daily_status[d.day].overtime > 0">
+                                                        <small class="matrix-cell__hours matrix-cell__ot"
+                                                               t-out="'OT ' + formatOvertime(emp.daily_status[d.day].overtime)"/>
+                                                    </t>
+                                                    <t t-elif="emp.daily_status[d.day] and emp.daily_status[d.day].hours > 0">
+                                                        <small class="matrix-cell__hours"
+                                                               t-out="emp.daily_status[d.day].hours + 'h'"/>
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="panel__empty">
+                                <i class="fa fa-users fa-3x"/>
+                                <p>No employee attendance data found for this period.</p>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+                </t>
+
+            <!-- ── SELF-SERVICE: Three primary widgets ── -->
+            <t t-if="selfService and myRow">
+            <t t-set="emp" t-value="myRow"/>
+            <t t-set="stats" t-value="employeeCardStats"/>
+
+            <div class="my-attendance-layout">
+
+                    <!-- COL 1: EMPLOYEE PROFILE CARD (25%) -->
+                    <div class="my-attendance-layout__left">
+                        <div class="my-attendance-card panel">
+                            <div class="panel__body">
+                                <img t-att-src="'/web/image/hr.employee/' + emp.id + '/avatar_128'"
+                                     class="my-attendance-card__avatar" alt=""
+                                     t-on-error="(ev) => ev.target.src = '/web/static/img/placeholder.png'"/>
+                                <h4 class="my-attendance-card__name" t-out="emp.name"/>
+                                <span class="my-attendance-card__id-badge" t-out="'#' + (stats.employeeId or emp.id)"/>
+                                <p class="my-attendance-card__dept" t-out="emp.department or ''"/>
+                                <p class="my-attendance-card__desig" t-out="emp.designation or ''"/>
+                                <t t-if="emp.employment_type">
+                                    <span class="my-attendance-card__emp-type" t-out="emp.employment_type"/>
+                                </t>
+
+                                <!-- Today's Status Badge -->
+                                <t t-set="ts" t-value="stats.todayStatus"/>
+                                <div t-att-class="'my-attendance-card__today-badge my-attendance-card__today-badge--' + ts">
+                                    <span class="dot"/>
+                                    <t t-esc="ts === 'present' ? 'Present Today' : ts === 'absent' ? 'Absent Today' : ts === 'late' ? 'Late Today' : ts === 'late_early' ? 'Late + Early Out' : ts === 'early_out' ? 'Early Out' : ts === 'leave' ? (stats.todayLeaveName ? 'On Leave — ' + stats.todayLeaveName : 'On Leave') : ts === 'weekend' ? 'Weekend' : ts === 'half_day' ? 'Half Day' : ts === 'future' ? 'Upcoming' : (ts or 'No Record')"/>
+                                </div>
+
+                                <!-- Profile KPIs (3×2) -->
+                                <div class="my-attendance-card__kpi-grid">
+                                    <div class="my-attendance-card__kpi my-attendance-card__kpi--present">
+                                        <span class="my-attendance-card__kpi-val" t-out="emp.present_days"/>
+                                        <span class="my-attendance-card__kpi-lbl">Present</span>
+                                    </div>
+                                    <div class="my-attendance-card__kpi my-attendance-card__kpi--absent">
+                                        <span class="my-attendance-card__kpi-val" t-out="emp.absent_days"/>
+                                        <span class="my-attendance-card__kpi-lbl">Absent</span>
+                                    </div>
+                                    <div class="my-attendance-card__kpi my-attendance-card__kpi--late">
+                                        <span class="my-attendance-card__kpi-val" t-out="stats.lateDays"/>
+                                        <span class="my-attendance-card__kpi-lbl">Late</span>
+                                    </div>
+                                    <div class="my-attendance-card__kpi my-attendance-card__kpi--hours">
+                                        <span class="my-attendance-card__kpi-val" t-out="emp.worked_hours + 'h'"/>
+                                        <span class="my-attendance-card__kpi-lbl">Hours</span>
+                                    </div>
+                                    <div class="my-attendance-card__kpi my-attendance-card__kpi--overtime">
+                                        <span class="my-attendance-card__kpi-val" t-out="formatOvertime(stats.overtime)"/>
+                                        <span class="my-attendance-card__kpi-lbl">Overtime</span>
+                                    </div>
+                                    <div class="my-attendance-card__kpi">
+                                        <span class="my-attendance-card__kpi-val" t-out="(emp.leave_days or 0)"/>
+                                        <span class="my-attendance-card__kpi-lbl">Leave</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COL 2: MONTHLY CALENDAR (42%) -->
+                    <div class="my-attendance-layout__middle">
+                        <div class="usl-calendar panel">
+                            <div class="panel__header">
+                                <h5><i class="fa fa-calendar me-2"/>My Attendance</h5>
+                                <span class="panel__header-meta" t-out="state.matrix.month_label"/>
+                            </div>
+                            <div class="panel__body usl-calendar__body">
+                                <div class="usl-calendar__weekdays">
+                                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+                                    <span>Thu</span><span>Fri</span><span>Sat</span>
+                                </div>
+                                <div class="usl-calendar__grid">
+                                    <!-- Pad cells so 1st aligns with correct weekday -->
+                                    <t t-foreach="calendarPadCells" t-as="i" t-key="'pad_' + i">
+                                        <div class="usl-calendar__cell usl-calendar__cell--empty"/>
+                                    </t>
+
+                                    <t t-foreach="state.matrix.dates" t-as="d" t-key="d.day">
+                                        <div class="usl-calendar__cell"
+                                             t-att-class="'usl-calendar__cell ' + statusClass(emp.daily_status[d.day] ? emp.daily_status[d.day].status : '')"
+                                             t-att-title="calendarDayTitle(d.date, emp.daily_status[d.day])"
+                                             t-on-click="() => this.onCalendarDayClick(d.date)">
+                                            <span class="usl-calendar__num" t-out="d.day"/>
+                                            <span class="usl-calendar__label"
+                                                  t-out="cellLabel(emp.daily_status[d.day])"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COL 3: DAILY DETAIL PANEL (33%) -->
+                    <div class="my-attendance-layout__right">
+                        <div class="panel my-daily-detail">
+                            <div class="panel__header">
+                                <h5><i class="fa fa-clock-o me-2"/>Daily Detail</h5>
+                                <span class="panel__header-meta" t-out="state.calendarDate or 'Select a date'"/>
+                            </div>
+                            <!-- Loading -->
+                            <t t-if="state.calendarLoading">
+                                <div class="usl-calendar__loading">
+                                    <div class="dashboard-loading__spinner" style="width:24px;height:24px;margin:24px auto"/>
+                                </div>
+                            </t>
+                            <!-- Empty: no date selected -->
+                            <t t-elif="!state.calendarDate">
+                                <div class="panel__empty panel__empty--sm">
+                                    <i class="fa fa-hand-pointer-o fa-2x"/>
+                                    <p>Click a date in the calendar<br/>to view punch details.</p>
+                                </div>
+                            </t>
+                            <!-- No records -->
+                            <t t-elif="state.calendarRecords.length === 0">
+                                <div class="panel__empty panel__empty--sm">
+                                    <i class="fa fa-calendar-times-o fa-2x"/>
+                                    <p>No punch records found<br/>for this date.</p>
+                                </div>
+                            </t>
+                            <!-- Records with summary -->
+                            <t t-else="">
+                                <t t-set="sum" t-value="dailyDetailSummary"/>
+                                <t t-if="sum">
+                                <div class="my-daily-detail__summary">
+                                    <div class="my-daily-detail__summary-item">
+                                        <label>Check-in</label>
+                                        <span t-out="sum.firstCheckIn or '—'"/>
+                                    </div>
+                                    <div class="my-daily-detail__summary-item">
+                                        <label>Check-out</label>
+                                        <span t-out="sum.lastCheckOut or '—'"/>
+                                    </div>
+                                    <div class="my-daily-detail__summary-item my-daily-detail__summary-item--accent">
+                                        <label>Hours</label>
+                                        <span t-out="sum.totalHours + 'h'"/>
+                                    </div>
+                                    <div class="my-daily-detail__summary-item"
+                                         t-att-class="sum.lateMinutes > 0 ? 'my-daily-detail__summary-item my-daily-detail__summary-item--warning' : 'my-daily-detail__summary-item'">
+                                        <label>Late</label>
+                                        <span t-out="sum.lateMinutes > 0 ? (sum.lateMinutes + ' min') : 'On Time'"/>
+                                    </div>
+                                    <div class="my-daily-detail__summary-item"
+                                         t-att-class="sum.overtime > 0 ? 'my-daily-detail__summary-item my-daily-detail__summary-item--accent' : 'my-daily-detail__summary-item'">
+                                        <label>Overtime</label>
+                                        <span t-out="sum.overtime > 0 ? formatOvertime(sum.overtime) : '—'"/>
+                                    </div>
+                                    <div class="my-daily-detail__summary-item"
+                                         t-att-class="sum.status === 'present' ? 'my-daily-detail__summary-item my-daily-detail__summary-item--success' : (sum.status === 'absent' ? 'my-daily-detail__summary-item my-daily-detail__summary-item--danger' : 'my-daily-detail__summary-item my-daily-detail__summary-item--warning')">
+                                        <label>Status</label>
+                                        <span t-out="sum.status === 'present' ? 'Present' : sum.status === 'late' ? 'Late' : sum.status === 'absent' ? 'Absent' : sum.status === 'half_day' ? 'Half Day' : sum.status === 'missing_checkout' ? 'No Check-out' : (sum.status || '—')"/>
+                                    </div>
+                                </div>
+                                </t>
+                                <!-- Punch timeline -->
+                                <div class="my-daily-detail__timeline">
+                                    <span class="my-daily-detail__timeline-title">Punch Timeline</span>
+                                    <div t-foreach="state.calendarRecords" t-as="r" t-key="r.transaction_id or r_index"
+                                         class="my-daily-punch">
+                                        <span class="my-daily-punch__time" t-out="r.time_display or r.time or (r.timestamp ? r.timestamp.slice(11,19) : '')"/>
+                                        <span t-att-class="'my-daily-punch__dot my-daily-punch__dot--' + (r.punch_type === 'check_in' ? 'in' : r.punch_type === 'check_out' ? 'out' : r.punch_type === 'break_out' or r.punch_type === 'break_in' ? 'break' : 'ot')"/>
+                                        <div class="my-daily-punch__info">
+                                            <span class="my-daily-punch__type">
+                                                <t t-out="r.punch_type === 'check_in' ? 'Check In' : r.punch_type === 'check_out' ? 'Check Out' : r.punch_type === 'break_out' ? 'Break Out' : r.punch_type === 'break_in' ? 'Break In' : r.punch_type === 'overtime_in' ? 'Overtime In' : r.punch_type === 'overtime_out' ? 'Overtime Out' : r.punch_type"/>
+                                            </span>
+                                            <span class="my-daily-punch__device" t-out="r.device_name or ''"/>
+                                        </div>
+                                        <t t-if="r.verification_type">
+                                            <span t-att-class="'my-daily-punch__verif ' + verificationClass(r.verification_type)" t-out="r.verification_type"/>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+            </div><!-- .my-attendance-layout -->
+            </t>
+
+            </div><!-- .dashboard-main__matrix -->
+
+            <!-- ── ACTIVITY FEED SIDEBAR (HR only) ── -->
+            <!-- Render the sidebar column ONLY when there is activity to show.
+                 Previously the 340px column was always reserved in HR mode, which
+                 left an empty strip on the right when there were no recent records.
+                 Now the matrix (.dashboard-main__matrix, flex:1) takes the full width. -->
+            <t t-if="!selfService and state.recent_records.length">
+            <div class="dashboard-main__sidebar">
+                <ActivityFeed records="state.recent_records" onEmployeeClick="(id) => this.onEmployeeClick(id)"/>
+            </div>
+            </t>
+        </div>
+
+
+        <!-- ── CELL DETAIL POPOVER ──────────────────────────────────── -->
+        <CellDetailPopover
+            visible="state.popover.visible"
+            employeeName="state.popover.employeeName"
+            date="state.popover.date"
+            records="state.popover.records"
+            loading="state.popover.loading"
+            position="state.popover.visible ? {x: state.popover.x, y: state.popover.y} : undefined"
+            onClose="() => this.closePopover()"
+        />
+
+        <!-- ── EMPLOYEE DETAIL MODAL ────────────────────────────────── -->
+        <EmployeeDetailModal
+            employeeId="state.modalEmployeeId"
+            visible="state.modalVisible"
+            selfService="selfService"
+            onClose="() => this.closeModal()"
+        />
+
+    </t><!-- end content -->
+</div>
+</t>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- SearchableSelect sub-component template (unchanged)                      -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<t t-name="usl_attendances.SearchableSelect" owl="1">
+<div t-att-class="state.open ? 'usl-searchable-select usl-searchable-select--open' : 'usl-searchable-select'">
+    <div class="usl-searchable-select__control">
+        <input
+            t-ref="input"
+            type="text"
+            class="usl-searchable-select__input"
+            t-att-placeholder="props.placeholder or 'Select...'"
+            t-att-value="state.open ? state.search : this.selectedName"
+            t-on-focus="() => this.onFocus()"
+            t-on-input="(ev) => this.onInput(ev)"
+            t-on-blur="() => this.onBlur()"
+            t-on-keydown="(ev) => this.onKeydown(ev)"
+            autocomplete="off"
+        />
+        <span t-if="props.value != null" class="usl-searchable-select__clear"
+              t-on-click="() => this.clearSelection()"
+              title="Clear selection">×</span>
+        <span class="usl-searchable-select__arrow">▾</span>
+    </div>
+    <div t-if="showDropdown" class="usl-searchable-select__dropdown">
+        <div t-foreach="filteredOptions" t-as="opt" t-key="opt.id or opt.value"
+             class="usl-searchable-select__option"
+             t-att-class="state.activeIndex === opt_index ? 'usl-searchable-select__option usl-searchable-select__option--active' : 'usl-searchable-select__option'"
+             t-on-mousedown.prevent="() => this.selectOption(opt)">
+            <t t-out="opt.name or opt.label"/>
+        </div>
+    </div>
+</div>
+</t>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- DeviceStatusBar                                                          -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<t t-name="usl_attendances.DeviceStatusBar" owl="1">
+<div class="usl-ds-bar" t-if="state.devices.length">
+    <span class="usl-ds-bar__label">Devices:</span>
+    <t t-foreach="state.devices" t-as="dev" t-key="dev.device_id">
+        <div class="usl-ds-chip" t-att-class="dev.status === 'online' ? 'usl-ds-chip usl-ds-chip--online' : 'usl-ds-chip usl-ds-chip--offline'">
+            <span class="usl-ds-chip__dot"/>
+            <span class="usl-ds-chip__name" t-out="dev.device_name"/>
+            <span class="usl-ds-chip__model" t-out="dev.model"/>
+            <span class="usl-ds-chip__stats">
+                <t t-out="dev.synced_records"/> / <t t-out="dev.total_records"/> synced
+            </span>
+            <span class="usl-ds-chip__sync" t-out="'· ' + formatTime(dev.last_sync)"/>
+        </div>
+    </t>
+    <span class="usl-ds-bar__summary">
+        <span class="dot-green"/><t t-out="state.online"/> online
+        <t t-if="state.offline > 0"><span class="dot-red" style="margin-left:8px"/><t t-out="state.offline"/> offline</t>
+    </span>
+</div>
+</t>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- DepartmentBreakdown                                                     -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<t t-name="usl_attendances.DepartmentBreakdown" owl="1">
+<div class="usl-db-row" t-if="props.departments.length">
+    <h6 class="usl-db-row__title">Department Breakdown</h6>
+    <div class="usl-db-scroll">
+        <div t-foreach="props.departments" t-as="d" t-key="d.department" class="usl-db-card">
+            <div class="usl-db-card__name" t-out="d.department"/>
+            <div class="usl-db-card__count">
+                <span class="usl-db-card__present" t-out="d.present"/>
+                <span>/</span>
+                <span class="usl-db-card__total" t-out="d.total_employees"/>
+                <span class="usl-db-card__label">present</span>
+            </div>
+            <div class="usl-db-card__bar">
+                <div class="usl-db-card__fill" t-att-style="'width:' + (d.attendance_rate || 0) + '%'"/>
+            </div>
+            <span class="usl-db-card__rate" t-out="(d.attendance_rate || 0) + '%'"/>
+        </div>
+    </div>
+</div>
+</t>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- ActivityFeed                                                            -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<t t-name="usl_attendances.ActivityFeed" owl="1">
+<div class="usl-af-panel panel" t-if="props.records.length">
+    <div class="panel__header">
+        <h5><i class="fa fa-rss me-2"/>Recent Activity</h5>
+        <span class="panel__header-meta" t-out="props.records.length + ' events'"/>
+    </div>
+    <div class="panel__body panel__body--scroll">
+        <div t-foreach="props.records" t-as="r" t-key="r.transaction_id" class="usl-af-item">
+            <img t-att-src="'/web/image/hr.employee/' + r.employee_id + '/avatar_128'"
+                 class="usl-af-item__avatar" width="28" height="28" alt=""
+                 t-on-error="(ev) => ev.target.src = '/web/static/img/placeholder.png'"/>
+            <div class="usl-af-item__body">
+                <span class="usl-af-item__name"
+                      t-on-click="props.onEmployeeClick ? () => props.onEmployeeClick(r.employee_id) : null"
+                      t-out="r.employee_name"/>
+                <div class="usl-af-item__meta">
+                    <span class="usl-af-item__punch">
+                        <span class="usl-af-item__punch-icon" t-out="pIcon(r.punch_type)"/>
+                        <t t-out="pLabel(r.punch_type)"/>
+                    </span>
+                    <span class="usl-af-item__device" t-out="r.device_name"/>
+                </div>
+            </div>
+            <div class="usl-af-item__right">
+                <span class="usl-af-item__time" t-out="formatTime(r.timestamp)"/>
+                <div class="usl-af-item__badges">
+                    <span t-att-class="vClass(r.verification_type)" t-out="r.verification_type"/>
+                    <span t-att-class="sClass(r.sync_status)"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</t>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- CellDetailPopover                                                       -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<t t-name="usl_attendances.CellDetailPopover" owl="1">
+<t t-if="props.visible">
+    <div class="usl-cp-backdrop" t-on-click="() => props.onClose()"/>
+    <div class="usl-cp-popover" t-att-style="style">
+        <div class="usl-cp-popover__header">
+            <strong t-out="props.employeeName"/>
+            <span class="usl-cp-popover__date" t-out="props.date"/>
+            <button class="usl-cp-popover__close" t-on-click="() => props.onClose()">×</button>
+        </div>
+        <div class="usl-cp-popover__body">
+            <t t-if="props.loading">
+                <div class="usl-cp-popover__spinner"/>
+            </t>
+            <t t-elif="props.records.length === 0">
+                <p class="usl-cp-popover__empty">No punch records for this day.</p>
+            </t>
+            <t t-else="">
+                <div t-foreach="props.records" t-as="r" t-key="r.transaction_id" class="usl-cp-punch">
+                    <span class="usl-cp-punch__time" t-out="r.time_display or r.time"/>
+                    <span class="usl-cp-punch__icon" t-out="pIcon(r.punch_type)"/>
+                    <span class="usl-cp-punch__type" t-out="pLabel(r.punch_type)"/>
+                    <span t-att-class="vClass(r.verification_type)" t-out="r.verification_type"/>
+                    <span class="usl-cp-punch__device" t-out="r.device_name"/>
+                    <span t-att-class="sClass(r.sync_status)"/>
+                    <t t-if="r.notes and r.notes !== 'Normal Check In' and r.notes !== 'Normal Check Out'">
+                        <span class="usl-cp-punch__notes" t-out="r.notes"/>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </div>
+</t>
+</t>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- EmployeeDetailModal                                                     -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<t t-name="usl_attendances.EmployeeDetailModal" owl="1">
+<t t-if="props.visible and props.employeeId">
+    <div class="usl-em-overlay" t-on-click="() => props.onClose()">
+        <div class="usl-em-modal" t-on-click.stop="">
+            <!-- Loading -->
+            <t t-if="state.loading">
+                <div class="usl-em-modal__loading">
+                    <div class="dashboard-loading__spinner"/>
+                    <p>Loading employee…</p>
+                </div>
+            </t>
+            <!-- Content -->
+            <t t-elif="state.employee">
+
+                <div class="usl-em-modal__header">
+                    <img t-att-src="'/web/image/hr.employee/' + props.employeeId + '/avatar_128'"
+                         class="usl-em-modal__avatar" width="64" height="64" alt=""
+                         t-on-error="(ev) => ev.target.src = '/web/static/img/placeholder.png'"/>
+                    <div class="usl-em-modal__titles">
+                        <h3 t-out="state.employee.employee_name"/>
+                        <span class="usl-em-modal__dept" t-out="state.employee.department"/>
+                        <span class="usl-em-modal__role" t-out="state.employee.designation"/>
+                        <span class="usl-em-modal__code" t-out="'#' + state.employee.employee_code"/>
+                    </div>
+                    <button class="usl-em-modal__close" t-on-click="() => props.onClose()">×</button>
+                </div>
+
+                <div class="usl-em-modal__body">
+                    <!-- Info grid -->
+                    <div class="usl-em-info-grid">
+                        <div class="usl-em-info-item">
+                            <label>Role</label><span t-out="state.employee.role"/>
+                        </div>
+                        <div class="usl-em-info-item">
+                            <label>Grade</label><span t-out="state.employee.grade"/>
+                        </div>
+                        <div class="usl-em-info-item">
+                            <label>Employment Type</label><span t-out="state.employee.employment_type"/>
+                        </div>
+                        <div class="usl-em-info-item">
+                            <label>Email</label><span t-out="state.employee.email"/>
+                        </div>
+                        <div class="usl-em-info-item">
+                            <label>Phone</label><span t-out="state.employee.phone"/>
+                        </div>
+                        <div class="usl-em-info-item">
+                            <label>Barcode</label><span t-out="state.employee.barcode"/>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <t t-if="state.attendance">
+                        <div class="usl-em-stats">
+                            <div class="usl-em-stat usl-em-stat--present">
+                                <span class="usl-em-stat__value" t-out="state.attendance.present_days"/>
+                                <span class="usl-em-stat__label">Present</span>
+                            </div>
+                            <div class="usl-em-stat usl-em-stat--late">
+                                <span class="usl-em-stat__value" t-out="state.attendance.late_days"/>
+                                <span class="usl-em-stat__label">Late</span>
+                            </div>
+                            <div class="usl-em-stat usl-em-stat--absent">
+                                <span class="usl-em-stat__value" t-out="state.attendance.absent_days"/>
+                                <span class="usl-em-stat__label">Absent</span>
+                            </div>
+                            <div class="usl-em-stat usl-em-stat--hours">
+                                <span class="usl-em-stat__value" t-out="state.attendance.unique_days"/>
+                                <span class="usl-em-stat__label">Days Tracked</span>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- 30-day mini calendar -->
+                    <t t-if="state.calendar.length">
+                        <h6 class="usl-em-calendar__title">Last 30 Days</h6>
+                        <div class="usl-em-calendar">
+                            <t t-foreach="state.calendar" t-as="day" t-key="day.date">
+                                <div class="usl-em-calendar__cell"
+                                     t-att-class="'usl-em-calendar__cell ' + statusClass(day.status)"
+                                     t-att-title="day.date">
+                                    <span class="usl-em-calendar__day" t-out="day.day"/>
+                                    <span class="usl-em-calendar__label" t-out="statusLabel(day.status)"/>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </div>
+</t>
+</t>
+
+</templates>

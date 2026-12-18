@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ── AI Assistant privilege (Odoo 19 res.groups.privilege) ───────
+         Same pattern as usl_risk/usl_bi: own ir.module.category +
+         res.groups.privilege so the role shows as its own section in
+         Settings → Users. Membership is strictly OPT-IN per user —
+         nothing implies it (not even base.group_system), so only users
+         explicitly granted "AI Assistant User" see the systray icon
+         and may call the chat endpoints. -->
+    <record id="module_category_usl_chatbot" model="ir.module.category">
+        <field name="name">AI Assistant</field>
+        <field name="sequence">65</field>
+    </record>
+
+    <record id="privilege_ai_assistant" model="res.groups.privilege">
+        <field name="name">AI Assistant</field>
+        <field name="sequence">65</field>
+        <field name="category_id" ref="module_category_usl_chatbot"/>
+        <field name="description">Access to the UniERP AI Assistant chat (Ollama/qwen3, read-only tools): navbar icon, /ai/chat and /api/v1/ai/chat.</field>
+        <field name="placeholder">No AI Assistant access</field>
+    </record>
+
+    <record id="group_usl_chatbot_user" model="res.groups">
+        <field name="name">AI Assistant User</field>
+        <field name="privilege_id" ref="privilege_ai_assistant"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Can see the AI icon in the navbar and chat with the read-only assistant. Assign per user from Settings → Users.</field>
+    </record>
+
+    <!-- Conversations are strictly per-user: a user may only read/write
+         their own context rows (defence in depth on top of the tools
+         never using sudo). -->
+    <record id="rule_usl_chatbot_conversation_own" model="ir.rule">
+        <field name="name">AI conversation: own rows only</field>
+        <field name="model_id" ref="model_usl_chatbot_conversation"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bi_export_wizard_form" model="ir.ui.view">
+        <field name="name">usl.bi.export.wizard.form</field>
+        <field name="model">usl.bi.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export">
+                <sheet>
+                    <div class="oe_title"><h2>Export Data</h2></div>
+                    <group>
+                        <field name="dashboard_id" invisible="1"/>
+                        <field name="custom_report_id" invisible="1"/>
+                        <field name="export_format"/>
+                        <field name="include_charts"/>
+                        <field name="filename" placeholder="report_export.csv"/>
+                    </group>
+                    <footer>
+                        <button name="action_export" string="Export" type="object" class="btn-primary"/>
+                        <button string="Cancel" special="cancel" class="btn-secondary"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

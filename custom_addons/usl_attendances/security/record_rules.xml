@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    ═══════════════════════════════════════════════════════════════════
+    "No Attendance Access" enforcement (record level)
+    ═══════════════════════════════════════════════════════════════════
+    Odoo group rules are OR-ed, so a deny group cannot subtract rights by
+    itself.  Instead this GLOBAL rule (AND-ed for everyone) removes the
+    rows that belong to a member of usl_attendances.group_attendance_no_access
+    whenever the READER is that member:
+
+      - deny-user reading their own rows: first branch false, second
+        branch false (their user is EXPLICITLY in the deny group) →
+        blocked;
+      - deny-user reading anyone else: already restricted to own rows by
+        the stock own_reader group rule → nothing to read;
+      - officers / administrators reading a deny-user's rows (management
+        view): first branch true → unaffected.
+
+    Applied to read/write/create/unlink so the deny tier cannot mutate
+    attendance records either.
+    -->
+    <record id="rule_hr_attendance_no_access" model="ir.rule">
+        <field name="name">Attendance: No Attendance Access members cannot access their own attendance</field>
+        <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+        <!-- ``user`` stays textual: ir.rule safe_evals it per-request.
+             Only the deny-group id is baked in via %s at load time. -->
+        <field name="domain_force" eval="'[\'|\', (\'employee_id.user_id\', \'!=\', user.id), (\'employee_id.user_id.group_ids\', \'not in\', [%s])]' % ref('usl_attendances.group_attendance_no_access')"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Same protection for overtime lines (stock exposes own overtime
+         lines to the own_reader tier) -->
+    <record id="rule_hr_attendance_overtime_no_access" model="ir.rule">
+        <field name="name">Overtime Line: No Attendance Access members cannot access their own overtime</field>
+        <field name="model_id" ref="hr_attendance.model_hr_attendance_overtime_line"/>
+        <field name="domain_force" eval="'[\'|\', (\'employee_id.user_id\', \'!=\', user.id), (\'employee_id.user_id.group_ids\', \'not in\', [%s])]' % ref('usl_attendances.group_attendance_no_access')"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!--
+    ═══════════════════════════════════════════════════════════════════
+    manual.attendance.request (ported from usl_manual_attendance)
+    ═══════════════════════════════════════════════════════════════════
+      1. Employees see only their own requests.
+      2. HR Officers / Administrators see ALL requests.
+      3. Only base.group_system may unlink (DB-level maintenance).
+
+    Group rules are OR-ed: a record matching ANY rule of the user's
+    groups is accessible.
+    -->
+
+    <record id="rule_manual_attendance_own" model="ir.rule">
+        <field name="name">Manual Attendance: own requests</field>
+        <field name="model_id" ref="usl_attendances.model_manual_attendance_request"/>
+        <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_manual_attendance_officer" model="ir.rule">
+        <field name="name">Manual Attendance: HR Officer sees all</field>
+        <field name="model_id" ref="usl_attendances.model_manual_attendance_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr_attendance.group_hr_attendance_officer'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_manual_attendance_admin" model="ir.rule">
+        <field name="name">Manual Attendance: Admin sees all</field>
+        <field name="model_id" ref="usl_attendances.model_manual_attendance_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

@@ -139,11 +139,16 @@ def _create_empty_database(name):
             cr.rollback()
             cr._cnx.autocommit = True
 
-            # 'C' collate is only safe with template0, but provides more useful indexes
+            # 'C' collate is only safe with template0, but provides more useful indexes.
+            # On Windows, PostgreSQL rejects mismatched LC_COLLATE and LC_CTYPE, so set both.
+            if chosen_template == 'template0':
+                collate_sql = SQL("LC_COLLATE 'C' LC_CTYPE 'C'") if os.name == 'nt' else SQL("LC_COLLATE 'C'")
+            else:
+                collate_sql = SQL("")
             cr.execute(SQL(
                 "CREATE DATABASE %s ENCODING 'unicode' %s TEMPLATE %s",
                 database_identifier(cr, name),
-                SQL("LC_COLLATE 'C'") if chosen_template == 'template0' else SQL(""),
+                collate_sql,
                 database_identifier(cr, chosen_template),
             ))
 

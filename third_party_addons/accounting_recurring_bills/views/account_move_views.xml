@@ -1,0 +1,35 @@
+<odoo>
+    <record id="view_move_form_recurring" model="ir.ui.view">
+        <field name="name">account.move.form.recurring.custom</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="inside">
+                <group string="Recurring">
+                    <field name="is_duplicate_bill" readonly="1"/>
+                    <field name="is_recurring_bill" readonly="1"/>
+                    <field name="last_amount" readonly="1"/>
+                    <field name="variation_amount" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- views/account_move_views.xml -->
+    <record id="view_vendor_bill_tree_inherit_duplicate" model="ir.ui.view">
+        <field name="name">account.move.vendor.bill.tree.duplicate</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-danger">is_duplicate_bill</attribute>
+            </xpath>
+            <!-- Add field so Odoo knows it exists in view -->
+            <xpath expr="//list" position="inside">
+                <field name="is_duplicate_bill" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
+

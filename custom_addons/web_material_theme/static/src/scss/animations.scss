@@ -1,0 +1,450 @@
+// ============================================================
+// MuK Web Theme Animation — Micro-animations & Transitions
+//
+// Prefix ``mka*`` (MuK Animation) is used for all keyframes and
+// skeleton classes to avoid collisions with ``md*`` from
+// web_material_theme when both modules are installed.
+//
+// This file ONLY adds animation rules. Theme colours, layout and
+// typography come from ``muk_web_theme`` and are untouched.
+// ============================================================
+
+// ============================================================
+// 1. Keyframes
+// ============================================================
+@keyframes mkaFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes mkaFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes mkaFadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes mkaScaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes mkaSlideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes mkaSlideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes mkaShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes mkaPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+// ============================================================
+// 2. Entrance Animations — Standard Odoo View Areas
+// ------------------------------------------------------------
+// NOTE: opacity-only on layout containers. transform-based
+// keyframes (translateX/Y, scale) on big containers cause
+// horizontal layout shifts and "chatter nudging" while the
+// animation runs. We keep transforms for small overlays
+// (modal, dropdown, popover) where no sibling layout depends
+// on the animated element.
+// ============================================================
+
+// Form sheet — opacity-only fade. Avoids the visible nudge on
+// the form sheet bg that previously misaligned the chatter.
+.o_form_sheet_bg {
+    animation: mkaFadeIn 0.2s ease;
+}
+
+// Inside modals we suppress the form animation (no double animation)
+.modal .o_form_sheet_bg {
+    animation: none;
+}
+
+// List renderer — fade in
+.o_list_renderer {
+    animation: mkaFadeIn 0.2s ease;
+}
+
+// Kanban renderer — fade in (kept subtle; scale caused zoom flicker
+// on large boards)
+.o_kanban_view .o_kanban_renderer {
+    animation: mkaFadeIn 0.2s ease;
+}
+
+// Control panel: no animation. Previously slid from translateX(-16px)
+// on every navigation, causing horizontal jitter on the breadcrumbs
+// and the content below. Removed to fix the per-navigation flicker.
+
+// Search view: no animation. Replays on every navigation and made
+// the search bar flash. Removed for the same reason as above.
+
+// ============================================================
+// 3. Entrance Animations — MuK-specific Components
+// ------------------------------------------------------------
+// Only animate elements that fire ONCE per webclient load
+// (appsbar, apps menu, app icons). Avoid translateX on the
+// apps sidebar because the webclient main area's margin-left
+// depends on the sidebar width — a transform on the sidebar
+// is invisible to layout, but the initial state of
+// translateX(-16px) before paint can cause a brief flash.
+// ============================================================
+
+// Apps sidebar — opacity-only fade (no transform)
+.mk_apps_sidebar_panel {
+    animation: mkaFadeIn 0.25s ease;
+}
+
+// Apps menu/drawer — scale-in is fine here, it's an overlay
+// that opens on click and has no layout siblings below it
+.mk_app_menu {
+    animation: mkaScaleIn 0.22s ease;
+    transform-origin: top left;
+}
+
+// App icons inside the apps menu stagger-fade on menu open
+//
+// fill-mode: backwards (NOT both) — applies the `from` state during
+// the stagger delay so items stay hidden until their turn, but
+// returns to natural state after the animation. Using `both` would
+// pin the final transform/opacity, and any keyframe that ends with
+// a transform (e.g. translateY(0)) creates a persistent stacking
+// context that traps child dropdowns.
+.mk_app_icon {
+    animation: mkaFadeIn 0.25s ease;
+    animation-fill-mode: backwards;
+
+    @for $i from 1 through 24 {
+        &:nth-child(#{$i}) {
+            animation-delay: #{$i * 0.025}s;
+        }
+    }
+}
+
+// App names trail the icons slightly
+.mk_app_name {
+    animation: mkaFadeIn 0.3s ease;
+    animation-fill-mode: backwards;
+
+    @for $i from 1 through 24 {
+        &:nth-child(#{$i}) {
+            animation-delay: #{$i * 0.025}s + 0.05s;
+        }
+    }
+}
+
+// ============================================================
+// 4. Staggered List Row Entrances
+// ------------------------------------------------------------
+// fill-mode: backwards (NOT both) — see note on .mk_app_icon.
+// With `both`, the row keeps `transform: translateY(0)` after the
+// animation ends, creating a permanent stacking context per row.
+// Selection dropdowns inside list rows then get trapped behind
+// the next row or the "Add a line" button. `backwards` preserves
+// the stagger invisibility during delay without pinning transform.
+// ============================================================
+.o_list_table tbody tr {
+    animation: mkaFadeInUp 0.3s ease;
+    animation-fill-mode: backwards;
+
+    @for $i from 1 through 30 {
+        &:nth-child(#{$i}) {
+            animation-delay: #{$i * 0.02}s;
+        }
+    }
+}
+
+// ============================================================
+// 5. Staggered Kanban Card Entrances
+// ============================================================
+.o_kanban_renderer .o_kanban_record {
+    animation: mkaFadeInUp 0.3s ease;
+    animation-fill-mode: backwards;
+
+    @for $i from 1 through 20 {
+        &:nth-child(#{$i}) {
+            animation-delay: #{$i * 0.03}s;
+        }
+    }
+}
+
+// Quick create form appears immediately (no animation)
+.o_kanban_quick_create {
+    animation: none;
+}
+
+// ============================================================
+// 6. Modal Entrance
+// ============================================================
+.modal.show .modal-dialog {
+    animation: mkaScaleIn 0.2s ease;
+}
+
+.modal .modal-content {
+    animation: mkaFadeInUp 0.25s ease;
+}
+
+// Blurred backdrop — frosts whatever is behind the modal so the
+// dialog visually separates from the page.
+//
+// IMPORTANT: Odoo 19 hides Bootstrap's ``.modal-backdrop`` element
+// (``display: none`` in ``web/static/src/scss/bootstrap_review.scss``)
+// and instead paints the backdrop directly on the ``.modal`` element
+// via ``background-color: rgba(...)``. So we must target ``.modal``
+// itself, not ``.modal-backdrop``.
+//
+// ``.o_web_client`` ancestor bumps specificity so we beat Odoo's
+// ``.modal:not([data-bs-backdrop="false"])`` rule.
+.o_web_client .modal:not([data-bs-backdrop="false"]) {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+// ============================================================
+// 7. Dropdown / Popover Entrance
+// ============================================================
+.dropdown-menu.show,
+.o_popover.show {
+    animation: mkaFadeInDown 0.15s ease;
+    transform-origin: top center;
+}
+
+// ============================================================
+// 8. Hover Micro-interactions
+// ============================================================
+
+// Kanban cards — subtle lift
+.o_kanban_record {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+// Stat buttons — subtle lift
+.oe_stat_button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    &:hover {
+        transform: translateY(-1px);
+    }
+}
+
+// MuK app icons — lift + shadow on hover
+.mk_app_icon {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    &:hover {
+        transform: translateY(-2px) scale(1.03);
+    }
+}
+
+// Button press feedback
+.btn:active,
+.o_button:active {
+    transform: scale(0.97);
+    transition: transform 0.1s ease;
+}
+
+// Icon buttons — smooth rotate hint on hover
+.o_button_icon:hover i,
+.btn.btn-icon:hover i {
+    transition: transform 0.2s ease;
+}
+
+// ============================================================
+// 9. Page Transition — Content swap
+// ------------------------------------------------------------
+// Removed: animating .o_content on every action swap made the
+// whole main area flash to opacity 0 → 1 on every navigation,
+// which was the primary cause of the per-page flicker. Form,
+// list and kanban views already get their own entrance
+// animations (section 2), so no global page-transition fade
+// is needed.
+// ============================================================
+
+// ============================================================
+// 10. Skeleton Loading States
+// ============================================================
+
+// Neutral grey tokens so the skeleton works on both light and dark
+// theme variants shipped by muk_web_theme. Override at the call site
+// when a specific brand palette is needed.
+$mka-skel-bg-light: #e5e7eb;     // zinc-200
+$mka-skel-bg-mid-light: #f1f5f9; // slate-100
+$mka-skel-bg-dark: #27272a;      // zinc-800
+$mka-skel-bg-mid-dark: #3f3f46;  // zinc-700
+$mka-radius-sm: 4px;
+$mka-radius-lg: 8px;
+$mka-radius-xl: 12px;
+$mka-radius-full: 9999px;
+
+.mka-skeleton {
+    background: linear-gradient(
+        90deg,
+        $mka-skel-bg-light 25%,
+        $mka-skel-bg-mid-light 50%,
+        $mka-skel-bg-light 75%
+    );
+    background-size: 200% 100%;
+    animation: mkaShimmer 1.5s infinite;
+    border-radius: $mka-radius-sm;
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.4),
+            transparent
+        );
+        animation: mkaShimmer 1.5s infinite;
+    }
+}
+
+.mka-skeleton-text {
+    height: 14px;
+    margin-bottom: 8px;
+    border-radius: $mka-radius-sm;
+
+    &:last-child { width: 60%; }
+}
+
+.mka-skeleton-heading {
+    height: 20px;
+    width: 40%;
+    margin-bottom: 12px;
+    border-radius: $mka-radius-sm;
+}
+
+.mka-skeleton-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: $mka-radius-full;
+}
+
+.mka-skeleton-card {
+    height: 120px;
+    border-radius: $mka-radius-xl;
+    margin-bottom: 12px;
+}
+
+.mka-skeleton-button {
+    height: 40px;
+    width: 100px;
+    border-radius: $mka-radius-lg;
+}
+
+.mka-skeleton-input {
+    height: 40px;
+    border-radius: $mka-radius-lg;
+    margin-bottom: 12px;
+}
+
+.mka-skeleton-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid $mka-skel-bg-mid-light;
+
+    > * {
+        @extend .mka-skeleton;
+    }
+
+    .mka-skeleton-cell {
+        height: 12px;
+        border-radius: $mka-radius-sm;
+        flex: 1;
+    }
+
+    .mka-skeleton-cell-sm { flex: 0.5; }
+    .mka-skeleton-cell-lg { flex: 2; }
+}
+
+// Dark mode overrides — muk_web_theme relies on CSS-dark mode via
+// ``.o_web_client.dark`` and the standard ``[data-bs-theme="dark"]``.
+.o_web_client.dark,
+[data-bs-theme="dark"] {
+    .mka-skeleton {
+        background: linear-gradient(
+            90deg,
+            $mka-skel-bg-dark 25%,
+            $mka-skel-bg-mid-dark 50%,
+            $mka-skel-bg-dark 75%
+        );
+        background-size: 200% 100%;
+
+        &::after {
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.05),
+                transparent
+            );
+        }
+    }
+
+    .mka-skeleton-row {
+        border-bottom-color: $mka-skel-bg-dark;
+    }
+}
+
+// ============================================================
+// 11. Reduce motion — respect user preference
+// ============================================================
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

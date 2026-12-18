@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================ -->
+    <!-- ATTENDANCE DEVICE LOG — Tree View                                -->
+    <!-- ================================================================ -->
+    <record id="view_attendance_device_log_tree" model="ir.ui.view">
+        <field name="name">attendance.device.log.tree</field>
+        <field name="model">attendance.device.log</field>
+        <field name="arch" type="xml">
+            <list string="Device Event Log" decoration-danger="sync_status == 'failed'"
+                  decoration-warning="sync_status == 'pending'"
+                  decoration-muted="sync_status == 'duplicate'">
+                <field name="punch_time" widget="datetime"/>
+                <field name="employee_id"/>
+                <field name="punch_type"/>
+                <field name="device_name"/>
+                <field name="verification_type"/>
+                <field name="sync_status" widget="badge"/>
+                <field name="processing_notes" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ================================================================ -->
+    <!-- ATTENDANCE DEVICE LOG — Form View                                 -->
+    <!-- ================================================================ -->
+    <record id="view_attendance_device_log_form" model="ir.ui.view">
+        <field name="name">attendance.device.log.form</field>
+        <field name="model">attendance.device.log</field>
+        <field name="arch" type="xml">
+            <form string="Device Event Log" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="transaction_id"/>
+                        <field name="punch_time"/>
+                        <field name="punch_type"/>
+                        <field name="verification_type"/>
+                    </group>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="employee_code"/>
+                        <field name="device_id"/>
+                        <field name="device_name"/>
+                    </group>
+                    <group string="Processing">
+                        <field name="sync_status" widget="badge"/>
+                        <field name="source"/>
+                        <field name="received_at"/>
+                        <field name="processed_at"/>
+                        <field name="retry_count"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="processing_notes" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================================================================ -->
+    <!-- ATTENDANCE DEVICE LOG — Search View                               -->
+    <!-- ================================================================ -->
+    <record id="view_attendance_device_log_search" model="ir.ui.view">
+        <field name="name">attendance.device.log.search</field>
+        <field name="model">attendance.device.log</field>
+        <field name="arch" type="xml">
+            <search string="Device Event Log">
+                <field name="employee_id"/>
+                <field name="device_name"/>
+                <field name="punch_type"/>
+                <separator/>
+                <filter name="pending" string="Pending"
+                        domain="[('sync_status', '=', 'pending')]"/>
+                <filter name="failed" string="Failed"
+                        domain="[('sync_status', '=', 'failed')]"/>
+                <filter name="processed" string="Processed"
+                        domain="[('sync_status', '=', 'processed')]"/>
+                <separator/>
+                <filter name="by_device" string="By Device" context="{'group_by': 'device_id'}"/>
+                <filter name="by_status" string="By Status" context="{'group_by': 'sync_status'}"/>
+                <filter name="by_employee" string="By Employee" context="{'group_by': 'employee_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ================================================================ -->
+    <!-- ATTENDANCE DEVICE LOG — Action + Menu                             -->
+    <!-- ================================================================ -->
+    <record id="action_attendance_device_log" model="ir.actions.act_window">
+        <field name="name">Device Event Log</field>
+        <field name="res_model">attendance.device.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_attendance_device_log_search"/>
+    </record>
+
+    <menuitem id="menu_attendance_device_log"
+              name="Device Event Log"
+              action="action_attendance_device_log"
+              parent="hr_attendance.menu_hr_attendance_root"
+              sequence="20"
+              groups="hr_attendance.group_hr_attendance_officer"/>
+
+</odoo>

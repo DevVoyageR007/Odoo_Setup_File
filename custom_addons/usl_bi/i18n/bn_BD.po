@@ -1,0 +1,1733 @@
+# Translation of UniSoft BI & Analytics (usl_bi) — Bengali (Bangladesh)
+# Copyright (C) 2026 UniSoft Systems Limited
+# This file is distributed under the same license as the usl_bi module.
+# UniSoft Systems Limited <info@unisoft.com.bd>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: usl_bi 19.0.1.0.0\n"
+"Report-Msgid-Bugs-To: info@unisoft.com.bd\n"
+"POT-Creation-Date: 2026-06-25 00:00+0600\n"
+"PO-Revision-Date: 2026-06-25 00:00+0600\n"
+"Last-Translator: UniSoft Systems Limited <info@unisoft.com.bd>\n"
+"Language-Team: Bengali (Bangladesh) <info@unisoft.com.bd>\n"
+"Language: bn_BD\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Odoo 19.0\n"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Model _description entries
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.model,name:usl_bi.model_usl_bi_custom_report
+msgid "BI Custom Report (Self-Service Report Builder)"
+msgstr "বিআই কাস্টম প্রতিবেদন (স্ব-সেবা প্রতিবেদন নির্মাতা)"
+
+#. module: usl_bi
+#: model:ir.model,name:usl_bi.model_usl_bi_dashboard
+msgid "BI Dashboard"
+msgstr "বিআই ড্যাশবোর্ড"
+
+#. module: usl_bi
+#: model:ir.model,name:usl_bi.model_usl_bi_dashboard_base
+msgid "BI Dashboard Framework Base"
+msgstr "বিআই ড্যাশবোর্ড ফ্রেমওয়ার্ক ভিত্তি"
+
+#. module: usl_bi
+#: model:ir.model,name:usl_bi.model_usl_bi_dashboard_widget
+msgid "BI Dashboard KPI Widget"
+msgstr "বিআই ড্যাশবোর্ড কেপিআই উইজেট"
+
+#. module: usl_bi
+#: model:ir.model,name:usl_bi.model_usl_bi_export_wizard
+msgid "BI Export Wizard"
+msgstr "বিআই রপ্তানি উইজার্ড"
+
+#. module: usl_bi
+#: model:ir.model,name:usl_bi.model_usl_bi_grafana_config
+msgid "Grafana Embed Configuration"
+msgstr "গ্রাফানা এম্বেড কনফিগারেশন"
+
+#. module: usl_bi
+#: model:ir.model,name:usl_bi.model_usl_bi_scheduled_report
+msgid "BI Scheduled Report Distribution"
+msgstr "বিআই নির্ধারিত প্রতিবেদন বিতরণ"
+
+#. module: usl_bi
+#: model:ir.model,name:usl_bi.model_usl_bi_report_builder_wizard
+msgid "Self-Service Report Builder"
+msgstr "স্ব-সেবা প্রতিবেদন নির্মাতা"
+
+#═════════════════════════════════════════════════════════════════════════════
+# usl.bi.custom.report — field labels, help texts, selections
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__name
+msgid "Report Name"
+msgstr "প্রতিবেদনের নাম"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__active
+msgid "Active"
+msgstr "সক্রিয়"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__company_id
+msgid "Company"
+msgstr "প্রতিষ্ঠান"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__user_id
+msgid "Created By"
+msgstr "তৈরি করেছেন"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__query_model
+msgid "Base Model"
+msgstr "ভিত্তি মডেল"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__field_ids_json
+msgid "Selected Fields (JSON)"
+msgstr "নির্বাচিত ক্ষেত্রসমূহ (জেসন)"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_custom_report__field_ids_json
+msgid "JSON list of field names to include in the report."
+msgstr "প্রতিবেদনে অন্তর্ভুক্ত করার জন্য ক্ষেত্রের নামের জেসন তালিকা।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__filter_domain_json
+msgid "Filter Domain (JSON)"
+msgstr "ফিল্টার ডোমেইন (জেসন)"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__group_by_json
+msgid "Group By (JSON)"
+msgstr "গ্রুপ বাই (জেসন)"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_custom_report__group_by_json
+msgid "JSON list of field names for grouping."
+msgstr "গ্রুপিংয়ের জন্য ক্ষেত্রের নামের জেসন তালিকা।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__sort_by
+msgid "Sort By"
+msgstr "সাজানোর ভিত্তি"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__sort_order
+msgid "Sort Order"
+msgstr "সাজানোর ক্রম"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_custom_report__sort_order
+msgid "Ascending"
+msgstr "ঊর্ধ্বক্রম"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_custom_report__sort_order
+msgid "Descending"
+msgstr "অধঃক্রম"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__chart_type
+msgid "Default View"
+msgstr "পূর্বনির্ধারিত দৃশ্য"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_custom_report__chart_type
+msgid "Table"
+msgstr "সারণী"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_custom_report__chart_type
+msgid "Bar Chart"
+msgstr "বার চার্ট"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_custom_report__chart_type
+msgid "Line Chart"
+msgstr "লাইন চার্ট"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_custom_report__chart_type
+msgid "Pie Chart"
+msgstr "পাই চার্ট"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__is_shared
+msgid "Shared Report"
+msgstr "শেয়ারকৃত প্রতিবেদন"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_custom_report__is_shared
+msgid "If checked, other users in the same group can view this report."
+msgstr "চেক করা থাকলে, একই গ্রুপের অন্যান্য ব্যবহারকারী এই প্রতিবেদন দেখতে পারবেন।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__shared_group_ids
+msgid "Shared With Groups"
+msgstr "যেসব গ্রুপের সাথে শেয়ারকৃত"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_custom_report__description
+msgid "Description"
+msgstr "বিবরণ"
+
+#═════════════════════════════════════════════════════════════════════════════
+# usl.bi.dashboard — field labels, help texts, selections
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard__name
+msgid "Dashboard Name"
+msgstr "ড্যাশবোর্ডের নাম"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard__active
+msgid "Active"
+msgstr "সক্রিয়"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard__company_id
+msgid "Company"
+msgstr "প্রতিষ্ঠান"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard__sequence
+msgid "Menu Sequence"
+msgstr "মেনু ক্রম"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard__role_group_id
+msgid "Role Group"
+msgstr "ভূমিকা গ্রুপ"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_dashboard__role_group_id
+msgid "Security group that can access this dashboard."
+msgstr "যে নিরাপত্তা গ্রুপ এই ড্যাশবোর্ডে প্রবেশ করতে পারবে।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "Dashboard Type"
+msgstr "ড্যাশবোর্ডের ধরন"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "Executive (GM/CTO)"
+msgstr "নির্বাহী (জিএম/সিটিও)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "Financial (AM)"
+msgstr "আর্থিক (এএম)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "Project (PM)"
+msgstr "প্রকল্প (পিএম)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "Sales (BDM)"
+msgstr "বিক্রয় (বিডিএম)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "HR"
+msgstr "এইচআর"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "Engineering DORA (CTO/PH/TL)"
+msgstr "ইঞ্জিনিয়ারিং ডোরা (সিটিও/পিএইচ/টিএল)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "SaaS (CSM)"
+msgstr "সাস (সিএসএম)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "Customer Success (CSM)"
+msgstr "কাস্টমার সাকসেস (সিএসএম)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "Practice Scorecard (PH)"
+msgstr "প্র্যাকটিস স্কোরকার্ড (পিএইচ)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "Programme (PD)"
+msgstr "প্রোগ্রাম (পিডি)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "System Health"
+msgstr "সিস্টেম হেলথ"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__dashboard_type
+msgid "Custom"
+msgstr "কাস্টম"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard__refresh_interval
+msgid "Refresh Interval"
+msgstr "রিফ্রেশ বিরতি"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__refresh_interval
+msgid "Real-time"
+msgstr "রিয়েল-টাইম"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__refresh_interval
+msgid "Every 5 Minutes"
+msgstr "প্রতি ৫ মিনিট"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__refresh_interval
+msgid "Hourly"
+msgstr "প্রতি ঘণ্টা"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__refresh_interval
+msgid "Daily"
+msgstr "প্রতিদিন"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__refresh_interval
+msgid "Manual Only"
+msgstr "শুধুমাত্র ম্যানুয়াল"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard__description
+msgid "Description"
+msgstr "বিবরণ"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard__include_inter_company
+msgid "Include Inter-Company"
+msgstr "আন্তঃপ্রতিষ্ঠান অন্তর্ভুক্ত করুন"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_dashboard__include_inter_company
+msgid "Show consolidated data across all companies."
+msgstr "সকল প্রতিষ্ঠানের একত্রিত তথ্য প্রদর্শন করুন।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard__widget_ids
+msgid "Widgets"
+msgstr "উইজেটসমূহ"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard__widget_count
+msgid "Widget Count"
+msgstr "উইজেট সংখ্যা"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard__default_em_filter
+msgid "Default EM Filter"
+msgstr "পূর্বনির্ধারিত ইএম ফিল্টার"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__default_em_filter
+msgid "All"
+msgstr "সকল"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__default_em_filter
+msgid "EM-01"
+msgstr "ইএম-০১"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__default_em_filter
+msgid "EM-02"
+msgstr "ইএম-০২"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__default_em_filter
+msgid "EM-03"
+msgstr "ইএম-০৩"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__default_em_filter
+msgid "EM-04"
+msgstr "ইএম-০৪"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__default_em_filter
+msgid "EM-05"
+msgstr "ইএম-০৫"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__default_em_filter
+msgid "EM-06"
+msgstr "ইএম-০৬"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard__default_em_filter
+msgid "EM-07"
+msgstr "ইএম-০৭"
+
+#═════════════════════════════════════════════════════════════════════════════
+# usl.bi.dashboard.base — field labels, selections
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_base__em_filter
+msgid "Engagement Model Filter"
+msgstr "এনগেজমেন্ট মডেল ফিল্টার"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_base__em_filter
+msgid "All Engagement Models"
+msgstr "সকল এনগেজমেন্ট মডেল"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_base__em_filter
+msgid "EM-01 Fixed Price"
+msgstr "ইএম-০১ স্থির মূল্য"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_base__em_filter
+msgid "EM-02 Time & Material"
+msgstr "ইএম-০২ সময় ও উপকরণ"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_base__em_filter
+msgid "EM-03 Managed Services"
+msgstr "ইএম-০৩ পরিচালিত সেবা"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_base__em_filter
+msgid "EM-04 SaaS Subscription"
+msgstr "ইএম-০৪ সাস সাবস্ক্রিপশন"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_base__em_filter
+msgid "EM-05 SaaS Multi-Tenant"
+msgstr "ইএম-০৫ সাস মাল্টি-টেন্যান্ট"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_base__em_filter
+msgid "EM-06 Migration Services"
+msgstr "ইএম-০৬ মাইগ্রেশন সেবা"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_base__em_filter
+msgid "EM-07 Consulting"
+msgstr "ইএম-০৭ পরামর্শ"
+
+#═════════════════════════════════════════════════════════════════════════════
+# usl.bi.dashboard.widget — field labels, help texts, selections
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__active
+msgid "Active"
+msgstr "সক্রিয়"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__company_id
+msgid "Company"
+msgstr "প্রতিষ্ঠান"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__title
+msgid "Widget Title"
+msgstr "উইজেটের শিরোনাম"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__sequence
+msgid "Display Order"
+msgstr "প্রদর্শনের ক্রম"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__dashboard_id
+msgid "Dashboard"
+msgstr "ড্যাশবোর্ড"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__query_model
+msgid "Query Model"
+msgstr "কোয়েরি মডেল"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_dashboard_widget__query_model
+msgid "Technical name of the Odoo model to query (e.g., 'account.move', 'project.project')."
+msgstr "কোয়েরি করার জন্য ওডু মডেলের প্রযুক্তিগত নাম (যেমন, 'account.move', 'project.project')।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__query_domain
+msgid "Filter Domain"
+msgstr "ফিল্টার ডোমেইন"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_dashboard_widget__query_domain
+msgid "Odoo domain as JSON string, e.g. [['state','=','posted']]"
+msgstr "জেসন স্ট্রিং হিসেবে ওডু ডোমেইন, যেমন [['state','=','posted']]"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__query_fields
+msgid "Query Fields"
+msgstr "কোয়েরি ক্ষেত্রসমূহ"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_dashboard_widget__query_fields
+msgid "Comma-separated field names to fetch."
+msgstr "আনার জন্য কমা দ্বারা পৃথককৃত ক্ষেত্রের নাম।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__aggregate_field
+msgid "Aggregate Field"
+msgstr "সমষ্টিকরণ ক্ষেত্র"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_dashboard_widget__aggregate_field
+msgid "Field name for aggregation operations."
+msgstr "সমষ্টিকরণ অপারেশনের জন্য ক্ষেত্রের নাম।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__aggregate_operation
+msgid "Aggregation"
+msgstr "সমষ্টিকরণ"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__aggregate_operation
+msgid "Sum"
+msgstr "যোগফল"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__aggregate_operation
+msgid "Average"
+msgstr "গড়"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__aggregate_operation
+msgid "Count"
+msgstr "গণনা"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__aggregate_operation
+msgid "Minimum"
+msgstr "সর্বনিম্ন"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__aggregate_operation
+msgid "Maximum"
+msgstr "সর্বোচ্চ"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__chart_type
+msgid "Chart Type"
+msgstr "চার্টের ধরন"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__chart_type
+msgid "Big Number (KPI)"
+msgstr "বড় সংখ্যা (কেপিআই)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__chart_type
+msgid "Bar Chart"
+msgstr "বার চার্ট"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__chart_type
+msgid "Line Chart"
+msgstr "লাইন চার্ট"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__chart_type
+msgid "Pie Chart"
+msgstr "পাই চার্ট"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__chart_type
+msgid "List / Table"
+msgstr "তালিকা / সারণী"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__chart_type
+msgid "Gauge"
+msgstr "গেজ"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__chart_type
+msgid "Progress Bar"
+msgstr "অগ্রগতি বার"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__color
+msgid "Color"
+msgstr "রং"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_dashboard_widget__color
+msgid "Hex color for the KPI widget accent."
+msgstr "কেপিআই উইজেটের অ্যাকসেন্টের জন্য হেক্স রং।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__icon
+msgid "Icon"
+msgstr "আইকন"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_dashboard_widget__icon
+msgid "FontAwesome icon class."
+msgstr "ফন্টঅসাম আইকন ক্লাস।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__width
+msgid "Widget Width"
+msgstr "উইজেটের প্রস্থ"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__width
+msgid "Small (1/4)"
+msgstr "ছোট (১/৪)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__width
+msgid "Medium (1/2)"
+msgstr "মাঝারি (১/২)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__width
+msgid "Large (3/4)"
+msgstr "বড় (৩/৪)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__width
+msgid "Full Width"
+msgstr "পূর্ণ প্রস্থ"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__is_em_filterable
+msgid "EM-Filterable"
+msgstr "ইএম-ফিল্টারযোগ্য"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_dashboard_widget__is_em_filterable
+msgid "Whether this widget responds to the Engagement Model filter."
+msgstr "এই উইজেটটি এনগেজমেন্ট মডেল ফিল্টারে সাড়া দিবে কিনা।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__refresh_interval_override
+msgid "Refresh Override"
+msgstr "রিফ্রেশ ওভাররাইড"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__refresh_interval_override
+msgid "Dashboard Default"
+msgstr "ড্যাশবোর্ড পূর্বনির্ধারিত"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__refresh_interval_override
+msgid "Real-time"
+msgstr "রিয়েল-টাইম"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__refresh_interval_override
+msgid "Every 5 Minutes"
+msgstr "প্রতি ৫ মিনিট"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_dashboard_widget__refresh_interval_override
+msgid "Hourly"
+msgstr "প্রতি ঘণ্টা"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__cached_value
+msgid "Cached Value"
+msgstr "ক্যাশে মান"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__cached_value_display
+msgid "Display Value"
+msgstr "প্রদর্শন মান"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__cached_data_json
+msgid "Cached Data (JSON)"
+msgstr "ক্যাশে তথ্য (জেসন)"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__last_computed
+msgid "Last Computed"
+msgstr "সর্বশেষ গণনা"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__is_stale
+msgid "Is Stale"
+msgstr "অকার্যকর"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__drill_down_model
+msgid "Drill-Down Model"
+msgstr "বিস্তারিত বিশ্লেষণ মডেল"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_dashboard_widget__drill_down_model
+msgid "Model to open when user clicks the KPI. Defaults to query_model."
+msgstr "ব্যবহারকারী কেপিআই-তে ক্লিক করলে যে মডেল খুলবে। পূর্বনির্ধারিত হলো query_model।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__drill_down_domain
+msgid "Drill-Down Domain"
+msgstr "বিস্তারিত বিশ্লেষণ ডোমেইন"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_dashboard_widget__drill_down_domain
+msgid "Domain for the drill-down list view."
+msgstr "বিস্তারিত বিশ্লেষণ তালিকা দৃশ্যের জন্য ডোমেইন।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_dashboard_widget__drill_down_action
+msgid "Drill-Down Action XML ID"
+msgstr "বিস্তারিত বিশ্লেষণ অ্যাকশন এক্সএমএল আইডি"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_dashboard_widget__drill_down_action
+msgid "Custom window action for drill-down (XML ID)."
+msgstr "বিস্তারিত বিশ্লেষণের জন্য কাস্টম উইন্ডো অ্যাকশন (এক্সএমএল আইডি)।"
+
+#═════════════════════════════════════════════════════════════════════════════
+# usl.bi.grafana.config — field labels, help texts
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_grafana_config__name
+msgid "Name"
+msgstr "নাম"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_grafana_config__active
+msgid "Active"
+msgstr "সক্রিয়"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_grafana_config__company_id
+msgid "Company"
+msgstr "প্রতিষ্ঠান"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_grafana_config__base_url
+msgid "Grafana Base URL"
+msgstr "গ্রাফানা বেস ইউআরএল"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_grafana_config__base_url
+msgid "e.g., https://grafana.unisoft.local"
+msgstr "যেমন, https://grafana.unisoft.local"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_grafana_config__embed_url
+msgid "Dashboard Embed URL"
+msgstr "ড্যাশবোর্ড এম্বেড ইউআরএল"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_grafana_config__embed_url
+msgid "Full iframe embed URL for the Grafana dashboard."
+msgstr "গ্রাফানা ড্যাশবোর্ডের জন্য পূর্ণ আইফ্রেম এম্বেড ইউআরএল।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_grafana_config__keycloak_client_id
+msgid "Keycloak Client ID"
+msgstr "কী-ক্লোক ক্লায়েন্ট আইডি"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_grafana_config__keycloak_client_id
+msgid "Keycloak OIDC client ID for SSO authentication to Grafana."
+msgstr "গ্রাফানায় এসএসও প্রমাণীকরণের জন্য কী-ক্লোক ওআইডিসি ক্লায়েন্ট আইডি।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_grafana_config__keycloak_realm
+msgid "Keycloak Realm"
+msgstr "কী-ক্লোক রিয়েলম"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_grafana_config__is_sso_enabled
+msgid "SSO Enabled"
+msgstr "এসএসও সক্রিয়"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_grafana_config__refresh_interval
+msgid "Auto-Refresh (seconds)"
+msgstr "স্বয়ংক্রিয়-রিফ্রেশ (সেকেন্ড)"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_grafana_config__refresh_interval
+msgid "iframe auto-refresh interval. 300s = 5 minutes per Prometheus pull cadence."
+msgstr "আইফ্রেম স্বয়ংক্রিয়-রিফ্রেশ বিরতি। ৩০০ সেকেন্ড = প্রতি প্রমিথিউস পুল ক্যাডেন্সে ৫ মিনিট।"
+
+#═════════════════════════════════════════════════════════════════════════════
+# usl.bi.scheduled.report — field labels, help texts, selections
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__name
+msgid "Schedule Name"
+msgstr "সময়সূচীর নাম"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__active
+msgid "Active"
+msgstr "সক্রিয়"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__company_id
+msgid "Company"
+msgstr "প্রতিষ্ঠান"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__dashboard_id
+msgid "Source Dashboard"
+msgstr "উৎস ড্যাশবোর্ড"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__custom_report_id
+msgid "Source Custom Report"
+msgstr "উৎস কাস্টম প্রতিবেদন"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__grafana_url
+msgid "Grafana Panel URL"
+msgstr "গ্রাফানা প্যানেল ইউআরএল"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_scheduled_report__grafana_url
+msgid "If set, export a Grafana panel screenshot/link instead."
+msgstr "সেট করা থাকলে, পরিবর্তে গ্রাফানা প্যানেলের স্ক্রিনশট/লিংক রপ্তানি করবে।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__interval_type
+msgid "Frequency"
+msgstr "কম্পাঙ্ক"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__interval_type
+msgid "Daily"
+msgstr "প্রতিদিন"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__interval_type
+msgid "Weekly"
+msgstr "সাপ্তাহিক"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__interval_type
+msgid "Monthly"
+msgstr "মাসিক"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__interval_type
+msgid "Quarterly"
+msgstr "ত্রৈমাসিক"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__day_of_week
+msgid "Day of Week"
+msgstr "সপ্তাহের বার"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__day_of_week
+msgid "Monday"
+msgstr "সোমবার"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__day_of_week
+msgid "Tuesday"
+msgstr "মঙ্গলবার"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__day_of_week
+msgid "Wednesday"
+msgstr "বুধবার"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__day_of_week
+msgid "Thursday"
+msgstr "বৃহস্পতিবার"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__day_of_week
+msgid "Friday"
+msgstr "শুক্রবার"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__day_of_week
+msgid "Saturday"
+msgstr "শনিবার"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__day_of_week
+msgid "Sunday"
+msgstr "রবিবার"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__day_of_month
+msgid "Day of Month"
+msgstr "মাসের তারিখ"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__hour
+msgid "Hour (0-23)"
+msgstr "ঘণ্টা (০-২৩)"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__recipient_ids
+msgid "Recipients"
+msgstr "প্রাপকবৃন্দ"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__recipient_group_ids
+msgid "Recipient Groups"
+msgstr "প্রাপক গ্রুপসমূহ"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_scheduled_report__recipient_group_ids
+msgid "All users in these groups will receive the report."
+msgstr "এই গ্রুপসমূহের সকল ব্যবহারকারী প্রতিবেদন গ্রহণ করবেন।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__extra_emails
+msgid "Additional Emails"
+msgstr "অতিরিক্ত ইমেইল"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_scheduled_report__extra_emails
+msgid "Comma-separated list of additional email addresses."
+msgstr "অতিরিক্ত ইমেইল ঠিকানার কমা দ্বারা পৃথককৃত তালিকা।"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__export_format
+msgid "Format"
+msgstr "ফরম্যাট"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__export_format
+msgid "PDF"
+msgstr "পিডিএফ"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__export_format
+msgid "Excel (xlsx)"
+msgstr "এক্সেল (xlsx)"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__export_format
+msgid "CSV"
+msgstr "সিএসভি"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__email_subject
+msgid "Email Subject"
+msgstr "ইমেইলের বিষয়"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__email_body
+msgid "Email Body"
+msgstr "ইমেইলের মূল অংশ"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__state
+msgid "Status"
+msgstr "অবস্থা"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__state
+msgid "Paused"
+msgstr "স্থগিত"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__state
+msgid "Error"
+msgstr "ত্রুটি"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__last_run
+msgid "Last Run"
+msgstr "সর্বশেষ সম্পাদন"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__next_run
+msgid "Next Run"
+msgstr "পরবর্তী সম্পাদন"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__last_run_status
+msgid "Last Run Status"
+msgstr "সর্বশেষ সম্পাদনের অবস্থা"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_scheduled_report__last_run_status
+msgid "Success"
+msgstr "সফল"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_scheduled_report__last_run_message
+msgid "Last Run Message"
+msgstr "সর্বশেষ সম্পাদনের বার্তা"
+
+#═════════════════════════════════════════════════════════════════════════════
+# usl.bi.export.wizard — field labels
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_export_wizard__dashboard_id
+msgid "Dashboard"
+msgstr "ড্যাশবোর্ড"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_export_wizard__custom_report_id
+msgid "Custom Report"
+msgstr "কাস্টম প্রতিবেদন"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_export_wizard__export_format
+msgid "Export Format"
+msgstr "রপ্তানি ফরম্যাট"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_export_wizard__include_charts
+msgid "Include Charts"
+msgstr "চার্ট অন্তর্ভুক্ত করুন"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_export_wizard__filename
+msgid "Filename"
+msgstr "ফাইলের নাম"
+
+#═════════════════════════════════════════════════════════════════════════════
+# usl.bi.report.builder.wizard — field labels, help texts, selections
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_report_builder_wizard__name
+msgid "Report Name"
+msgstr "প্রতিবেদনের নাম"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_report_builder_wizard__query_model
+msgid "Base Model"
+msgstr "ভিত্তি মডেল"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_report_builder_wizard__field_ids_json
+msgid "Selected Fields"
+msgstr "নির্বাচিত ক্ষেত্রসমূহ"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_report_builder_wizard__field_ids_json
+msgid "JSON list of field names. Example: ['name','amount_total','state']"
+msgstr "ক্ষেত্রের নামের জেসন তালিকা। উদাহরণ: ['name','amount_total','state']"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_report_builder_wizard__filter_domain_json
+msgid "Filters"
+msgstr "ফিল্টারসমূহ"
+
+#. module: usl_bi
+#: model:ir.model.fields,help:usl_bi.field_usl_bi_report_builder_wizard__filter_domain_json
+msgid "JSON domain string. Example: [['state','=','done']]"
+msgstr "জেসন ডোমেইন স্ট্রিং। উদাহরণ: [['state','=','done']]"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_report_builder_wizard__group_by_json
+msgid "Group By"
+msgstr "গ্রুপ বাই"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_report_builder_wizard__chart_type
+msgid "View"
+msgstr "দৃশ্য"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_report_builder_wizard__chart_type
+msgid "Table"
+msgstr "সারণী"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_report_builder_wizard__chart_type
+msgid "Bar Chart"
+msgstr "বার চার্ট"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_report_builder_wizard__chart_type
+msgid "Line Chart"
+msgstr "লাইন চার্ট"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_report_builder_wizard__chart_type
+msgid "Pie Chart"
+msgstr "পাই চার্ট"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_report_builder_wizard__sort_by
+msgid "Sort By"
+msgstr "সাজানোর ভিত্তি"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_report_builder_wizard__sort_order
+msgid "Sort Order"
+msgstr "সাজানোর ক্রম"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_report_builder_wizard__sort_order
+msgid "Ascending"
+msgstr "ঊর্ধ্বক্রম"
+
+#. module: usl_bi
+#: model:ir.model.fields.selection,name:usl_bi.field_usl_bi_report_builder_wizard__sort_order
+msgid "Descending"
+msgstr "অধঃক্রম"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_report_builder_wizard__description
+msgid "Description"
+msgstr "বিবরণ"
+
+#. module: usl_bi
+#: model:ir.model.fields,field_description:usl_bi.field_usl_bi_report_builder_wizard__is_shared
+msgid "Share with Others"
+msgstr "অন্যদের সাথে শেয়ার করুন"
+
+#═════════════════════════════════════════════════════════════════════════════
+# SQL Constraint messages
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.model.constraint,message:usl_bi.constraint_usl_bi_custom_report_unique_report_name_per_user
+msgid "You already have a custom report with this name."
+msgstr "আপনার ইতোমধ্যে এই নামে একটি কাস্টম প্রতিবেদন রয়েছে।"
+
+#. module: usl_bi
+#: model:ir.model.constraint,message:usl_bi.constraint_usl_bi_dashboard_unique_dashboard_type_per_company
+msgid "A dashboard of this type already exists for this company."
+msgstr "এই প্রতিষ্ঠানের জন্য ইতোমধ্যে এই ধরনের একটি ড্যাশবোর্ড রয়েছে।"
+
+#. module: usl_bi
+#: model:ir.model.constraint,message:usl_bi.constraint_usl_bi_dashboard_widget_unique_widget_title_per_dashboard
+msgid "A widget with this title already exists on this dashboard."
+msgstr "এই শিরোনামের একটি উইজেট ইতোমধ্যে এই ড্যাশবোর্ডে রয়েছে।"
+
+#. module: usl_bi
+#: model:ir.model.constraint,message:usl_bi.constraint_usl_bi_grafana_config_unique_grafana_config_per_company
+msgid "Only one Grafana configuration per company is allowed."
+msgstr "প্রতি প্রতিষ্ঠানে কেবল একটি গ্রাফানা কনফিগারেশন অনুমোদিত।"
+
+#. module: usl_bi
+#: model:ir.model.constraint,message:usl_bi.constraint_usl_bi_scheduled_report_unique_schedule_name_per_company
+msgid "A scheduled report with this name already exists."
+msgstr "এই নামে একটি নির্ধারিত প্রতিবেদন ইতোমধ্যে রয়েছে।"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Python code _() calls — bi_custom_report.py
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: code:addons/usl_bi/models/bi_custom_report.py:0
+#, python-format
+msgid "Model '%s' is not available."
+msgstr "মডেল '%s' উপলব্ধ নয়।"
+
+#. module: usl_bi
+#: code:addons/usl_bi/models/bi_custom_report.py:0
+msgid "Export Report"
+msgstr "প্রতিবেদন রপ্তানি করুন"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Python code _() calls — bi_dashboard.py
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: code:addons/usl_bi/models/bi_dashboard.py:0
+msgid "Export Dashboard"
+msgstr "ড্যাশবোর্ড রপ্তানি করুন"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Python code _() calls — bi_dashboard_widget.py
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: code:addons/usl_bi/models/bi_dashboard_widget.py:0
+#, python-format
+msgid "%(title)s — Details"
+msgstr "%(title)s — বিস্তারিত"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Python code _() calls — bi_grafana_config.py
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: code:addons/usl_bi/models/bi_grafana_config.py:0
+msgid "Base URL must start with http:// or https://"
+msgstr "বেস ইউআরএল অবশ্যই http:// অথবা https:// দিয়ে শুরু হতে হবে"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Python code _() calls — bi_scheduled_report.py
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: code:addons/usl_bi/models/bi_scheduled_report.py:0
+msgid "Report Sent"
+msgstr "প্রতিবেদন প্রেরিত হয়েছে"
+
+#. module: usl_bi
+#: code:addons/usl_bi/models/bi_scheduled_report.py:0
+#, python-format
+msgid "Report '%(name)s' has been sent to %(count)d recipients."
+msgstr "'%(name)s' প্রতিবেদনটি %(count)d জন প্রাপকের কাছে প্রেরণ করা হয়েছে।"
+
+#. module: usl_bi
+#: code:addons/usl_bi/models/bi_scheduled_report.py:0
+msgid "No recipients configured."
+msgstr "কোনো প্রাপক কনফিগার করা হয়নি।"
+
+#. module: usl_bi
+#: code:addons/usl_bi/models/bi_scheduled_report.py:0
+#, python-format
+msgid "Please find attached the scheduled report: %(name)s."
+msgstr "অনুগ্রহ করে সংযুক্ত নির্ধারিত প্রতিবেদনটি দেখুন: %(name)s।"
+
+#. module: usl_bi
+#: code:addons/usl_bi/models/bi_scheduled_report.py:0
+#, python-format
+msgid "Sent to %(count)d recipients"
+msgstr "%(count)d জন প্রাপকের কাছে প্রেরিত হয়েছে"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Python code _() calls — bi_export_wizard.py
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: code:addons/usl_bi/wizard/bi_export_wizard.py:0
+msgid "No data to export."
+msgstr "রপ্তানি করার মতো কোনো তথ্য নেই।"
+
+#. module: usl_bi
+#: code:addons/usl_bi/wizard/bi_export_wizard.py:0
+msgid "openpyxl is not installed. Please install it to export Excel files."
+msgstr "openpyxl ইনস্টল করা নেই। এক্সেল ফাইল রপ্তানি করতে অনুগ্রহ করে এটি ইনস্টল করুন।"
+
+#. module: usl_bi
+#: code:addons/usl_bi/wizard/bi_export_wizard.py:0
+msgid "PDF generation produced no content."
+msgstr "পিডিএফ তৈরিতে কোনো কন্টেন্ট উৎপন্ন হয়নি।"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Python code _() calls — bi_report_builder_wizard.py
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: code:addons/usl_bi/wizard/bi_report_builder_wizard.py:0
+#, python-format
+msgid "Preview: %(name)s"
+msgstr "প্রাকদর্শন: %(name)s"
+
+#. module: usl_bi
+#: code:addons/usl_bi/wizard/bi_report_builder_wizard.py:0
+msgid "Report Saved"
+msgstr "প্রতিবেদন সংরক্ষিত হয়েছে"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Views — bi_custom_report_views.xml
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_custom_report_form
+msgid "Custom Report"
+msgstr "কাস্টম প্রতিবেদন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_custom_report_form
+msgid "Run Report"
+msgstr "প্রতিবেদন চালান"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_custom_report_form
+msgid "Export"
+msgstr "রপ্তানি"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_custom_report_form
+msgid "Configuration"
+msgstr "কনফিগারেশন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_custom_report_form
+msgid "Source"
+msgstr "উৎস"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_custom_report_form
+msgid "Options"
+msgstr "বিকল্পসমূহ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_custom_report_form
+msgid "Description"
+msgstr "বিবরণ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_custom_report_form
+msgid "Info"
+msgstr "তথ্য"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_custom_report_list
+msgid "Custom Reports"
+msgstr "কাস্টম প্রতিবেদনসমূহ"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Views — bi_dashboard_views.xml
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_form
+msgid "BI Dashboard"
+msgstr "বিআই ড্যাশবোর্ড"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_form
+msgid "Refresh"
+msgstr "রিফ্রেশ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_form
+msgid "Export"
+msgstr "রপ্তানি"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_form
+msgid "Active"
+msgstr "সক্রিয়"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_form
+msgid "Dashboard"
+msgstr "ড্যাশবোর্ড"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_form
+msgid "Configuration"
+msgstr "কনফিগারেশন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_form
+msgid "Options"
+msgstr "বিকল্পসমূহ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_form
+msgid "Description"
+msgstr "বিবরণ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_form
+msgid "Widgets"
+msgstr "উইজেটসমূহ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_form
+msgid "Dashboard Widgets"
+msgstr "ড্যাশবোর্ড উইজেটসমূহ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_form
+msgid "Company"
+msgstr "প্রতিষ্ঠান"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_list
+msgid "BI Dashboards"
+msgstr "বিআই ড্যাশবোর্ডসমূহ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_search
+msgid "Search Dashboards"
+msgstr "ড্যাশবোর্ড অনুসন্ধান করুন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_search
+msgid "Type"
+msgstr "ধরন"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Views — bi_dashboard_widget_views.xml
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_widget_form
+msgid "KPI Widget"
+msgstr "কেপিআই উইজেট"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_widget_form
+msgid "Refresh Data"
+msgstr "তথ্য রিফ্রেশ করুন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_widget_form
+msgid "Drill Down"
+msgstr "বিস্তারিত দেখুন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_widget_form
+msgid "Configuration"
+msgstr "কনফিগারেশন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_widget_form
+msgid "Identity"
+msgstr "পরিচিতি"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_widget_form
+msgid "Display"
+msgstr "প্রদর্শন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_widget_form
+msgid "Data Source"
+msgstr "তথ্যের উৎস"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_widget_form
+msgid "Aggregation"
+msgstr "সমষ্টিকরণ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_widget_form
+msgid "Refresh"
+msgstr "রিফ্রেশ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_widget_form
+msgid "Drill-Down"
+msgstr "বিস্তারিত বিশ্লেষণ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_widget_form
+msgid "Cache"
+msgstr "ক্যাশে"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_dashboard_widget_list
+msgid "KPI Widgets"
+msgstr "কেপিআই উইজেটসমূহ"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Views — bi_grafana_config_views.xml
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_grafana_config_form
+msgid "Grafana Configuration"
+msgstr "গ্রাফানা কনফিগারেশন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_grafana_config_form
+msgid "Active"
+msgstr "সক্রিয়"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_grafana_config_form
+msgid "Connection"
+msgstr "সংযোগ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_grafana_config_form
+msgid "Keycloak SSO"
+msgstr "কী-ক্লোক এসএসও"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_grafana_config_list
+msgid "Grafana Configurations"
+msgstr "গ্রাফানা কনফিগারেশনসমূহ"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Views — bi_scheduled_report_views.xml
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_scheduled_report_form
+msgid "Scheduled Report"
+msgstr "নির্ধারিত প্রতিবেদন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_scheduled_report_form
+msgid "Send Now"
+msgstr "এখনই প্রেরণ করুন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_scheduled_report_form
+msgid "Pause"
+msgstr "স্থগিত করুন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_scheduled_report_form
+msgid "Resume"
+msgstr "পুনরায় চালু করুন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_scheduled_report_form
+msgid "Schedule"
+msgstr "সময়সূচী"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_scheduled_report_form
+msgid "Source"
+msgstr "উৎস"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_scheduled_report_form
+msgid "Timing"
+msgstr "সময় নির্ধারণ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_scheduled_report_form
+msgid "Recipients"
+msgstr "প্রাপকবৃন্দ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_scheduled_report_form
+msgid "Format &amp; Content"
+msgstr "ফরম্যাট ও বিষয়বস্তু"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_scheduled_report_form
+msgid "Email Body"
+msgstr "ইমেইলের মূল অংশ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_scheduled_report_form
+msgid "Status"
+msgstr "অবস্থা"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_usl_bi_scheduled_report_list
+msgid "Scheduled Reports"
+msgstr "নির্ধারিত প্রতিবেদনসমূহ"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Actions and Menus — bi_menus.xml
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.actions.act_window,name:usl_bi.action_usl_bi_dashboard
+msgid "BI Dashboards"
+msgstr "বিআই ড্যাশবোর্ডসমূহ"
+
+#. module: usl_bi
+#: model:ir.actions.act_window,name:usl_bi.action_usl_bi_dashboard_widget
+msgid "KPI Widgets"
+msgstr "কেপিআই উইজেটসমূহ"
+
+#. module: usl_bi
+#: model:ir.actions.act_window,name:usl_bi.action_usl_bi_custom_report
+msgid "Custom Reports"
+msgstr "কাস্টম প্রতিবেদনসমূহ"
+
+#. module: usl_bi
+#: model:ir.actions.act_window,name:usl_bi.action_usl_bi_scheduled_report
+msgid "Scheduled Reports"
+msgstr "নির্ধারিত প্রতিবেদনসমূহ"
+
+#. module: usl_bi
+#: model:ir.actions.act_window,name:usl_bi.action_usl_bi_grafana_config
+msgid "Grafana Configuration"
+msgstr "গ্রাফানা কনফিগারেশন"
+
+#. module: usl_bi
+#: model:ir.actions.act_window,name:usl_bi.action_usl_bi_report_builder_wizard
+msgid "Build Custom Report"
+msgstr "কাস্টম প্রতিবেদন তৈরি করুন"
+
+#. module: usl_bi
+#: model:ir.ui.menu,name:usl_bi.menu_usl_bi_root
+msgid "Business Intelligence"
+msgstr "ব্যবসায়িক বুদ্ধিমত্তা"
+
+#. module: usl_bi
+#: model:ir.ui.menu,name:usl_bi.menu_usl_bi_dashboards
+msgid "Dashboards"
+msgstr "ড্যাশবোর্ডসমূহ"
+
+#. module: usl_bi
+#: model:ir.ui.menu,name:usl_bi.menu_usl_bi_custom_reports
+msgid "Custom Reports"
+msgstr "কাস্টম প্রতিবেদনসমূহ"
+
+#. module: usl_bi
+#: model:ir.ui.menu,name:usl_bi.menu_usl_bi_report_builder
+msgid "Build Report"
+msgstr "প্রতিবেদন তৈরি করুন"
+
+#. module: usl_bi
+#: model:ir.ui.menu,name:usl_bi.menu_usl_bi_scheduled_reports
+msgid "Scheduled Reports"
+msgstr "নির্ধারিত প্রতিবেদনসমূহ"
+
+#. module: usl_bi
+#: model:ir.ui.menu,name:usl_bi.menu_usl_bi_configuration
+msgid "Configuration"
+msgstr "কনফিগারেশন"
+
+#. module: usl_bi
+#: model:ir.ui.menu,name:usl_bi.menu_usl_bi_grafana_config
+msgid "Grafana"
+msgstr "গ্রাফানা"
+
+#. module: usl_bi
+#: model:ir.ui.menu,name:usl_bi.menu_usl_bi_widgets
+msgid "KPI Widgets"
+msgstr "কেপিআই উইজেটসমূহ"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Views — bi_export_wizard_views.xml
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_bi_export_wizard_form
+msgid "Export"
+msgstr "রপ্তানি"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_bi_export_wizard_form
+msgid "Export Data"
+msgstr "তথ্য রপ্তানি করুন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_bi_export_wizard_form
+msgid "Cancel"
+msgstr "বাতিল"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Views — bi_report_builder_wizard_views.xml
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_bi_report_builder_wizard_form
+msgid "Build Custom Report"
+msgstr "কাস্টম প্রতিবেদন তৈরি করুন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_bi_report_builder_wizard_form
+msgid "Self-Service Report Builder"
+msgstr "স্ব-সেবা প্রতিবেদন নির্মাতা"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_bi_report_builder_wizard_form
+msgid "Report"
+msgstr "প্রতিবেদন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_bi_report_builder_wizard_form
+msgid "Options"
+msgstr "বিকল্পসমূহ"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_bi_report_builder_wizard_form
+msgid "Configuration (JSON)"
+msgstr "কনফিগারেশন (জেসন)"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_bi_report_builder_wizard_form
+msgid "Preview"
+msgstr "প্রাকদর্শন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_bi_report_builder_wizard_form
+msgid "Save Report"
+msgstr "প্রতিবেদন সংরক্ষণ করুন"
+
+#. module: usl_bi
+#: model:ir.ui.view,arch_db:usl_bi.view_bi_report_builder_wizard_form
+msgid "Cancel"
+msgstr "বাতিল"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Security — groups.xml (category and group names, comments)
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.module.category,name:usl_bi.module_category_usl_bi
+msgid "UniSoft — Business Intelligence"
+msgstr "ইউনিসফট — ব্যবসায়িক বুদ্ধিমত্তা"
+
+#. module: usl_bi
+#: model:ir.module.category,description:usl_bi.module_category_usl_bi
+msgid "BI dashboards, reports, and analytics"
+msgstr "বিআই ড্যাশবোর্ড, প্রতিবেদন ও বিশ্লেষণ"
+
+#. module: usl_bi
+#: model:res.groups,name:usl_bi.group_usl_bi_viewer
+msgid "BI Viewer"
+msgstr "বিআই প্রদর্শক"
+
+#. module: usl_bi
+#: model:res.groups,comment:usl_bi.group_usl_bi_viewer
+msgid "Can view assigned BI dashboards and reports."
+msgstr "নির্ধারিত বিআই ড্যাশবোর্ড ও প্রতিবেদন দেখতে পারবেন।"
+
+#. module: usl_bi
+#: model:res.groups,name:usl_bi.group_usl_bi_analyst
+msgid "BI Analyst"
+msgstr "বিআই বিশ্লেষক"
+
+#. module: usl_bi
+#: model:res.groups,comment:usl_bi.group_usl_bi_analyst
+msgid "Can create custom reports, export data, and configure dashboards."
+msgstr "কাস্টম প্রতিবেদন তৈরি, তথ্য রপ্তানি ও ড্যাশবোর্ড কনফিগার করতে পারবেন।"
+
+#. module: usl_bi
+#: model:res.groups,name:usl_bi.group_usl_bi_admin
+msgid "BI Administrator"
+msgstr "বিআই প্রশাসক"
+
+#. module: usl_bi
+#: model:res.groups,comment:usl_bi.group_usl_bi_admin
+msgid "Full BI access: manage dashboards, scheduled reports, Grafana config, and system settings."
+msgstr "পূর্ণ বিআই প্রবেশাধিকার: ড্যাশবোর্ড, নির্ধারিত প্রতিবেদন, গ্রাফানা কনফিগারেশন ও সিস্টেম সেটিংস পরিচালনা।"
+
+#. module: usl_bi
+#: model:res.groups,name:usl_bi.group_usl_bi_executive
+msgid "BI — Executive Dashboard"
+msgstr "বিআই — নির্বাহী ড্যাশবোর্ড"
+
+#. module: usl_bi
+#: model:res.groups,name:usl_bi.group_usl_bi_financial
+msgid "BI — Financial Dashboard"
+msgstr "বিআই — আর্থিক ড্যাশবোর্ড"
+
+#═════════════════════════════════════════════════════════════════════════════
+# Scheduled actions (ir.cron) names
+#═════════════════════════════════════════════════════════════════════════════
+
+#. module: usl_bi
+#: model:ir.cron,name:usl_bi.cron_usl_bi_dispatch_reports
+msgid "BI: Dispatch Scheduled Reports"
+msgstr "বিআই: নির্ধারিত প্রতিবেদন প্রেরণ"
+
+#. module: usl_bi
+#: model:ir.cron,name:usl_bi.cron_usl_bi_data_freshness_check
+msgid "BI: Data Freshness Check (hourly)"
+msgstr "বিআই: তথ্য সতেজতা পরীক্ষা (প্রতি ঘণ্টা)"
+
+#. module: usl_bi
+#: model:ir.cron,name:usl_bi.cron_usl_bi_oss_data_pull
+msgid "BI: OSS Data Pull (hourly — DevLake, Kill Bill, Kiwi TCMS)"
+msgstr "বিআই: ওএসএস তথ্য সংগ্রহ (প্রতি ঘণ্টা — ডেভলেক, কিল বিল, কিউই টিসিএমএস)"

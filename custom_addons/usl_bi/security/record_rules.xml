@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Multi-company strategy for the BI module
+        =========================================
+        Goal:
+          * ONE shared set of role dashboards (Executive, Financial, …)
+            with ``company_id = False`` — every company's users open the
+            SAME dashboard record, so the menu shows each dashboard once.
+          * The DATA inside the widgets is scoped per viewer by Python
+            (``usl.bi.dashboard.widget._get_company_scope_domain``):
+            a user sees exactly the companies in their ``company_ids``.
+          * BI Administrators additionally bypass these record rules in
+            Python (``_check_access`` / ``_search`` overrides — the old
+            ``_apply_ir_rules`` hook was removed in Odoo 18+) so they can
+            read every record of every company without AccessError.
+          * Analysts, Users and Viewers see shared dashboards (company_id
+            empty) plus their own company's records, AND (for dashboards)
+            only those explicitly assigned via
+            ``res.users.bi_dashboard_ids``.
+
+        The ``| ('company_id', '=', False)`` term is the standard Odoo
+        "shared record" convention: an empty company means visible from
+        every company, exactly like shared products, shared partners, …
+    -->
+
+    <record id="rule_usl_bi_dashboard_company" model="ir.rule">
+        <field name="name">BI Dashboard: Company-scoped</field>
+        <field name="model_id" ref="model_usl_bi_dashboard"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(6, 0, [])]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+    </record>
+
+    <record id="rule_usl_bi_widget_company" model="ir.rule">
+        <field name="name">BI Widget: Company-scoped</field>
+        <field name="model_id" ref="model_usl_bi_dashboard_widget"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(6, 0, [])]"/>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <record id="rule_usl_bi_custom_report_company" model="ir.rule">
+        <field name="name">BI Custom Report: Company-scoped</field>
+        <field name="model_id" ref="model_usl_bi_custom_report"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(6, 0, [])]"/>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <record id="rule_usl_bi_scheduled_report_company" model="ir.rule">
+        <field name="name">BI Scheduled Report: Company-scoped</field>
+        <field name="model_id" ref="model_usl_bi_scheduled_report"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(6, 0, [])]"/>
+        <field name="perm_read" eval="True"/>
+    </record>
+
+    <!--
+        Per-user dashboard assignment — restricts "User"-level viewers
+        to dashboards explicitly assigned to them.
+
+        READ-ONLY on purpose: ir.rule permission fields default to True,
+        so leaving perm_write/create/unlink unset would also restrict
+        WRITE access for every member of the BI Viewer group — including
+        BI Administrators, who inherit the viewer group and must be able
+        to configure any dashboard (assign users, edit widgets). Write
+        access stays governed purely by ir.model.access: only BI
+        Administrators / system users have write ACLs at all.
+    -->
+    <record id="rule_usl_bi_dashboard_assigned" model="ir.rule">
+        <field name="name">BI Dashboard: assigned users only</field>
+        <field name="model_id" ref="model_usl_bi_dashboard"/>
+        <field name="domain_force">[('user_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_usl_bi_viewer'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!--
+        Widgets are gated by their parent dashboard's assignments, so a
+        direct widget read cannot bypass the dashboard-level filter.
+        Same read-only reasoning as the dashboard rule above.
+    -->
+    <record id="rule_usl_bi_widget_assigned" model="ir.rule">
+        <field name="name">BI Widget: assigned dashboards only</field>
+        <field name="model_id" ref="model_usl_bi_dashboard_widget"/>
+        <field name="domain_force">[('dashboard_id.user_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_usl_bi_viewer'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

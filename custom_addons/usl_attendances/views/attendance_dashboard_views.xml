@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ -->
+    <!-- CLIENT ACTION: HR Attendance Dashboard (all employees)         -->
+    <!-- ============================================================ -->
+    <record id="action_attendance_dashboard" model="ir.actions.client">
+        <field name="name">Attendance Dashboard</field>
+        <field name="tag">usl_attendance_dashboard</field>
+    </record>
+
+    <!-- MENU: HR Dashboard (officers only) -->
+    <menuitem id="menu_attendance_dashboard"
+              name="Attendance Dashboard"
+              action="action_attendance_dashboard"
+              parent="hr_attendance.menu_hr_attendance_root"
+              sequence="1"
+              groups="hr_attendance.group_hr_attendance_officer"/>
+
+    <!-- ============================================================ -->
+    <!-- CLIENT ACTION: My Attendance (employee self-service)           -->
+    <!-- ============================================================ -->
+    <record id="action_my_attendance" model="ir.actions.client">
+        <field name="name">My Attendance</field>
+        <field name="tag">usl_attendance_dashboard</field>
+        <field name="context">{"self_service": true}</field>
+    </record>
+
+    <!-- MENU: My Attendance — top-level so all employees can see it -->
+    <menuitem id="menu_my_attendance"
+              name="My Attendance"
+              action="action_my_attendance"
+              sequence="206"
+              groups="base.group_user"
+              web_icon="hr_attendance,static/description/icon.png"/>
+
+</odoo>

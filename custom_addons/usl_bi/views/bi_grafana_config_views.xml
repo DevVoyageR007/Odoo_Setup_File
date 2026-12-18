@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_usl_bi_grafana_config_form" model="ir.ui.view">
+        <field name="name">usl.bi.grafana.config.form</field>
+        <field name="model">usl.bi.grafana.config</field>
+        <field name="arch" type="xml">
+            <form string="Grafana Configuration">
+                <header>
+                    <field name="active" widget="boolean_toggle" string="Active"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Connection">
+                            <field name="base_url" required="1"/>
+                            <field name="embed_url" widget="url"/>
+                            <field name="refresh_interval"/>
+                        </group>
+                        <group string="Keycloak SSO">
+                            <field name="is_sso_enabled"/>
+                            <field name="keycloak_client_id"/>
+                            <field name="keycloak_realm"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_usl_bi_grafana_config_list" model="ir.ui.view">
+        <field name="name">usl.bi.grafana.config.list</field>
+        <field name="model">usl.bi.grafana.config</field>
+        <field name="arch" type="xml">
+            <list string="Grafana Configurations">
+                <field name="name"/>
+                <field name="base_url"/>
+                <field name="is_sso_enabled" widget="boolean_toggle"/>
+                <field name="refresh_interval"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+</odoo>

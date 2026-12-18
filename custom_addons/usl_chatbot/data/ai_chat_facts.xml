@@ -1,0 +1,624 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="fact_create_an_employee" model="usl_chatbot.fact">
+            <field name="sequence">10</field>
+            <field name="title">Create an employee</field>
+            <field name="keywords_en">employee create new add kormochari jog create an employee</field>
+            <field name="keywords_bn">কর্মচারী তৈরি নতুন যোগ</field>
+            <field name="answer_en">Go to Employees app → New. Fill Name, Department, Job Position, Manager, Work Email; under HR Settings pick the login user if the employee needs system access. Save.</field>
+            <field name="answer_bn">Employees অ্যাপ → New। নাম, ডিপার্টমেন্ট, পদবি, ম্যানেজার, ওয়ার্ক ইমেইল দিন; সিস্টেম অ্যাক্সেস দিতে HR Settings-এ লগইন ইউজার বাছুন। সেভ করুন।</field>
+            <field name="module">M02</field>
+            <field name="menu_path">Employees</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_check_in_/_check_out_(attendan" model="usl_chatbot.fact">
+            <field name="sequence">20</field>
+            <field name="title">Check in / check out (attendance)</field>
+            <field name="keywords_en">check in checkout attendance hajira present check in / check out (attendance)</field>
+            <field name="keywords_bn">চেক ইন চেক আউট হাজিরা</field>
+            <field name="answer_en">Open the Attendance app and press Check In when starting work, Check Out when leaving. The systray icon shows your current status.</field>
+            <field name="answer_bn">Attendance অ্যাপ খুলে কাজ শুরুতে Check In, শেষে Check Out চাপুন। সিস্টেম-ট্রে-র আইকনে বর্তমান অবস্থা দেখা যায়।</field>
+            <field name="module">M02</field>
+            <field name="menu_path">Attendance</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_request_leave" model="usl_chatbot.fact">
+            <field name="sequence">30</field>
+            <field name="title">Request leave</field>
+            <field name="keywords_en">leave request apply chuti annual sick request leave</field>
+            <field name="keywords_bn">ছুটির আবেদন</field>
+            <field name="answer_en">Go to Time Off → New Request. Choose leave type, from/to dates, duration; submit for manager approval. Balance updates after approval.</field>
+            <field name="answer_bn">Time Off → New Request। ছুটির ধরন, শুরু/শেষ তারিখ, দৈর্ঘ্য দিয়ে জমা দিন; অনুমোদনের পর ব্যালান্স আপডেট হয়।</field>
+            <field name="module">M02</field>
+            <field name="menu_path">Time Off</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_view_my_payslip" model="usl_chatbot.fact">
+            <field name="sequence">40</field>
+            <field name="title">View my payslip</field>
+            <field name="keywords_en">payslip salary slip view beton view my payslip</field>
+            <field name="keywords_bn">পেস্লিপ দেখা বেতন</field>
+            <field name="answer_en">Payroll → Payslips (or ask the assistant 'show my payslip'). Only your own payslips are visible; net shows once validated (done).</field>
+            <field name="answer_bn">Payroll → Payslips (বা অ্যাসিস্ট্যান্টকে বলুন 'amar payslip')। শুধু নিজের পেস্লিপ দেখা যায়; done হলে নেট দেখায়।</field>
+            <field name="module">M02</field>
+            <field name="menu_path">Payroll</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_create_a_project" model="usl_chatbot.fact">
+            <field name="sequence">50</field>
+            <field name="title">Create a project</field>
+            <field name="keywords_en">project create new notun proj create a project</field>
+            <field name="keywords_bn">প্রজেক্ট তৈরি</field>
+            <field name="answer_en">Project → New (or the UniERP Projects screen): Name, Project Manager, Use Tasks, planned dates; Migration Type/Playbook for migration projects. Save.</field>
+            <field name="answer_bn">Project → New (বা UniERP Projects স্ক্রিন): নাম, ম্যানেজার, Use Tasks, তারিখ; মাইগ্রেশন হলে Type/Playbook। সেভ করুন।</field>
+            <field name="module">M03</field>
+            <field name="menu_path">Project</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_create_a_task" model="usl_chatbot.fact">
+            <field name="sequence">60</field>
+            <field name="title">Create a task</field>
+            <field name="keywords_en">task create new assign deadline create a task</field>
+            <field name="keywords_bn">টাস্ক তৈরি</field>
+            <field name="answer_en">In a project: Tasks → New — Title, Assignees, Deadline, Stage. Stages (Design → Build → Done) track progress.</field>
+            <field name="answer_bn">প্রজেক্টে Tasks → New — টাইটেল, অ্যাসাইনি, ডেডলাইন, স্টেজ। স্টেজ (Design → Build → Done) অগ্রগতি দেখায়।</field>
+            <field name="module">M03</field>
+            <field name="menu_path">Project</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_move_a_task_stage" model="usl_chatbot.fact">
+            <field name="sequence">70</field>
+            <field name="title">Move a task stage</field>
+            <field name="keywords_en">task stage move drag done progress move a task stage</field>
+            <field name="keywords_bn">টাস্ক স্টেজ বদল</field>
+            <field name="answer_en">Open the task and pick the Stage, or drag the kanban card. Done/Cancelled changes the state; assistant 'remaining' = not done, not cancelled.</field>
+            <field name="answer_bn">টাস্ক খুলে Stage বাছুন বা কানবানে ড্র্যাগ করুন। Done/Cancelled হলে state বদলায়; 'remaining' মানে done/cancelled বাদে বাকি।</field>
+            <field name="module">M03</field>
+            <field name="menu_path">Project</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_create_a_quotation_/_sales_ord" model="usl_chatbot.fact">
+            <field name="sequence">80</field>
+            <field name="title">Create a quotation / sales order</field>
+            <field name="keywords_en">quotation sales order create quote SO bikri create a quotation / sales order</field>
+            <field name="keywords_bn">কোটেশন সেলস অর্ডার তৈরি</field>
+            <field name="answer_en">Sales → Quotations → New. Customer, products, qty/price → Save → Confirm Order makes it a Sales Order.</field>
+            <field name="answer_bn">Sales → Quotations → New। কাস্টমার, প্রোডাক্ট, পরিমাণ/দাম → সেভ → Confirm Order দিলে সেলস অর্ডার হয়।</field>
+            <field name="module">M04</field>
+            <field name="menu_path">Sales</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_create_a_crm_lead" model="usl_chatbot.fact">
+            <field name="sequence">90</field>
+            <field name="title">Create a CRM lead</field>
+            <field name="keywords_en">crm lead create new opportunity pipeline create a crm lead</field>
+            <field name="keywords_bn">সিআরএম লিড তৈরি</field>
+            <field name="answer_en">CRM → New: lead name, customer/email, expected revenue; Convert to Opportunity when qualified. Stages track the pipeline.</field>
+            <field name="answer_bn">CRM → New: লিডের নাম, কাস্টমার/ইমেইল, সম্ভাব্য আয়; যোগ্য হলে Convert to Opportunity।</field>
+            <field name="module">X2</field>
+            <field name="menu_path">CRM</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_create_and_post_an_invoice" model="usl_chatbot.fact">
+            <field name="sequence">100</field>
+            <field name="title">Create and post an invoice</field>
+            <field name="keywords_en">invoice create post customer confirm create and post an invoice</field>
+            <field name="keywords_bn">ইনভয়েস তৈরি পোস্ট</field>
+            <field name="answer_en">Accounting → Customers → Invoices → New. Customer, lines, taxes → Save → Confirm/Post. Posted entries hit the General Ledger; payment updates the status.</field>
+            <field name="answer_bn">Accounting → Customers → Invoices → New। কাস্টমার, লাইন, ট্যাক্স → সেভ → Confirm/Post। পোস্ট হলে GL-এ যায়; পেমেন্টে স্টেটাস বদলায়।</field>
+            <field name="module">M01</field>
+            <field name="menu_path">Accounting</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_where_is_the_general_ledger" model="usl_chatbot.fact">
+            <field name="sequence">110</field>
+            <field name="title">Where is the General Ledger</field>
+            <field name="keywords_en">general ledger gl kothay where menu page where is the general ledger</field>
+            <field name="keywords_bn">জেনারেল লেজার কোথায়</field>
+            <field name="answer_en">Accounting → Accounting → Ledgers → General Ledger (Odoo menu). In the UniERP frontend, use Tell-ME search or the Accounting screens.</field>
+            <field name="answer_bn">Accounting → Accounting → Ledgers → General Ledger মেনুতে; UniERP ফ্রন্টএন্ডে Tell-ME সার্চ বা Accounting স্ক্রিন।</field>
+            <field name="module">M01</field>
+            <field name="menu_path">Accounting › Accounting › Ledgers</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_where_is_the_trial_balance" model="usl_chatbot.fact">
+            <field name="sequence">120</field>
+            <field name="title">Where is the Trial Balance</field>
+            <field name="keywords_en">trial balance kothay where report where is the trial balance</field>
+            <field name="keywords_bn">ট্রায়াল ব্যালান্স কোথায়</field>
+            <field name="answer_en">Accounting → Reporting → Trial Balance (also the M01 trial-balance screen in UniERP).</field>
+            <field name="answer_bn">Accounting → Reporting → Trial Balance (UniERP-এর M01 trial-balance স্ক্রিনেও)।</field>
+            <field name="module">M01</field>
+            <field name="menu_path">Accounting › Reporting</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_create_a_helpdesk_ticket" model="usl_chatbot.fact">
+            <field name="sequence">130</field>
+            <field name="title">Create a helpdesk ticket</field>
+            <field name="keywords_en">helpdesk ticket create new support create a helpdesk ticket</field>
+            <field name="keywords_bn">হেল্পডেস্ক টিকেট তৈরি</field>
+            <field name="answer_en">Helpdesk → Tickets → New: team/service, Subject, Customer, Priority. SLA and stage tracking start automatically.</field>
+            <field name="answer_bn">Helpdesk → Tickets → New: টিম/সার্ভিস, সাবজেক্ট, কাস্টমার, প্রায়োরিটি। SLA ও স্টেজ স্বয়ংক্রিয়।</field>
+            <field name="module">M20</field>
+            <field name="menu_path">Helpdesk</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_write_a_knowledge_article" model="usl_chatbot.fact">
+            <field name="sequence">140</field>
+            <field name="title">Write a knowledge article</field>
+            <field name="keywords_en">knowledge article create kb write write a knowledge article</field>
+            <field name="keywords_bn">নলেজ আর্টিকেল লেখা</field>
+            <field name="answer_en">Knowledge → New Article: title, summary, rich-text body; lifecycle states (draft → published) control visibility.</field>
+            <field name="answer_bn">Knowledge → New Article: টাইটেল, সামারি, বডি; lifecycle (draft → published) দৃশ্যমানতা নিয়ন্ত্রণ করে।</field>
+            <field name="module">M16</field>
+            <field name="menu_path">Knowledge</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_approve_leave_as_manager" model="usl_chatbot.fact">
+            <field name="sequence">150</field>
+            <field name="title">Approve leave as manager</field>
+            <field name="keywords_en">approve leave manager validate refuse approve leave as manager</field>
+            <field name="keywords_bn">ছুটি অনুমোদন</field>
+            <field name="answer_en">Time Off → Management → To Approve (or your Activities). Validate or Refuse; the employee's balance updates automatically.</field>
+            <field name="answer_bn">Time Off → Management → To Approve (বা Activities)। Validate/Refuse করুন; ব্যালান্স আপডেট হয়।</field>
+            <field name="module">M02</field>
+            <field name="menu_path">Time Off</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_record_a_payment" model="usl_chatbot.fact">
+            <field name="sequence">160</field>
+            <field name="title">Record a payment</field>
+            <field name="keywords_en">payment register customer vendor pay record a payment</field>
+            <field name="keywords_bn">পেমেন্ট রেকর্ড</field>
+            <field name="answer_en">Accounting → Customers/Vendors → Payments (or Register Payment on an invoice): partner, amount, journal, date → Confirm.</field>
+            <field name="answer_bn">Accounting → Customers/Vendors → Payments (বা ইনভয়েসে Register Payment): পার্টনার, অঙ্ক, জার্নাল, তারিখ → Confirm।</field>
+            <field name="module">M01</field>
+            <field name="menu_path">Accounting</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m01" model="usl_chatbot.fact">
+            <field name="sequence">170</field>
+            <field name="title">Module M01 Accounting &amp; Finance</field>
+            <field name="keywords_en">accounting finance gl ledger invoice vat mushak trial balance journal m01 accounting &amp; finance module what is where</field>
+            <field name="keywords_bn">হিসাব অ্যাকাউন্ট ইনভয়েস</field>
+            <field name="answer_en">UniERP module M01 Accounting &amp; Finance: GL, journals, invoices, payments and BD statutory (Mushak/VAT/TDS/BEFTN) reporting.</field>
+            <field name="answer_bn">UniERP মডিউল অ্যাকাউন্টিং ফাইন্যান্স: GL, জার্নাল, ইনভয়েস, পেমেন্ট ও BD statutory (Mushak/VAT/TDS/BEFTN) রিপোর্টিং।</field>
+            <field name="module">M01</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m02" model="usl_chatbot.fact">
+            <field name="sequence">180</field>
+            <field name="title">Module M02 Human Resources</field>
+            <field name="keywords_en">hr employee attendance leave payroll hajira chuti beton m02 human resources module what is where</field>
+            <field name="keywords_bn">কর্মচারী হাজিরা ছুটি বেতন</field>
+            <field name="answer_en">UniERP module M02 Human Resources: Employees, attendance, leave and payroll.</field>
+            <field name="answer_bn">UniERP মডিউল এইচআর: কর্মচারী, হাজিরা, ছুটি ও পেরোল।</field>
+            <field name="module">M02</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m03" model="usl_chatbot.fact">
+            <field name="sequence">190</field>
+            <field name="title">Module M03 Projects</field>
+            <field name="keywords_en">project task milestone manage m03 projects module what is where</field>
+            <field name="keywords_bn">প্রজেক্ট কাজ মাইলস্টোন</field>
+            <field name="answer_en">UniERP module M03 Projects: Projects, tasks and milestones; Taskflow stages extend project tasks.</field>
+            <field name="answer_bn">UniERP মডিউল প্রজেক্ট: প্রজেক্ট, টাস্ক, মাইলস্টোন; Taskflow স্টেজ টাস্ক এক্সটেন্ড করে।</field>
+            <field name="module">M03</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m04" model="usl_chatbot.fact">
+            <field name="sequence">200</field>
+            <field name="title">Module M04 Sales</field>
+            <field name="keywords_en">sales order quotation customer bikri m04 sales module what is where</field>
+            <field name="keywords_bn">বিক্রি কোটেশন</field>
+            <field name="answer_en">UniERP module M04 Sales: Quotations, sales orders and customers (CRM-less flow).</field>
+            <field name="answer_bn">UniERP মডিউল সেলস: কোটেশন, সেলস অর্ডার, কাস্টমার।</field>
+            <field name="module">M04</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m05" model="usl_chatbot.fact">
+            <field name="sequence">210</field>
+            <field name="title">Module M05 Inventory &amp; Assets</field>
+            <field name="keywords_en">inventory asset stock location m05 inventory &amp; assets module what is where</field>
+            <field name="keywords_bn">ইনভেন্টরি সম্পদ</field>
+            <field name="answer_en">UniERP module M05 Inventory &amp; Assets: Stock, locations and fixed assets.</field>
+            <field name="answer_bn">UniERP মডিউল ইনভেন্টরি অ্যাসেট: স্টক, লোকেশন ও ফিক্সড অ্যাসেট।</field>
+            <field name="module">M05</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m06" model="usl_chatbot.fact">
+            <field name="sequence">220</field>
+            <field name="title">Module M06 Procurement &amp; Vendors</field>
+            <field name="keywords_en">procurement vendor purchase renewal licence cloud m06 procurement &amp; vendors module what is where</field>
+            <field name="keywords_bn">ক্রয় বিক্রেতা</field>
+            <field name="answer_en">UniERP module M06 Procurement &amp; Vendors: Vendor onboarding, renewals and cloud costs.</field>
+            <field name="answer_bn">UniERP মডিউল প্রোকিউরমেন্ট: ভেন্ডর অনবোর্ডিং, রিনিউয়াল, ক্লাউড কস্ট।</field>
+            <field name="module">M06</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m07" model="usl_chatbot.fact">
+            <field name="sequence">230</field>
+            <field name="title">Module M07 Resources &amp; PSA</field>
+            <field name="keywords_en">psa timesheet utilisation bench billing m07 resources &amp; psa module what is where</field>
+            <field name="keywords_bn">টাইমশিট ইউটিলাইজেশন</field>
+            <field name="answer_en">UniERP module M07 Resources &amp; PSA: Timesheets, utilisation, T&amp;M billing, bench.</field>
+            <field name="answer_bn">UniERP মডিউল রিসোর্স পিএসএ: টাইমশিট, ইউটিলাইজেশন, T&amp;M বিলিং, বেঞ্চ।</field>
+            <field name="module">M07</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m08" model="usl_chatbot.fact">
+            <field name="sequence">240</field>
+            <field name="title">Module M08 BI Dashboards</field>
+            <field name="keywords_en">bi dashboard report analytics insight m08 bi dashboards module what is where</field>
+            <field name="keywords_bn">রিপোর্ট অ্যানালিটিক্স</field>
+            <field name="answer_en">UniERP module M08 BI Dashboards: BI dashboards, custom and scheduled reports.</field>
+            <field name="answer_bn">UniERP মডিউল বিআই ড্যাশবোর্ড: BI ড্যাশবোর্ড, কাস্টম/শিডিউলড রিপোর্ট।</field>
+            <field name="module">M08</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m09" model="usl_chatbot.fact">
+            <field name="sequence">250</field>
+            <field name="title">Module M09 Documents DMS</field>
+            <field name="keywords_en">document dms file directory m09 documents dms module what is where</field>
+            <field name="keywords_bn">ডকুমেন্ট ফাইল</field>
+            <field name="answer_en">UniERP module M09 Documents DMS: Document management: directories, files, tags.</field>
+            <field name="answer_bn">UniERP মডিউল ডকুমেন্ট ডিএমএস: ডকুমেন্ট ম্যানেজমেন্ট: ডিরেক্টরি, ফাইল, ট্যাগ।</field>
+            <field name="module">M09</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m10" model="usl_chatbot.fact">
+            <field name="sequence">260</field>
+            <field name="title">Module M10 Software Dev Department</field>
+            <field name="keywords_en">software dev department career branch engineering m10 software dev department module what is where</field>
+            <field name="keywords_bn">সফটওয়্যার ইঞ্জিনিয়ারিং</field>
+            <field name="answer_en">UniERP module M10 Software Dev Department: Career levels, branches, engineering governance.</field>
+            <field name="answer_bn">UniERP মডিউল সফটওয়্যার বিভাগ: ক্যারিয়ার লেভেল, ব্রাঞ্চ, গভর্নেন্স।</field>
+            <field name="module">M10</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m11" model="usl_chatbot.fact">
+            <field name="sequence">270</field>
+            <field name="title">Module M11 Agile Execution</field>
+            <field name="keywords_en">agile sprint backlog execution m11 agile execution module what is where</field>
+            <field name="keywords_bn">স্প্রিন্ট ব্যাকলগ</field>
+            <field name="answer_en">UniERP module M11 Agile Execution: Sprints and backlog execution.</field>
+            <field name="answer_bn">UniERP মডিউল অ্যাজাইল এক্সিকিউশন: স্প্রিন্ট ও ব্যাকলগ।</field>
+            <field name="module">M11</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m12" model="usl_chatbot.fact">
+            <field name="sequence">280</field>
+            <field name="title">Module M12 QA</field>
+            <field name="keywords_en">qa test case bug quality m12 qa module what is where</field>
+            <field name="keywords_bn">টেস্ট কেস বাগ</field>
+            <field name="answer_en">UniERP module M12 QA: Test cases and bug tracking.</field>
+            <field name="answer_bn">UniERP মডিউল কিউএ: টেস্ট কেস ও বাগ ট্র্যাকিং।</field>
+            <field name="module">M12</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m13" model="usl_chatbot.fact">
+            <field name="sequence">290</field>
+            <field name="title">Module M13 Release</field>
+            <field name="keywords_en">release note deployment version m13 release module what is where</field>
+            <field name="keywords_bn">রিলিজ নোট ডিপ্লয়</field>
+            <field name="answer_en">UniERP module M13 Release: Release management and notes.</field>
+            <field name="answer_bn">UniERP মডিউল রিলিজ: রিলিজ ম্যানেজমেন্ট ও নোট।</field>
+            <field name="module">M13</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m14" model="usl_chatbot.fact">
+            <field name="sequence">300</field>
+            <field name="title">Module M14 Programme</field>
+            <field name="keywords_en">programme initiative portfolio strategic m14 programme module what is where</field>
+            <field name="keywords_bn">প্রোগ্রাম ইনিশিয়েটিভ</field>
+            <field name="answer_en">UniERP module M14 Programme: Programmes and strategic initiatives.</field>
+            <field name="answer_bn">UniERP মডিউল প্রোগ্রাম: প্রোগ্রাম ও স্ট্র্যাটেজিক ইনিশিয়েটিভ।</field>
+            <field name="module">M14</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m15" model="usl_chatbot.fact">
+            <field name="sequence">310</field>
+            <field name="title">Module M15 OKR</field>
+            <field name="keywords_en">okr objective key result checkin m15 okr module what is where</field>
+            <field name="keywords_bn">উদ্দেশ্য ফলাফল</field>
+            <field name="answer_en">UniERP module M15 OKR: Objectives and key results with check-ins.</field>
+            <field name="answer_bn">UniERP মডিউল ওকেআর: উদ্দেশ্য-ফলাফল ও চেক-ইন।</field>
+            <field name="module">M15</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m16" model="usl_chatbot.fact">
+            <field name="sequence">320</field>
+            <field name="title">Module M16 Knowledge</field>
+            <field name="keywords_en">knowledge article kb m16 knowledge module what is where</field>
+            <field name="keywords_bn">নলেজ আর্টিকেল</field>
+            <field name="answer_en">UniERP module M16 Knowledge: Internal knowledge base.</field>
+            <field name="answer_bn">UniERP মডিউল নলেজ: ইন্টারনাল নলেজ বেস।</field>
+            <field name="module">M16</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m17" model="usl_chatbot.fact">
+            <field name="sequence">330</field>
+            <field name="title">Module M17 Migration</field>
+            <field name="keywords_en">migration engagement hypercare cutover lesson m17 migration module what is where</field>
+            <field name="keywords_bn">মাইগ্রেশন হাইপারকেয়ার</field>
+            <field name="answer_en">UniERP module M17 Migration: Migration engagements, cutover windows, lessons.</field>
+            <field name="answer_bn">UniERP মডিউল মাইগ্রেশন: মাইগ্রেশন এনগেজমেন্ট, কাটওভার, লেসন।</field>
+            <field name="module">M17</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m18" model="usl_chatbot.fact">
+            <field name="sequence">340</field>
+            <field name="title">Module M18 Engineering Management</field>
+            <field name="keywords_en">engineering management career deploy m18 engineering management module what is where</field>
+            <field name="keywords_bn">ইঞ্জিনিয়ারিং ব্যবস্থাপনা</field>
+            <field name="answer_en">UniERP module M18 Engineering Management: Engineering management records.</field>
+            <field name="answer_bn">UniERP মডিউল ইঞ্জিনিয়ারিং ম্যানেজমেন্ট: ইঞ্জিনিয়ারিং ম্যানেজমেন্ট রেকর্ড।</field>
+            <field name="module">M18</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m19" model="usl_chatbot.fact">
+            <field name="sequence">350</field>
+            <field name="title">Module M19 Workplace</field>
+            <field name="keywords_en">workplace room booking visitor m19 workplace module what is where</field>
+            <field name="keywords_bn">রুম বুকিং ভিজিটর</field>
+            <field name="answer_en">UniERP module M19 Workplace: Rooms, bookings and visitors.</field>
+            <field name="answer_bn">UniERP মডিউল ওয়ার্কপ্লেস: রুম, বুকিং, ভিজিটর।</field>
+            <field name="module">M19</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m20" model="usl_chatbot.fact">
+            <field name="sequence">360</field>
+            <field name="title">Module M20 Helpdesk</field>
+            <field name="keywords_en">helpdesk ticket support sla m20 helpdesk module what is where</field>
+            <field name="keywords_bn">টিকেট সাপোর্ট</field>
+            <field name="answer_en">UniERP module M20 Helpdesk: Support tickets with SLA tracking.</field>
+            <field name="answer_bn">UniERP মডিউল হেল্পডেস্ক: SLA-সহ সাপোর্ট টিকেট।</field>
+            <field name="module">M20</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m21" model="usl_chatbot.fact">
+            <field name="sequence">370</field>
+            <field name="title">Module M21 Marketing</field>
+            <field name="keywords_en">marketing content calendar score m21 marketing module what is where</field>
+            <field name="keywords_bn">মার্কেটিং কনটেন্ট</field>
+            <field name="answer_en">UniERP module M21 Marketing: Content calendar and marketing scores.</field>
+            <field name="answer_bn">UniERP মডিউল মার্কেটিং: কনটেন্ট ক্যালেন্ডার ও স্কোর।</field>
+            <field name="module">M21</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_m22" model="usl_chatbot.fact">
+            <field name="sequence">380</field>
+            <field name="title">Module M22 Corporate</field>
+            <field name="keywords_en">corporate compliance rjsc licence insurance m22 corporate module what is where</field>
+            <field name="keywords_bn">কর্পোরেট কমপ্লায়েন্স</field>
+            <field name="answer_en">UniERP module M22 Corporate: Corporate registry: RJSC, licences, insurance.</field>
+            <field name="answer_bn">UniERP মডিউল কর্পোরেট: কর্পোরেট রেজিস্ট্রি: RJSC, লাইসেন্স, ইন্স্যুরেন্স।</field>
+            <field name="module">M22</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_x2" model="usl_chatbot.fact">
+            <field name="sequence">390</field>
+            <field name="title">Module X2 CRM &amp; Marketing</field>
+            <field name="keywords_en">crm pipeline opportunity lead x2 crm &amp; marketing module what is where</field>
+            <field name="keywords_bn">পাইপলাইন লিড</field>
+            <field name="answer_en">UniERP module X2 CRM &amp; Marketing: Leads and opportunities pipeline.</field>
+            <field name="answer_bn">UniERP মডিউল সিআরএম: লিড/অপরচুনিটি পাইপলাইন।</field>
+            <field name="module">X2</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_x3" model="usl_chatbot.fact">
+            <field name="sequence">400</field>
+            <field name="title">Module X3 Agile Delivery</field>
+            <field name="keywords_en">agile delivery sprint x3 agile delivery module what is where</field>
+            <field name="keywords_bn">অ্যাজাইল ডেলিভারি</field>
+            <field name="answer_en">UniERP module X3 Agile Delivery: Agile delivery tracking.</field>
+            <field name="answer_bn">UniERP মডিউল অ্যাজাইল ডেলিভারি: অ্যাজাইল ডেলিভারি ট্র্যাকিং।</field>
+            <field name="module">X3</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_x5" model="usl_chatbot.fact">
+            <field name="sequence">410</field>
+            <field name="title">Module X5 Risk &amp; Issues</field>
+            <field name="keywords_en">risk issue kri lesson appetite register x5 risk &amp; issues module what is where</field>
+            <field name="keywords_bn">রিস্ক রেজিস্টার</field>
+            <field name="answer_en">UniERP module X5 Risk &amp; Issues: Risk register, issues, KRIs, lessons.</field>
+            <field name="answer_bn">UniERP মডিউল রিস্ক ইস্যু: রিস্ক রেজিস্টার, ইস্যু, KRI, লেসন।</field>
+            <field name="module">X5</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_x6" model="usl_chatbot.fact">
+            <field name="sequence">420</field>
+            <field name="title">Module X6 SaaS Operations</field>
+            <field name="keywords_en">saas subscription credit invoice run x6 saas operations module what is where</field>
+            <field name="keywords_bn">সাবস্ক্রিপশন ক্রেডিট</field>
+            <field name="answer_en">UniERP module X6 SaaS Operations: SaaS subscriptions, credits, invoice runs.</field>
+            <field name="answer_bn">UniERP মডিউল সাস: SaaS সাবস্ক্রিপশন, ক্রেডিট, ইনভয়েস রান।</field>
+            <field name="module">X6</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_x7" model="usl_chatbot.fact">
+            <field name="sequence">430</field>
+            <field name="title">Module X7 AI Center</field>
+            <field name="keywords_en">ai center feature guardrail copilot prompt x7 ai center module what is where</field>
+            <field name="keywords_bn">এআই ফিচার</field>
+            <field name="answer_en">UniERP module X7 AI Center: AI feature/guardrail/copilot registries (governance catalog — execution engines not live yet).</field>
+            <field name="answer_bn">UniERP মডিউল এআই সেন্টার: AI ফিচার/গার্ডরেল/কোপাইলট রেজিস্ট্রি (ইঞ্জিন এখনো চালু নেই)।</field>
+            <field name="module">X7</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_mod_x8" model="usl_chatbot.fact">
+            <field name="sequence">440</field>
+            <field name="title">Module X8 Sustainability</field>
+            <field name="keywords_en">esg emission energy csr cloud x8 sustainability module what is where</field>
+            <field name="keywords_bn">ইএসজি কার্বন</field>
+            <field name="answer_en">UniERP module X8 Sustainability: ESG emissions, energy and CSR records.</field>
+            <field name="answer_bn">UniERP মডিউল সাসটেইনেবিলিটি: ESG এমিশন, এনার্জি, CSR রেকর্ড।</field>
+            <field name="module">X8</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_wf_lead_to_cash" model="usl_chatbot.fact">
+            <field name="sequence">450</field>
+            <field name="title">Workflow: lead to cash</field>
+            <field name="keywords_en">crm quotation sales order project invoice payment flow chain workflow</field>
+            <field name="keywords_bn">লিড কোটেশন ইনভয়েস</field>
+            <field name="answer_en">CRM lead → quotation (M04) → sales order → project/delivery (M03) → invoice (M01) → payment. This is the verified connected chain.</field>
+            <field name="answer_bn">CRM লিড → কোটেশন (M04) → সেলস অর্ডার → প্রজেক্ট/ডেলিভারি (M03) → ইনভয়েস (M01) → পেমেন্ট — verified চেইন।</field>
+            <field name="module">workflow</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_wf_migration_workflow" model="usl_chatbot.fact">
+            <field name="sequence">460</field>
+            <field name="title">Workflow: migration workflow</field>
+            <field name="keywords_en">migration cutover hypercare lesson engagement workflow</field>
+            <field name="keywords_bn">মাইগ্রেশন ধাপ</field>
+            <field name="answer_en">usl_migration extends projects: engagement → cutover windows/gates → hypercare → lessons learned; Taskflow stages gate progress.</field>
+            <field name="answer_bn">usl_migration প্রজেক্ট এক্সটেন্ড করে: এনগেজমেন্ট → কাটওভার → হাইপারকেয়ার → লেসন।</field>
+            <field name="module">workflow</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_wf_qa_release_chain" model="usl_chatbot.fact">
+            <field name="sequence">470</field>
+            <field name="title">Workflow: qa release chain</field>
+            <field name="keywords_en">qa bug test release deployment chain workflow</field>
+            <field name="keywords_bn">টেস্ট রিলিজ</field>
+            <field name="answer_en">usl_test (cases/bugs) feeds usl_release (release notes/deployments); both extend project.</field>
+            <field name="answer_bn">usl_test usl_release-কে ফিড করে; দুটোই project এক্সটেন্ড করে।</field>
+            <field name="module">workflow</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_wf_module_independence" model="usl_chatbot.fact">
+            <field name="sequence">480</field>
+            <field name="title">Workflow: module independence</field>
+            <field name="keywords_en">independent registry standalone risk knowledge okr saas esg workflow</field>
+            <field name="keywords_bn">স্বাধীন রেজিস্ট্রি</field>
+            <field name="answer_en">Risk (X5), Knowledge (M16), OKR (M15), SaaS (X6), ESG (X8), Corporate (M22) are independent registries — NOT one linear workflow.</field>
+            <field name="answer_bn">Risk/Knowledge/OKR/SaaS/ESG/Corporate স্বাধীন রেজিস্ট্রি — এক লিনিয়ার ওয়ার্কফ্লো নয়।</field>
+            <field name="module">workflow</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_wf_taskflow_gating" model="usl_chatbot.fact">
+            <field name="sequence">490</field>
+            <field name="title">Workflow: taskflow gating</field>
+            <field name="keywords_en">taskflow stage gate project bypass workflow</field>
+            <field name="keywords_bn">টাস্কফ্লো স্টেজ</field>
+            <field name="answer_en">usl_taskflow adds stage gates on project tasks (create/same-write bypasses exist); migration depends on it.</field>
+            <field name="answer_bn">usl_taskflow টাস্কে স্টেজ গেট যোগ করে; মাইগ্রেশন এর উপর নির্ভরশীল।</field>
+            <field name="module">workflow</field>
+            <field name="menu_path"></field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_capabilities" model="usl_chatbot.fact">
+            <field name="sequence">5</field>
+            <field name="title">What can the assistant do</field>
+            <field name="keywords_en">what can you do help capabilities features ask kemon help kichu</field>
+            <field name="keywords_bn">কি পারো সাহায্য কী করতে পারো</field>
+            <field name="answer_en">I can answer, using live UniERP data you are allowed to see: your tasks and any project's tasks/manager/team, attendance (who is present or absent, your own check-ins), leave balance and requests, payslips, sales and quotations, CRM pipeline, unpaid/overdue invoices and vendor bills, receivable/payable, revenue and ledger totals, and where a screen is. I can also explain how to do common things in UniERP. I cannot create, edit or delete anything.</field>
+            <field name="answer_bn">আমি আপনার দেখার অনুমতি আছে এমন লাইভ UniERP ডেটা থেকে উত্তর দিতে পারি: আপনার ও যেকোনো প্রজেক্টের টাস্ক/ম্যানেজার/টিম, হাজিরা (কে উপস্থিত/অনুপস্থিত, নিজের চেক-ইন), ছুটির ব্যালান্স ও আবেদন, পেস্লিপ, সেলস ও কোটেশন, CRM পাইপলাইন, অনাদায়ী/overdue ইনভয়েস ও ভেন্ডর বিল, receivable/payable, রেভিনিউ ও লেজার টোটাল, এবং কোনো স্ক্রিন কোথায়। UniERP-তে সাধারণ কাজ কীভাবে করতে হয় তাও বলতে পারি। আমি কিছু তৈরি, এডিট বা ডিলিট করতে পারি না।</field>
+            <field name="module">assistant</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_remaining_definition" model="usl_chatbot.fact">
+            <field name="sequence">41</field>
+            <field name="title">What does remaining task mean</field>
+            <field name="keywords_en">remaining pending task meaning definition baki count how calculated</field>
+            <field name="keywords_bn">বাকি টাস্ক মানে কী কীভাবে গোনা হয়</field>
+            <field name="answer_en">A task is 'remaining' when it is not Done and not Cancelled (its status is anything else, e.g. In Progress, Changes Requested, Approved, Waiting). 'Overdue' = remaining AND its deadline is in the past. Counts include only tasks you are allowed to see.</field>
+            <field name="answer_bn">একটি টাস্ক 'remaining' (বাকি) ধরা হয় যদি সেটি Done বা Cancelled না হয়। 'Overdue' = remaining এবং ডেডলাইন পেরিয়ে গেছে। আপনি যেসব টাস্ক দেখার অনুমতি পান শুধু সেগুলোই গোনা হয়।</field>
+            <field name="module">M03</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_present_definition" model="usl_chatbot.fact">
+            <field name="sequence">42</field>
+            <field name="title">How present and absent are counted</field>
+            <field name="keywords_en">present absent attendance definition counted today hajira how</field>
+            <field name="keywords_bn">উপস্থিত অনুপস্থিত হাজিরা কীভাবে গোনা হয়</field>
+            <field name="answer_en">'Present' = an employee with at least one check-in today (your timezone) or an attendance still open. 'Absent' = an active employee with no check-in today and no approved leave covering today. You only see employees your access rights allow.</field>
+            <field name="answer_bn">'Present' = আজ (আপনার টাইমজোন) অন্তত একবার চেক-ইন করেছেন বা এখনো চেক-ইনে আছেন। 'Absent' = সক্রিয় কর্মচারী, আজ চেক-ইন নেই এবং আজকের জন্য অনুমোদিত ছুটিও নেই। আপনার অ্যাক্সেস যেসব কর্মচারীর অনুমতি দেয় শুধু তাদেরই দেখেন।</field>
+            <field name="module">M02</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_unpaid_vs_overdue" model="usl_chatbot.fact">
+            <field name="sequence">43</field>
+            <field name="title">Unpaid versus overdue invoice</field>
+            <field name="keywords_en">unpaid overdue invoice difference due date outstanding meaning</field>
+            <field name="keywords_bn">অনাদায়ী মেয়াদোত্তীর্ণ ইনভয়েস পার্থক্য</field>
+            <field name="answer_en">Unpaid = posted invoice not fully paid (not paid or partially paid). Overdue = unpaid AND its due date has passed. Amounts shown are the still-open residual in company currency. Customer invoices and vendor bills are reported separately.</field>
+            <field name="answer_bn">Unpaid = পোস্টেড ইনভয়েস যা পুরো পরিশোধ হয়নি। Overdue = unpaid এবং due date পেরিয়ে গেছে। দেখানো অঙ্ক কোম্পানির কারেন্সিতে এখনো বাকি থাকা পরিমাণ। কাস্টমার ইনভয়েস ও ভেন্ডর বিল আলাদাভাবে দেখানো হয়।</field>
+            <field name="module">M01</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_receivable_payable" model="usl_chatbot.fact">
+            <field name="sequence">44</field>
+            <field name="title">Receivable and payable meaning</field>
+            <field name="keywords_en">receivable payable meaning owe customers vendors pabo dibo definition</field>
+            <field name="keywords_bn">পাওনা দেনা receivable payable মানে</field>
+            <field name="answer_en">Receivable = money customers still owe us (open items on receivable accounts). Payable = money we still owe vendors (open items on payable accounts). Both exclude drafts and already-reconciled payments.</field>
+            <field name="answer_bn">Receivable = কাস্টমারদের কাছে আমাদের পাওনা (এখনো খোলা)। Payable = ভেন্ডরদের কাছে আমাদের দেনা। দুটোতেই ড্রাফট ও ইতিমধ্যে মেলানো পেমেন্ট বাদ।</field>
+            <field name="module">M01</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_revenue_definition" model="usl_chatbot.fact">
+            <field name="sequence">45</field>
+            <field name="title">How revenue is calculated</field>
+            <field name="keywords_en">revenue income calculated definition net credit notes how turnover</field>
+            <field name="keywords_bn">রেভিনিউ আয় কীভাবে হিসাব</field>
+            <field name="answer_en">Revenue = net of posted journal lines on income accounts for the period (credit minus debit). Credit notes reduce it; drafts and cancelled entries are excluded.</field>
+            <field name="answer_bn">রেভিনিউ = নির্বাচিত সময়ে পোস্টেড ইনকাম অ্যাকাউন্টের নেট (ক্রেডিট − ডেবিট)। ক্রেডিট নোট কমায়; ড্রাফট ও বাতিল এন্ট্রি বাদ।</field>
+            <field name="module">M01</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_how_assign_task" model="usl_chatbot.fact">
+            <field name="sequence">46</field>
+            <field name="title">Assign a task to someone</field>
+            <field name="keywords_en">assign task person user assignee how change responsible</field>
+            <field name="keywords_bn">টাস্ক অ্যাসাইন কাউকে দায়িত্ব</field>
+            <field name="answer_en">Open the task (Project app → the project → task), set 'Assignees' to the person and save. They will then see it under their tasks.</field>
+            <field name="answer_bn">টাস্ক খুলুন (Project অ্যাপ → প্রজেক্ট → টাস্ক), 'Assignees'-এ ব্যক্তিকে দিয়ে সেভ করুন। তখন তিনি নিজের টাস্কে দেখতে পাবেন।</field>
+            <field name="module">M03</field>
+            <field name="active">True</field>
+        </record>
+        <record id="fact_how_register_payment" model="usl_chatbot.fact">
+            <field name="sequence">47</field>
+            <field name="title">Pay a vendor bill or register a customer payment</field>
+            <field name="keywords_en">register payment pay vendor bill customer receive paid how</field>
+            <field name="keywords_bn">পেমেন্ট রেজিস্টার বিল পরিশোধ</field>
+            <field name="answer_en">Open the posted invoice/bill in Accounting and click 'Pay' (Register Payment), choose journal, amount and date, then confirm. The residual updates and it leaves the unpaid list when fully paid.</field>
+            <field name="answer_bn">Accounting-এ পোস্টেড ইনভয়েস/বিল খুলে 'Pay' (Register Payment) চাপুন, জার্নাল, পরিমাণ ও তারিখ দিয়ে কনফার্ম করুন। পুরো পরিশোধ হলে এটি unpaid তালিকা থেকে বেরিয়ে যায়।</field>
+            <field name="module">M01</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

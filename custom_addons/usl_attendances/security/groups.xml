@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    ═══════════════════════════════════════════════════════════════════
+    Attendance access levels (Settings → Users → User → Attendances)
+    ═══════════════════════════════════════════════════════════════════
+    The stock "Attendances" privilege (hr_attendance.res_groups_privilege_attendances)
+    renders as a single exclusive selection on the user form.  We extend it
+    to expose exactly the four practical access levels:
+
+      1. Employee: My Attendance Only   ← privilege placeholder (no group
+                                          selected).  Stock semantics:
+                                          hr_attendance.group_hr_attendance_own_reader
+                                          is implied by base.group_user, so
+                                          every internal user has own-read
+                                          unless explicitly denied below.
+      2. No Attendance Access           ← usl_attendances.group_attendance_no_access
+                                          (explicit deny group; see
+                                          security/record_rules.xml and the
+                                          RPC guards in hr_attendance_dashboard.py)
+      3. Officer: Manage all attendances← stock hr_attendance.group_hr_attendance_user
+      4. Administrator                  ← stock hr_attendance.group_hr_attendance_manager
+
+    The selection is exclusive by construction (one Selection field per
+    privilege in the Odoo 19 user form), so no conflicting combinations of
+    attendance levels are possible.
+    -->
+
+    <!-- Default (nothing selected) reads as the employee self-service level -->
+    <record id="hr_attendance.res_groups_privilege_attendances"
+            model="res.groups.privilege">
+        <field name="placeholder">Employee: My Attendance Only</field>
+    </record>
+
+    <!--
+    Explicit "no attendance" tier.  Membership DENIES attendance access:
+      - a global record rule on hr.attendance blocks the member's own
+        rows (security/record_rules.xml);
+      - every hr.attendance.dashboard RPC raises AccessError
+        (models/hr_attendance_dashboard.py::_ensure_attendance_access);
+      - attendance menus are hidden (models/ir_ui_menu.py).
+    Sequence 5 keeps it first in the selector, before the stock tiers.
+    -->
+    <record id="group_attendance_no_access" model="res.groups">
+        <field name="name">No Attendance Access</field>
+        <field name="sequence">5</field>
+        <field name="privilege_id" ref="hr_attendance.res_groups_privilege_attendances"/>
+        <field name="comment">Explicitly removes all attendance access: no Attendances management, no My Attendance, no attendance reads or writes through any RPC or view.</field>
+    </record>
+
+    <!-- Assign Odoo administrator (base.user_admin) to hr_attendance.group_hr_attendance_officer -->
+    <record id="base.user_admin" model="res.users">
+        <field name="group_ids" eval="[(4, ref('hr_attendance.group_hr_attendance_officer'))]"/>
+    </record>
+
+</odoo>

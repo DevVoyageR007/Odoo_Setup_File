@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_usl_bi_scheduled_report_form" model="ir.ui.view">
+        <field name="name">usl.bi.scheduled.report.form</field>
+        <field name="model">usl.bi.scheduled.report</field>
+        <field name="arch" type="xml">
+            <form string="Scheduled Report">
+                <header>
+                    <button name="action_run_now" string="Send Now" type="object" class="btn-primary"
+                            invisible="state != 'active'"/>
+                    <button name="action_pause" string="Pause" type="object" invisible="state != 'active'"/>
+                    <button name="action_resume" string="Resume" type="object" invisible="state not in ('paused', 'error')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="active,paused,error"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <notebook>
+                        <page string="Schedule" name="schedule">
+                            <group>
+                                <group string="Source">
+                                    <field name="dashboard_id"/>
+                                    <field name="custom_report_id"/>
+                                    <field name="grafana_url" widget="url"/>
+                                </group>
+                                <group string="Timing">
+                                    <field name="interval_type"/>
+                                    <field name="day_of_week"/>
+                                    <field name="day_of_month"/>
+                                    <field name="hour"/>
+                                    <field name="next_run" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Recipients" name="recipients">
+                            <group>
+                                <field name="recipient_ids" widget="many2many_tags"/>
+                                <field name="recipient_group_ids" widget="many2many_tags"/>
+                                <field name="extra_emails" placeholder="user@example.com, team@example.com"/>
+                            </group>
+                        </page>
+                        <page string="Format &amp; Content" name="format">
+                            <group>
+                                <field name="export_format"/>
+                                <field name="email_subject"/>
+                            </group>
+                            <group string="Email Body">
+                                <field name="email_body" nolabel="1"/>
+                            </group>
+                        </page>
+                        <page string="Status" name="status">
+                            <group>
+                                <field name="last_run"/>
+                                <field name="last_run_status" widget="badge"/>
+                                <field name="last_run_message"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_usl_bi_scheduled_report_list" model="ir.ui.view">
+        <field name="name">usl.bi.scheduled.report.list</field>
+        <field name="model">usl.bi.scheduled.report</field>
+        <field name="arch" type="xml">
+            <list string="Scheduled Reports" default_order="next_run ASC" multi_edit="1">
+                <field name="name"/>
+                <field name="interval_type"/>
+                <field name="state" widget="badge"/>
+                <field name="export_format"/>
+                <field name="next_run"/>
+                <field name="last_run" optional="show"/>
+                <field name="last_run_status" widget="badge" optional="show"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+</odoo>

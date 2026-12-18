@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_usl_bi_dashboard_form" model="ir.ui.view">
+        <field name="name">usl.bi.dashboard.form</field>
+        <field name="model">usl.bi.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="BI Dashboard" class="usl_bi_dashboard_form">
+                <header>
+                    <button name="action_view_dashboard" string="View Dashboard" type="object" class="btn-primary"/>
+                    <button name="action_refresh_dashboard" string="Refresh Data" type="object" class="btn-secondary"/>
+                    <button name="action_export_dashboard" string="Export" type="object" class="btn-secondary"/>
+                    <field name="active" widget="boolean_toggle" string="Active"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <notebook>
+                        <page string="Dashboard" name="dashboard">
+                            <group>
+                                <group string="Configuration">
+                                    <field name="dashboard_type"/>
+                                    <field name="role_group_id"/>
+                                    <field name="refresh_interval"/>
+                                </group>
+                                <group string="Options">
+                                    <field name="sequence"/>
+                                    <field name="include_inter_company"/>
+                                    <field name="widget_count" readonly="1"/>
+                                </group>
+                            </group>
+                            <group string="Description">
+                                <field name="description" nolabel="1"/>
+                            </group>
+                        </page>
+                        <page string="Widgets" name="widgets">
+                            <field name="widget_ids"
+                                   context="{'default_dashboard_id': id}">
+                                <list string="Dashboard Widgets" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="title"/>
+                                    <field name="chart_type" widget="badge"/>
+                                    <field name="query_model"/>
+                                    <field name="aggregate_operation"/>
+                                    <field name="cached_value_display" groups="usl_bi.group_usl_bi_admin"/>
+                                    <field name="is_stale" widget="boolean_toggle"/>
+                                    <field name="active" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Company" name="company" groups="base.group_multi_company">
+                            <group><field name="company_id"/></group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_usl_bi_dashboard_list" model="ir.ui.view">
+        <field name="name">usl.bi.dashboard.list</field>
+        <field name="model">usl.bi.dashboard</field>
+        <field name="arch" type="xml">
+            <list string="BI Dashboards" default_order="sequence ASC" multi_edit="1">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="dashboard_type" widget="badge"/>
+                <field name="role_group_id"/>
+                <field name="refresh_interval" widget="badge"/>
+                <field name="widget_count"/>
+                <field name="active" widget="boolean_toggle"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_usl_bi_dashboard_search" model="ir.ui.view">
+        <field name="name">usl.bi.dashboard.search</field>
+        <field name="model">usl.bi.dashboard</field>
+        <field name="arch" type="xml">
+            <search string="Search Dashboards">
+                <field name="name"/>
+                <field name="dashboard_type"/>
+                <filter name="active_dashboards" string="Active" domain="[('active','=',True)]"/>
+                    <filter name="group_type" string="Type" context="{'group_by':'dashboard_type'}"/>
+
+            </search>
+        </field>
+    </record>
+</odoo>

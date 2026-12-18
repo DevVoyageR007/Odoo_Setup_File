@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- BI dashboard assignment, shown in the Access Rights tab right under
+         the privilege dropdowns. The "BI Dashboard" section itself (No /
+         User / Administrator dropdown) is rendered automatically from
+         res_groups_privilege_usl_bi — see security/groups.xml. This field
+         appears only at the "User" level. -->
+    <record id="view_users_form_bi" model="ir.ui.view">
+        <field name="name">res.users.form.bi.dashboards</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']//field[@name='group_ids'][2]" position="after">
+                <group string="BI Dashboards"
+                       name="bi_dashboard_assignment"
+                       colspan="2"
+                       invisible="not is_bi_dashboard_user or is_bi_dashboard_admin or share">
+                    <field name="share" invisible="1"/>
+                    <field name="is_bi_dashboard_user" invisible="1"/>
+                    <field name="is_bi_dashboard_admin" invisible="1"/>
+                    <field name="bi_dashboard_ids"
+                           widget="many2many_tags"
+                           colspan="2"
+                           options="{'no_create': True}"
+                           domain="[('active', '=', True)]"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,861 @@
+/* ===================================================================
+   UniSoft ERP - Premium Enterprise Login  (module: usl_login_theme)
+   -------------------------------------------------------------------
+   Scope: every page rendered through web.login_layout (login, signup,
+   reset password, user-switch). Keyed off .usl-login-shell, the
+   wrapper injected by the web.login_layout override, so ZERO of this
+   touches the website, portal or backend.
+
+   Palette (UniSoft brand):
+     brand    #1E2936   primary  #4A6FA5   bg #F1F3F6   ink #FFFFFF
+   =================================================================== */
+
+/* Icon glyphs (inline SVG, no extra requests) */
+$usl-icon-mail:   url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%238A93A2'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='3'%20y='5'%20width='18'%20height='14'%20rx='2.5'/%3E%3Cpath%20d='M4%207l8%206%208-6'/%3E%3C/svg%3E");
+$usl-icon-lock:   url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%238A93A2'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='4'%20y='11'%20width='16'%20height='10'%20rx='2.5'/%3E%3Cpath%20d='M8%2011V7a4%204%200%200%201%208%200v4'/%3E%3C/svg%3E");
+$usl-icon-lock-w: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='2.4'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='4'%20y='11'%20width='16'%20height='10'%20rx='2.5'/%3E%3Cpath%20d='M8%2011V7a4%204%200%200%201%208%200v4'/%3E%3C/svg%3E");
+$usl-icon-eye:   url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%238A93A2'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M1%2012s4-8%2011-8%2011%208%2011%208-4%208-11%208-11-8-11-8z'/%3E%3Ccircle%20cx='12'%20cy='12'%20r='3'/%3E%3C/svg%3E");
+$usl-icon-eye-slash: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%238A93A2'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M17.94%2017.94A10.07%2010.07%200%200%201%2012%2020c-7%200-11-8-11-8a18.45%2018.45%200%200%201%205.06-5.94'/%3E%3Cpath%20d='M9.9%204.24A9.12%209.12%200%200%201%2012%204c7%200%2011%208%2011%208a18.5%2018.5%200%200%201-2.16%203.19'/%3E%3Cpath%20d='M14.12%2014.12a3%203%200%201%201-4.24-4.24'/%3E%3Cline%20x1='1'%20y1='1'%20x2='23'%20y2='23'/%3E%3C/svg%3E");
+
+/* ===================================================================
+   1.  PAGE BASE + ABSTRACT BACKGROUND
+   =================================================================== */
+body:has(.usl-login-shell) {
+    --usl-brand:        #1E2936;
+    --usl-brand-2:      #28354A;
+    --usl-brand-3:      #324460;
+    --usl-primary:      #4A6FA5;
+    --usl-primary-dark: #3C5A88;
+    --usl-primary-soft: rgba(74, 111, 165, 0.12);
+    --usl-bg:           #F1F3F6;
+    --usl-card:         #FFFFFF;
+    --usl-ink:          #1E2936;
+    --usl-ink-2:        #475467;
+    --usl-muted:        #8A93A2;
+    --usl-line:         #E4E8EF;
+    --usl-line-2:       #D7DDE7;
+    --usl-white:        #FFFFFF;
+    --usl-radius:       18px;
+    --usl-radius-sm:    12px;
+    --usl-radius-btn:   14px;
+    /* Single source of truth for the login card width.
+       The card fills its parent (width:100%) and is bounded only by this cap,
+       so it is fluid / parent-determined rather than a hard pixel size. */
+    --usl-card-max:     600px;
+    --usl-shadow-card:  0 24px 70px -24px rgba(30, 41, 54, 0.30),
+                        0 8px 24px -12px rgba(30, 41, 54, 0.12);
+    --usl-shadow-soft:  0 2px 8px rgba(30, 41, 54, 0.06);
+
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh !important;
+    background-color: var(--usl-bg) !important;
+    color: var(--usl-ink);
+    font-family: "Inter", "Manrope", "IBM Plex Sans", -apple-system,
+                 BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* Premium abstract background */
+    background-image:
+        radial-gradient(1100px 720px at 88% -8%, rgba(74, 111, 165, 0.16), transparent 60%),
+        radial-gradient(820px 620px at 6% 108%, rgba(74, 111, 165, 0.12), transparent 58%),
+        radial-gradient(560px 420px at 50% 50%, rgba(255, 255, 255, 0.55), transparent 70%),
+        radial-gradient(circle at center, rgba(74, 111, 165, 0.055) 1px, transparent 1.4px);
+    background-size: auto, auto, auto, 26px 26px;
+    background-attachment: fixed;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+
+    /* Hide website chrome on auth pages */
+    #wrapwrap > header,
+    #wrapwrap > footer,
+    header, footer, nav,
+    .o_header_standard, .o_main_nav, #o_main_nav,
+    .navbar, .navbar-light, .navbar-dark,
+    .o_footer, .o_header, .o_website_header, .o_website_footer,
+    .o_footer_copyright, .o_skip_to_content, .o_website_topbar,
+    .website_topbar, #top, header#top, .o_top, .top_menu,
+    .oe_structure:empty {
+        display: none !important;
+    }
+
+    #wrapwrap { padding-top: 0 !important; margin: 0 !important; }
+    main { min-height: auto !important; }
+    /* In "boxed" website layout, core (website.scss) applies Bootstrap container
+       max-widths + side padding to #wrapwrap > main. Force the auth page to full
+       width so the split-screen shell is never squeezed. Scoped to login only. */
+    #wrapwrap > main { max-width: none !important; width: 100% !important; padding: 0 !important; }
+
+    #wrapwrap,
+    .usl-login-content {
+        max-height: 100vh;
+    }
+
+    a { color: var(--usl-primary); text-decoration: none; }
+    a:hover { color: var(--usl-primary-dark); }
+
+    /* ===================================================================
+       2.  SPLIT-SCREEN SHELL
+       =================================================================== */
+    .usl-login-shell {
+        display: grid;
+        grid-template-columns: 36% 64%;
+        min-height: 100vh;
+        width: 100%;
+    }
+
+    /* ===================================================================
+       3.  LEFT - BRANDING PANEL
+       =================================================================== */
+    .usl-login-branding {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 32px;
+        padding: 48px 56px;
+        color: var(--usl-white);
+        overflow: hidden;
+        background:
+            radial-gradient(900px 600px at 100% 0%, rgba(74, 111, 165, 0.42), transparent 60%),
+            radial-gradient(700px 500px at 0% 100%, rgba(50, 68, 96, 0.55), transparent 58%),
+            linear-gradient(155deg, var(--usl-brand) 0%, var(--usl-brand-2) 55%, var(--usl-brand-3) 100%);
+        animation: usl-fade-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 1px, transparent 1.4px);
+            background-size: 26px 26px;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.04) 50%, transparent 70%);
+            pointer-events: none;
+        }
+    }
+
+    .usl-branding-top,
+    .usl-branding-body,
+    .usl-branding-footer { position: relative; z-index: 1; }
+
+    .usl-brand-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--usl-white);
+    }
+    .usl-brand-name {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        line-height: 1.3;
+        text-transform: uppercase;
+    }
+    .usl-brand-name-accent { color: #9DBCE6; }
+
+    .usl-logo-image {
+    width: clamp(46px, 3.6vw, 60px);
+    height: clamp(46px, 3.6vw, 60px);
+    object-fit: contain;
+    flex-shrink: 0;
+    }
+    .usl-welcome-title {
+        font-size: clamp(30px, 3.4vw, 42px);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.5px;
+        margin: 0 0 14px;
+        color: var(--usl-white);
+    }
+    .usl-welcome-subtitle {
+        font-size: 16px;
+        line-height: 1.6;
+        margin: 0 0 36px;
+        max-width: 420px;
+        color: rgba(255, 255, 255, 0.74);
+    }
+
+    /* Feature cards */
+    .usl-features {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 14px;
+        max-width: 460px;
+    }
+    .usl-feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        animation: usl-slide-left 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+        &:nth-child(1) { animation-delay: 0.10s; }
+        &:nth-child(2) { animation-delay: 0.18s; }
+        &:nth-child(3) { animation-delay: 0.26s; }
+        &:nth-child(4) { animation-delay: 0.34s; }
+
+        &:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.10);
+            border-color: rgba(157, 188, 230, 0.35);
+        }
+    }
+    .usl-feature-icon {
+        flex: 0 0 auto;
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        background: linear-gradient(135deg, rgba(74, 111, 165, 0.55), rgba(74, 111, 165, 0.85));
+        color: #fff;
+        svg { width: 20px; height: 20px; }
+    }
+    .usl-feature-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        strong { font-size: 14.5px; font-weight: 650; color: #fff; letter-spacing: 0.1px; }
+        em { font-size: 13px; font-style: normal; line-height: 1.45; color: rgba(255, 255, 255, 0.66); }
+    }
+
+    /* Branding footer */
+    .usl-branding-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .usl-copyright { font-size: 12.5px; color: rgba(255, 255, 255, 0.5); }
+    .usl-legal-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .usl-legal-nav a {
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.66);
+        transition: color 0.2s ease;
+    }
+    .usl-legal-nav a:hover { color: #fff; }
+
+    /* ===================================================================
+       4.  RIGHT - LOGIN STAGE + CARD
+       =================================================================== */
+    .usl-login-stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 24px;
+        min-height: 100vh;
+    }
+    .usl-mobile-logo { display: none; }
+
+    .usl-login-content {
+        width: 100%;
+        max-width: var(--usl-card-max);
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    /* Note: the split-screen view replaces core's `.container.py-5` node
+       (which contains the `.card.o_database_list` wrapper with its inline
+       max-width:300px, the company-logo header and the footer links) with
+       `.usl-login-shell` and re-emits only the t-called auth content via
+       `t-out="0"`. The core card wrapper therefore never reaches the DOM,
+       so the premium card below is the only card on stage — no width
+       clamping, no duplicated logo, nothing to neutralize here. */
+
+    /* The premium card */
+    .oe_login_form,
+    .oe_signup_form,
+    .oe_reset_password_form,
+    .o_user_switch {
+        width: 100%;
+        /* Defeat Odoo core's `.oe_login_form { max-width: 300px; margin: 50px auto }`
+           (website.ui.scss) — that 300px cap was clamping the card and made every
+           parent max-width invisible. With max-width:none the card follows its
+           container (.usl-login-content, capped by --usl-card-max). */
+        max-width: none;
+        margin: 0;
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: var(--usl-radius);
+        box-shadow: var(--usl-shadow-card);
+        padding: 48px 48px;
+        animation: usl-slide-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+    }
+
+    /* Card heading */
+    .usl-card-head { margin: 0 0 30px; }
+    .usl-card-title {
+        font-size: 28px;
+        font-weight: 760;
+        letter-spacing: -0.5px;
+        color: var(--usl-ink);
+        margin: 0 0 8px;
+    }
+    .usl-card-subtitle {
+        font-size: 15px;
+        color: var(--usl-ink-2);
+        margin: 0;
+    }
+
+    /* ===================================================================
+       5.  FORM FIELDS
+       =================================================================== */
+    .oe_login_form,
+    .oe_signup_form,
+    .oe_reset_password_form {
+        .mb-3 { margin-bottom: 24px !important; }
+
+        .col-form-label,
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            color: var(--usl-ink-2);
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width: 100%;
+            height: 52px;
+            padding: 0 18px 0 50px;
+            font-size: 15.5px;
+            color: var(--usl-ink);
+            background-color: #FBFCFE;
+            background-repeat: no-repeat;
+            background-position: 18px center;
+            background-size: 20px 20px;
+            border: 1px solid var(--usl-line-2);
+            border-radius: var(--usl-radius-sm);
+            box-shadow: 0 1px 2px rgba(30, 41, 54, 0.04) inset;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .form-control::placeholder { color: #A6AEBC; }
+
+        .form-control:focus,
+        input:focus {
+            outline: none;
+            background-color: #fff;
+            border-color: var(--usl-primary);
+            box-shadow: 0 0 0 4px var(--usl-primary-soft);
+        }
+
+        /* leading icons */
+        input[name="login"],
+        input[name="name"] { background-image: $usl-icon-mail; }
+        input[name="password"],
+        input[name="confirm_password"] { background-image: $usl-icon-lock; }
+
+        /* Password field: floating eye toggle inside the input */
+        .o_caps_lock_warning .input-group,
+        .input-group {
+            position: relative;
+            display: block;
+            flex-wrap: nowrap;
+        }
+        .o_caps_lock_warning .input-group .form-control,
+        .input-group .form-control {
+            position: relative;
+            z-index: 1;
+            border-radius: var(--usl-radius-sm);
+            padding-right: 52px;
+        }
+        .o_show_password {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            right: 6px;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            background: transparent;
+            border: 0;
+            border-radius: 9px;
+            color: var(--usl-muted);
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+            i {
+                display: inline-block;
+                width: 20px;
+                height: 20px;
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+                font-size: 0;               /* hide Font Awesome character */
+                background-image: $usl-icon-eye;  /* default: eye */
+                &.fa-eye-slash { background-image: $usl-icon-eye-slash; }
+            }
+        }
+        .o_show_password:hover { background: var(--usl-primary-soft); color: var(--usl-primary); }
+        .o_show_password:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--usl-primary-soft);
+        }
+
+        .o_caps_lock_on { color: var(--usl-primary); font-size: 12px; }
+    }
+
+    /* Database selector (multi-db) */
+    .oe_login_form .input-group .btn.border {
+        position: absolute;
+        z-index: 2;
+        top: 50%;
+        right: 6px;
+        transform: translateY(-50%);
+        height: 42px;
+        background: transparent;
+        border: 0 !important;
+        color: var(--usl-primary);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* ===================================================================
+       6.  REMEMBER ME / FORGOT PASSWORD ROW
+       =================================================================== */
+    .usl-form-options {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 4px 0 22px;
+    }
+    .o_caps_lock_warning .d-flex .btn-link { display: none !important; }
+
+    .usl-remember {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        cursor: pointer;
+        user-select: none;
+        font-size: 13px;
+        color: var(--usl-ink-2);
+    }
+    .usl-remember-input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+    }
+    .usl-remember-box {
+        width: 19px;
+        height: 19px;
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1.6px solid var(--usl-line-2);
+        border-radius: 6px;
+        background: #FBFCFE;
+        color: #fff;
+        transition: background 0.18s ease, border-color 0.18s ease;
+        svg { width: 13px; height: 13px; opacity: 0; transform: scale(0.6); transition: opacity 0.15s ease, transform 0.15s ease; }
+    }
+    .usl-remember-input:focus-visible + .usl-remember-box {
+        box-shadow: 0 0 0 3px var(--usl-primary-soft);
+        border-color: var(--usl-primary);
+    }
+    .usl-remember-input:checked + .usl-remember-box {
+        background: var(--usl-primary);
+        border-color: var(--usl-primary);
+        svg { opacity: 1; transform: scale(1); }
+    }
+    .usl-remember-label { line-height: 1; }
+
+    .usl-forgot {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--usl-primary);
+    }
+    .usl-forgot:hover { color: var(--usl-primary-dark); text-decoration: underline; }
+
+    /* ===================================================================
+       7.  PRIMARY BUTTON
+       =================================================================== */
+    .oe_login_buttons {
+        display: grid !important;
+        gap: 10px;
+        margin: 0 0 6px !important;
+    }
+    .oe_login_form .btn.btn-primary,
+    .oe_signup_form .btn.btn-primary,
+    .oe_reset_password_form .btn.btn-primary,
+    .oe_login_buttons button[type="submit"] {
+        position: relative;
+        width: 100%;
+        height: 54px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 650;
+        letter-spacing: 0.2px;
+        color: #fff;
+        background-image: linear-gradient(135deg, var(--usl-primary) 0%, var(--usl-primary-dark) 100%);
+        background-color: var(--usl-primary);
+        border: 0;
+        border-radius: var(--usl-radius-btn);
+        box-shadow: 0 10px 24px -10px rgba(74, 111, 165, 0.7);
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+
+        &::before {
+            content: "";
+            width: 18px;
+            height: 18px;
+            background-image: $usl-icon-lock-w;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+        &:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+            box-shadow: 0 16px 30px -10px rgba(74, 111, 165, 0.8);
+        }
+        &:active { transform: translateY(0); filter: brightness(0.97); }
+        &:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px var(--usl-primary-soft), 0 10px 24px -10px rgba(74, 111, 165, 0.7);
+        }
+        /* ── Loading state ──
+           Odoo CORE already owns the submit loading indicator: the `Login`
+           interaction (addons/web/static/src/public/login.js, selector
+           ".oe_login_form") calls addLoadingEffect() on submit, which prepends
+           a <span class="fa fa-circle-o-notch fa-spin"> spinner and adds the
+           `.o_btn_loading` + `disabled` classes. We must NOT render a second
+           spinner here — that was the duplicate-loader bug (the old custom
+           `.is-loading::after` spinner). We only style Odoo's native state. */
+        &:disabled,
+        &.o_btn_loading {
+            cursor: progress;
+            filter: saturate(0.85);
+        }
+        /* Hide the decorative lock icon while Odoo's native spinner is visible,
+           so exactly ONE indicator (the fa-circle-o-notch) is shown. */
+        &.o_btn_loading::before { opacity: 0; }
+    }
+
+    .oe_login_buttons .btn-link {
+        background: transparent;
+        border: 0;
+        color: var(--usl-primary);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 4px 0;
+    }
+    .oe_login_buttons .btn-link:hover { color: var(--usl-primary-dark); text-decoration: underline; }
+
+    /* ===================================================================
+       8.  ALERTS
+       =================================================================== */
+    .alert {
+        border-radius: var(--usl-radius-sm);
+        border: 1px solid transparent;
+        padding: 12px 14px;
+        font-size: 13.5px;
+        margin-bottom: 18px;
+    }
+    .alert-danger {
+        background: #FDEDED;
+        border-color: #F4C7C7;
+        color: #A23B3B;
+    }
+    .alert-success {
+        background: #EAF6EF;
+        border-color: #BFE3CE;
+        color: #1E7A45;
+    }
+
+    /* ===================================================================
+       9.  DIVIDER + SSO BUTTONS (OAuth / Keycloak / Passkey)
+       =================================================================== */
+    .o_login_auth { margin-top: 12px; }
+    .o_login_auth > em {
+        display: flex !important;
+        align-items: center;
+        gap: 14px;
+        margin: 24px 0 18px !important;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--usl-muted) !important;
+        font-style: normal !important;
+    }
+    .o_login_auth > em::before,
+    .o_login_auth > em::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--usl-line);
+    }
+
+    .o_login_auth .list-group,
+    .o_user_switch .list-group {
+        display: grid;
+        gap: 10px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+    }
+    .o_login_auth .list-group-item {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 54px;
+        padding: 0 16px !important;
+        background: #fff;
+        border: 1px solid var(--usl-line-2) !important;
+        border-radius: var(--usl-radius-btn) !important;
+        color: var(--usl-ink) !important;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: var(--usl-shadow-soft);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
+    }
+    .o_login_auth .list-group-item i {
+        font-size: 17px;
+        color: var(--usl-primary);
+        width: 20px;
+        text-align: center;
+    }
+    .o_login_auth .list-group-item span { margin: 0 !important; }
+    .o_login_auth .list-group-item:hover {
+        border-color: var(--usl-primary) !important;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px -8px rgba(74, 111, 165, 0.4);
+        color: var(--usl-primary-dark) !important;
+    }
+    .o_login_auth .list-group-item:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px var(--usl-primary-soft);
+    }
+
+    /* ===================================================================
+       10.  BOTTOM HELP LINE
+       =================================================================== */
+    .usl-card-help {
+        margin: 24px 0 0;
+        text-align: center;
+        font-size: 13px;
+        color: var(--usl-muted);
+        line-height: 1.6;
+    }
+    .usl-card-help-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--usl-ink-2);
+        margin-bottom: 3px;
+    }
+
+    .text-center.small.mt-4,
+    .border-top.text-center.small { display: none !important; }
+
+    /* ===================================================================
+       11.  USER-SWITCH COMPONENT
+       =================================================================== */
+    .o_user_switch {
+        max-width: var(--usl-card-max);
+    }
+    .o_user_switch > p:first-child {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--usl-ink);
+        text-align: center;
+        margin: 0 0 24px;
+    }
+    .o_user_switch .list-group-item {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px !important;
+        background: #FBFCFE;
+        border: 1px solid var(--usl-line-2) !important;
+        border-radius: var(--usl-radius-sm) !important;
+        color: var(--usl-ink) !important;
+        font-weight: 600;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
+    }
+    .o_user_switch .list-group-item:hover {
+        border-color: var(--usl-primary) !important;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px -8px rgba(74, 111, 165, 0.35);
+    }
+    .o_user_switch .o_user_avatar {
+        width: 38px; height: 38px; border-radius: 50%;
+        border: 1px solid var(--usl-line);
+    }
+    .o_user_switch .fa-times {
+        color: var(--usl-muted);
+        width: 30px; height: 30px;
+        border-radius: 8px;
+        display: inline-flex; align-items: center; justify-content: center;
+    }
+    .o_user_switch .fa-times:hover { background: #FDEDED; color: #A23B3B; }
+    .o_user_switch .btn-link {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+        margin-top: 14px;
+        border: 1px dashed var(--usl-line-2) !important;
+        border-radius: var(--usl-radius-sm);
+        color: var(--usl-primary) !important;
+        font-weight: 600;
+    }
+    .o_user_switch .btn-link:hover { background: var(--usl-primary-soft); }
+
+    /* ===================================================================
+       12.  RESPONSIVE
+       The card width is parent-driven: width:100% + max-width:var(--usl-card-max)
+       already produces min(600px, available) at every size, so no per-breakpoint
+       width overrides are needed — only layout/padding adjustments.
+       =================================================================== */
+    @media (max-width: 1199.98px) {
+        /* card stays 600px (token); stage has plenty of room on laptop */
+    }
+    @media (max-width: 991.98px) {
+        .usl-login-shell { grid-template-columns: 1fr; }
+        .usl-login-branding { display: none; }
+        .usl-login-stage { padding: 28px 18px; }
+        .usl-mobile-logo {
+            display: inline-flex;
+            /* keep breathing room below the logo, proportional to viewport */
+            margin-bottom: clamp(16px, 3.5vw, 28px);
+            .usl-logo-image {
+                /* Enterprise-grade sizing: ~20vw produces 78px@390px, 96px@480px,
+                   140px@768px.  The logo is then roughly 1:4 to 1:5 of the card
+                   width — matching Microsoft 365 / Salesforce / Atlassian. */
+                width: clamp(76px, 20vw, 140px);
+                height: clamp(76px, 20vw, 140px);
+                object-fit: contain;
+                flex-shrink: 0;
+            }
+        }
+        .oe_login_form, .oe_signup_form, .oe_reset_password_form, .o_user_switch {
+            padding: 36px 30px;
+        }
+    }
+    @media (max-width: 600px) {
+        /* let the card fill the available column on small screens */
+        .usl-login-content,
+        .o_user_switch { max-width: 100%; }
+    }
+    @media (max-width: 480px) {
+        .usl-login-stage { padding: 16px 14px; }
+        .usl-mobile-logo {
+            margin-bottom: clamp(12px, 3vw, 20px);
+            .usl-logo-image {
+                width: clamp(68px, 19vw, 120px);
+                height: clamp(68px, 19vw, 120px);
+            }
+        }
+        .oe_login_form, .oe_signup_form, .oe_reset_password_form, .o_user_switch {
+            padding: 28px 20px;
+            border-radius: 16px;
+        }
+        .usl-card-title { font-size: 22px; }
+        .usl-form-options { flex-wrap: wrap; }
+        .o_login_auth .list-group-item { font-size: 13.5px; height: 50px; }
+    }
+    @media (max-width: 360px) {
+        .usl-mobile-logo {
+            margin-bottom: clamp(10px, 2.5vw, 14px);
+            .usl-logo-image {
+                width: clamp(60px, 17vw, 100px);
+                height: clamp(60px, 17vw, 100px);
+            }
+        }
+        .oe_login_form, .oe_signup_form, .oe_reset_password_form { padding: 20px 14px; }
+    }
+
+    /* ===================================================================
+       13.  ANIMATIONS
+       =================================================================== */
+    @keyframes usl-fade-in {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+    @keyframes usl-slide-up {
+        from { opacity: 0; transform: translateY(18px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes usl-slide-left {
+        from { opacity: 0; transform: translateX(-14px); }
+        to   { opacity: 1; transform: translateX(0); }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:has(.usl-login-shell) .usl-login-branding,
+    body:has(.usl-login-shell) .usl-feature,
+    body:has(.usl-login-shell) .oe_login_form,
+    body:has(.usl-login-shell) .oe_signup_form,
+    body:has(.usl-login-shell) .oe_reset_password_form,
+    body:has(.usl-login-shell) .o_user_switch {
+        animation: none !important;
+    }
+}
+
+/* ===================================================================
+   DATABASE MANAGER / SELECTOR PAGE
+   =================================================================== */
+body:has(.o_database_list):not(:has(.usl-login-shell)) {
+    margin: 0 !important;
+    min-height: 100vh !important;
+    background:
+        radial-gradient(900px 600px at 88% -8%, rgba(74, 111, 165, 0.16), transparent 60%),
+        radial-gradient(700px 500px at 6% 108%, rgba(74, 111, 165, 0.12), transparent 58%),
+        linear-gradient(160deg, #E9EDF3 0%, var(--usl-bg, #F1F3F6) 100%) !important;
+
+    header, footer, nav, .navbar, #wrapwrap > header, #wrapwrap > footer,
+    .o_footer, .o_header, .o_menu_sections { display: none !important; }
+
+    .o_database_list {
+        max-width: 520px !important;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.9) !important;
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.7) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 24px 70px -24px rgba(30, 41, 54, 0.30) !important;
+        padding: 28px !important;
+    }
+    .o_database_list[style*="max-width"] { max-width: 520px !important; }
+}

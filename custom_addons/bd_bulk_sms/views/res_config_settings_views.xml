@@ -1,0 +1,42 @@
+<odoo>
+    <record id="res_config_settings_view_form_bd_bulk_sms" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.bd.bulk.sms</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="BD Bulk SMS" string="BD Bulk SMS" name="bd_bulk_sms">
+                    <block title="SMS Gateway (BulkSMS BD)" name="bd_bulk_sms_setting_container">
+                        <setting id="bd_bulk_sms_enabled_setting" string="Enable SMS Sending" help="Master switch — matches SMS_ENABLED">
+                            <field name="bd_bulk_sms_enabled"/>
+                        </setting>
+                        <setting id="bd_bulk_sms_company_active_setting" string="Send all Odoo SMS via BulkSMS BD"
+                                 help="Routes every SMS sent anywhere in Odoo (contacts, contracts, employees, reminders, ...) through this gateway instead of Odoo IAP.">
+                            <field name="bd_bulk_sms_company_active"/>
+                        </setting>
+                        <setting id="bd_bulk_sms_provider_setting" string="SMS Provider" help="Free-text label only, e.g. 'bulk' — matches your SMS_PROVIDER value.">
+                            <field name="bd_bulk_sms_provider"/>
+                        </setting>
+                        <setting id="bd_bulk_sms_from_number_setting" string="From Number" help="Matches your SMS_FROM value, kept for reference/reporting.">
+                            <field name="bd_bulk_sms_from_number"/>
+                        </setting>
+                        <setting id="bd_bulk_sms_bulksms_api_key_setting" string="BulkSMS BD API Key">
+                            <field name="bd_bulk_sms_bulksms_api_key" password="True"/>
+                        </setting>
+                        <setting id="bd_bulk_sms_bulksms_sender_id_setting" string="BulkSMS BD Sender ID">
+                            <field name="bd_bulk_sms_bulksms_sender_id"/>
+                        </setting>
+                        <setting id="bd_bulk_sms_test_connection" string="Test Connection"
+                                 help="Probe BulkSMS BD credentials (no SMS credit consumed) — shows a green/red toast with the result.">
+                            <button name="action_test_connection"
+                                    type="object"
+                                    string="Test Connection"
+                                    icon="fa-plug"
+                                    class="btn-link"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

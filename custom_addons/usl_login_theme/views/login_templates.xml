@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+    UniSoft ERP - Premium Enterprise Login Redesign (isolated module)
+
+    Scope: /web/login (and every page rendered through web.login_layout
+    - reset password, signup, etc.)
+
+    Strategy (upgrade-safe, no core edits):
+      1. Favicon - injected into web.frontend_layout.
+      2. Split-screen shell - inherits web.login_layout and replaces the
+         single .container.py-5 node with a two-column layout. The login
+         content is preserved verbatim via t-out="0" (CSRF, redirect,
+         OAuth, Passkey, multi-db, auth_signup links all keep working
+         untouched).
+      3. Card chrome - inherits web.login to add the card title, a
+         "Remember me / Forgot password" row and the bottom help line.
+         The form fields themselves are never touched.
+
+    Priorities mirror the original implementation: 30 (split screen)
+    stays after auth_signup (16) and before/after auth_passkey (32)
+    exactly like the source project; 99 (card chrome) applies last so
+    every other web.login extension is still inside the card.
+    -->
+
+    <!-- 1. Favicon + stylesheet (direct static link — deliberately
+         NOT registered via the web.assets_frontend bundle: the
+         bundle's SCSS pipeline silently drops this module (ir_asset
+         never registers), so we serve the compiled CSS as a plain
+         static file. 100% independent of bundle cache/regeneration. -->
+    <template id="login_favicon" inherit_id="web.frontend_layout" name="USL Login Favicon + Styles" priority="16">
+        <xpath expr="//head" position="inside">
+            <link rel="icon" type="image/png"
+                href="/usl_login_theme/static/description/icon.png" />
+            <link rel="stylesheet" type="text/css"
+                href="/usl_login_theme/static/src/css/login.css" />
+        </xpath>
+    </template>
+
+    <!-- 2. Split-screen shell (branding + login stage).
+         priority=19: fires BEFORE website's priority-20 login_layout
+         override. Without website installed, the .container.py-5 node
+         is replaced directly. With website installed, website's
+         priority-20 override then wraps the result in
+         website.layout — the login form keeps rendering inside the
+         shell (verified: shell + form both render in both modes). -->
+    <template id="login_split_screen" inherit_id="web.login_layout" name="USL Login - Split Screen" priority="19">
+        <xpath expr="//div[hasclass('container') and hasclass('py-5')]" position="replace">
+            <div class="usl-login-shell">
+                <!-- LEFT - Branding (hidden on mobile) -->
+                <aside class="usl-login-branding">
+                    <div class="usl-branding-top">
+                        <a class="usl-brand-logo" href="/"
+                            t-att-aria-label="'UniSoft Systems Limited - Home'">
+                            <img
+                                class="usl-logo-image"
+                                src="/usl_login_theme/static/img/unisoft.png"
+                                alt="UniSoft Systems Limited"
+                            />
+                            <span class="usl-brand-name">UNISOFT <span
+                                    class="usl-brand-name-accent">SYSTEMS</span> LIMITED</span>
+                        </a>
+                    </div>
+
+                    <div class="usl-branding-body">
+                        <h1 class="usl-welcome-title">Welcome Back</h1>
+                        <p class="usl-welcome-subtitle">
+                            Securely access your UniSoft ERP workspace.
+                        </p>
+
+                        <ul class="usl-features">
+                            <li class="usl-feature">
+                                <span class="usl-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="11" width="18" height="11" rx="2.5" />
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                    </svg>
+                                </span>
+                                <span class="usl-feature-text">
+                                    <strong>Enterprise Security</strong>
+                                    <em>Industry-grade authentication and secure access.</em>
+                                </span>
+                            </li>
+                            <li class="usl-feature">
+                                <span class="usl-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z" />
+                                    </svg>
+                                </span>
+                                <span class="usl-feature-text">
+                                    <strong>Fast and Intelligent</strong>
+                                    <em>Built for speed and productivity.</em>
+                                </span>
+                            </li>
+                            <li class="usl-feature">
+                                <span class="usl-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M3 3v18h18" />
+                                        <path d="M7 15l4-4 3 3 5-6" />
+                                    </svg>
+                                </span>
+                                <span class="usl-feature-text">
+                                    <strong>Integrated Business Platform</strong>
+                                    <em>Finance, HR, CRM, Inventory, Projects and more.</em>
+                                </span>
+                            </li>
+                            <li class="usl-feature">
+                                <span class="usl-feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path
+                                            d="M17.5 19a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.6-1.5A4 4 0 0 0 6.5 19z" />
+                                    </svg>
+                                </span>
+                                <span class="usl-feature-text">
+                                    <strong>Cloud Ready</strong>
+                                    <em>Access your ERP securely from anywhere.</em>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="usl-branding-footer">
+                        <span class="usl-copyright">(c) 2026 UniSoft Systems Limited</span>
+                        <nav class="usl-legal-nav" t-att-aria-label="'Legal'">
+                            <a href="/privacy">Privacy Policy</a>
+                            <a href="/terms">Terms of Service</a>
+                            <a href="/contactus">Support</a>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- RIGHT - Login stage -->
+                <section class="usl-login-stage">
+                    <a class="usl-mobile-logo" href="/"
+                        t-att-aria-label="'UniSoft Systems Limited - Home'">
+                        <img
+                            class="usl-logo-image"
+                            src="/usl_login_theme/static/img/unisoft.png"
+                            alt="UniSoft Systems Limited"
+                        />
+                    </a>
+                    <div class="usl-login-content" t-out="0" />
+                </section>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- 3. Card chrome injected into web.login -->
+    <template id="login_card_chrome" inherit_id="web.login" name="USL Login - Card Chrome" priority="99">
+        <xpath expr="//form[@role='form']/input[@name='csrf_token']" position="after">
+            <div class="usl-card-head">
+                <h2 class="usl-card-title">Sign in to UniSoft ERP</h2>
+                <p class="usl-card-subtitle">Enter your credentials to access your account.</p>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[hasclass('oe_login_buttons')]" position="before">
+            <div class="usl-form-options">
+                <label class="usl-remember">
+                    <input type="checkbox" class="usl-remember-input"
+                        t-att-aria-label="'Remember me on this device'" />
+                    <span class="usl-remember-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12l5 5L20 7" />
+                        </svg>
+                    </span>
+                    <span class="usl-remember-label">Remember me</span>
+                </label>
+                <a class="usl-forgot" t-attf-href="/web/reset_password?{{ keep_query() }}">Forgot
+                    password?</a>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[hasclass('oe_login_buttons')]" position="after">
+            <p class="usl-card-help">
+                <span class="usl-card-help-label">Need access?</span> Please contact your system
+                administrator. </p>
+        </xpath>
+    </template>
+
+    <!-- 4. Website-installed path: website's priority-20 override
+         wraps login in website.layout via a t-call replace, which
+         DROPS our shell (the replace nukes the original body). This
+         companion override re-wraps the website.login_layout's
+         <div class="oe_website_login_container"> content in our
+         split-screen shell. priority=99 fires AFTER website's own
+         priority-20. The shell's t-out="0" renders the login form
+         (which flows through oe_website_login_container's t-out="0"). -->
+    <template id="login_split_screen_website" inherit_id="website.login_layout" name="USL Login - Split Screen (website)" priority="99">
+        <xpath expr="//div[hasclass('oe_website_login_container')]" position="replace">
+            <div class="usl-login-shell">
+                <t t-call="usl_login_theme.usl_login_branding"/>
+                <section class="usl-login-stage">
+                    <a class="usl-mobile-logo" href="/"
+                        t-att-aria-label="'UniSoft Systems Limited - Home'">
+                        <img class="usl-logo-image"
+                            src="/usl_login_theme/static/img/unisoft.png"
+                            alt="UniSoft Systems Limited" />
+                    </a>
+                    <div class="usl-login-content">
+                        <div class="oe_website_login_container" t-out="0"/>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Branding panel shared by the website path above (the
+         no-website path inlines it in login_split_screen directly). -->
+    <template id="usl_login_branding">
+        <aside class="usl-login-branding">
+            <div class="usl-branding-top">
+                <a class="usl-brand-logo" href="/"
+                    t-att-aria-label="'UniSoft Systems Limited - Home'">
+                    <img class="usl-logo-image"
+                        src="/usl_login_theme/static/img/unisoft.png"
+                        alt="UniSoft Systems Limited" />
+                    <span class="usl-brand-name">UNISOFT <span
+                            class="usl-brand-name-accent">SYSTEMS</span> LIMITED</span>
+                </a>
+            </div>
+            <div class="usl-branding-body">
+                <h1 class="usl-welcome-title">Welcome Back</h1>
+                <p class="usl-welcome-subtitle">
+                    Securely access your UniSoft ERP workspace.
+                </p>
+                <ul class="usl-features">
+                    <li class="usl-feature">
+                        <span class="usl-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="11" width="18" height="11" rx="2.5" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                        </span>
+                        <span class="usl-feature-text">
+                            <strong>Enterprise Security</strong>
+                            <em>Industry-grade authentication and secure access.</em>
+                        </span>
+                    </li>
+                    <li class="usl-feature">
+                        <span class="usl-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z" />
+                            </svg>
+                        </span>
+                        <span class="usl-feature-text">
+                            <strong>Fast and Intelligent</strong>
+                            <em>Built for speed and productivity.</em>
+                        </span>
+                    </li>
+                    <li class="usl-feature">
+                        <span class="usl-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 3v18h18" />
+                                <path d="M7 15l4-4 3 3 5-6" />
+                            </svg>
+                        </span>
+                        <span class="usl-feature-text">
+                            <strong>Integrated Business Platform</strong>
+                            <em>Finance, HR, CRM, Inventory, Projects and more.</em>
+                        </span>
+                    </li>
+                    <li class="usl-feature">
+                        <span class="usl-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17.5 19a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.6-1.5A4 4 0 0 0 6.5 19z" />
+                            </svg>
+                        </span>
+                        <span class="usl-feature-text">
+                            <strong>Cloud Ready</strong>
+                            <em>Access your ERP securely from anywhere.</em>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            <div class="usl-branding-footer">
+                <span class="usl-copyright">(c) 2026 UniSoft Systems Limited</span>
+                <nav class="usl-legal-nav" t-att-aria-label="'Legal'">
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/terms">Terms of Service</a>
+                    <a href="/contactus">Support</a>
+                </nav>
+            </div>
+        </aside>
+    </template>
+</odoo>

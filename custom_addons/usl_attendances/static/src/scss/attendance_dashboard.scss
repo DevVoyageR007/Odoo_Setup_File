@@ -1,0 +1,1943 @@
+/* ==========================================================================
+   HR Attendance Dashboard — Complete component styling
+   ==========================================================================
+   Self-contained design tokens — NO external theme dependency.
+   All variables use !default so themes can override them before this file
+   is compiled.  When no theme is present the defaults produce a dark
+   glassmorphism look (the dashboard's original design language).
+   ========================================================================== */
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Theme-independent design tokens
+// ═══════════════════════════════════════════════════════════════════════════
+// CSS custom properties with light-dark() provide automatic light/dark
+// adaptation.  SCSS variables reference those properties so the existing
+// code below compiles unchanged while adapting at runtime.
+//
+// On light themes:  opaque cards, dark text, light borders, subtle shadows
+// On dark themes:   glassmorphism (semi-transparent + blur), white text
+// ═══════════════════════════════════════════════════════════════════════════
+
+// ── SCSS variables (compile-time, reference CSS custom properties) ───────
+$text-white:       var(--usl-dash-text, #1a1a2e) !default;
+$text-muted:       var(--usl-dash-text-muted, #6b7280) !default;
+
+$glass-bg-light:   var(--usl-dash-bg-card, #ffffff) !default;
+$glass-bg-medium:  var(--usl-dash-bg-medium, rgba(0,0,0,0.02)) !default;
+$glass-bg-darker:  var(--usl-dash-bg-darker, #f9fafb) !default;
+$glass-dropdown:   var(--usl-dash-bg-dropdown, #ffffff) !default;
+
+$glass-border:       var(--usl-dash-border, #e5e7eb) !default;
+$glass-border-light: var(--usl-dash-border-light, #d1d5db) !default;
+
+$primary-color:    var(--usl-dash-accent, #06bea0) !default;
+$primary-gradient: var(--usl-dash-accent-gradient, linear-gradient(90deg, rgba(6,190,160,0.6), rgba(10,160,140,0.5))) !default;
+$hover-bg:         var(--usl-dash-bg-hover, rgba(0,0,0,0.04)) !default;
+
+$shadow-medium: var(--usl-dash-shadow, 0 4px 16px rgba(0,0,0,0.06)) !default;
+$shadow-heavy:  var(--usl-dash-shadow-heavy, 0 12px 40px rgba(0,0,0,0.10)) !default;
+
+$radius-sm:   var(--usl-dash-radius-sm, 12px) !default;
+$radius-md:   var(--usl-dash-radius-md, 18px) !default;
+$radius-xl:   var(--usl-dash-radius-xl, 26px) !default;
+$radius-pill: var(--usl-dash-radius-pill, 999px) !default;
+
+$blur-light:  30px !default;
+$blur-medium: 35px !default;
+$blur-heavy:  40px !default;
+
+$transition-base: var(--usl-dash-transition, all 0.25s ease) !default;
+
+// ── Mixins (local — degrade naturally on light themes) ───────────────────
+@mixin glass-effect($bg, $blur) {
+    background: $bg !important;
+    // Backdrop-filter is gated behind a CSS custom property: light themes
+    // set it to "none" (opaque cards → nothing to blur), dark themes set it
+    // to the full glass blur.  Eliminates unnecessary compositor work.
+    backdrop-filter: var(--usl-dash-backdrop-filter, none) !important;
+}
+
+@mixin glass-border($color: $glass-border) {
+    border: 1px solid $color !important;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CSS custom properties (runtime — light/dark via light-dark())
+// Defined on the component root.  Themes may override on :root / body.
+// ═══════════════════════════════════════════════════════════════════════════
+
+.usl-attendance-dashboard {
+    // ═══════════════════════════════════════════════════════════════════
+    // CSS custom properties — automatic light/dark via light-dark()
+    // Fallbacks match the original dark glassmorphism design.
+    // Themes may override on :root / body / .o_xx_dark classes.
+    // ═══════════════════════════════════════════════════════════════════
+
+    // ── Text colors ─────────────────────────────────────────────────
+    --usl-dash-text: #1a1a2e;
+    --usl-dash-text-muted: #6b7280;
+
+    // ── Card / panel backgrounds ────────────────────────────────────
+    // Opaque on light → glass on dark
+    --usl-dash-bg-card: #ffffff;
+    --usl-dash-bg-medium: rgba(0, 0, 0, 0.02);
+    --usl-dash-bg-darker: #f9fafb;
+    --usl-dash-bg-dropdown: #ffffff;
+    --usl-dash-bg-hover: rgba(0, 0, 0, 0.04);
+    --usl-dash-bg-input: #ffffff;
+    --usl-dash-bg-overlay: rgba(0, 0, 0, 0.3);
+
+    // ── Sticky surfaces (matrix date header + frozen employee column) ──
+    // MUST be fully opaque: these cells mask the content that scrolls
+    // underneath them.  The old rgba() values let the attendance cells
+    // (status colors, OT text) bleed through behind the frozen labels
+    // while scrolling, making dates and employee names unreadable.
+    --usl-dash-bg-sticky: #ffffff;
+    --usl-dash-bg-sticky-zebra: #f9fafb;
+    --usl-dash-bg-sticky-hover: #e9ebee;
+
+    // ── Borders ─────────────────────────────────────────────────────
+    --usl-dash-border: #e5e7eb;
+    --usl-dash-border-light: #d1d5db;
+
+    // ── Accent (teal — works on both light and dark) ───────────────
+    --usl-dash-accent: #06bea0;
+    --usl-dash-accent-gradient: linear-gradient(90deg, rgba(6, 190, 160, 0.6), rgba(10, 160, 140, 0.5));
+    --usl-dash-accent-soft: rgba(6, 190, 160, 0.15);
+
+    // ── Shadows ─────────────────────────────────────────────────────
+    --usl-dash-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    --usl-dash-shadow-heavy: 0 12px 40px rgba(0, 0, 0, 0.10);
+
+    // ── Radii ───────────────────────────────────────────────────────
+    --usl-dash-radius-sm: 12px;
+    --usl-dash-radius-md: 18px;
+    --usl-dash-radius-xl: 26px;
+    --usl-dash-radius-pill: 999px;
+
+    // ── Motion ──────────────────────────────────────────────────────
+    --usl-dash-transition: all 0.25s ease;
+    --usl-dash-backdrop-filter: none;  // none in light mode; glass blur in dark
+
+    // ═══════════════════════════════════════════════════════════════
+    // Base layout
+    // ═══════════════════════════════════════════════════════════════
+
+    // Override .o_action { overflow: hidden; display: flex; flex-flow: column }
+    // The dashboard IS the .o_action container (client action via ActionContainer),
+    // so we must switch to block layout and enable scrolling explicitly.
+    display: block !important;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px;
+    padding-bottom: 40px;
+    font-family: inherit;
+    font-size: 13px;
+    color: $text-white;
+    background: transparent;   // inherits body background (light or dark)
+    -webkit-overflow-scrolling: touch;
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--usl-dash-text-muted, rgba(255, 255, 255, 0.25)) transparent;
+    }
+
+    // ── Loading ───────────────────────────────────────────────────────
+    .dashboard-loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 60vh;
+        gap: 16px;
+        color: $text-muted;
+
+        &__spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid $glass-border;
+            border-top-color: $primary-color;
+            border-radius: 50%;
+            animation: dash-spin 0.8s linear infinite;
+        }
+        p { color: $text-muted; }
+    }
+    @keyframes dash-spin { to { transform: rotate(360deg); } }
+
+    // ── Error ─────────────────────────────────────────────────────────
+    .dashboard-error {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 60vh;
+        gap: 12px;
+        text-align: center;
+        color: $text-muted;
+
+        .fa-exclamation-circle { font-size: 3rem; color: #EF4444; }
+        h4 { margin: 0; color: $text-white; }
+        p { color: $text-muted; max-width: 400px; }
+    }
+
+    // ── Empty state: no employee linked to the logged-in user ─────────
+    .dashboard-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 60vh;
+        gap: 12px;
+        text-align: center;
+        color: $text-muted;
+
+        &__icon {
+            width: 88px;
+            height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: $glass-bg-light;
+            border: 1px solid $glass-border;
+
+            i { font-size: 2.6rem; color: $primary-color; }
+        }
+        h4 { margin: 0; color: $text-white; }
+        p { color: $text-muted; max-width: 420px; }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // DEVICE STATUS BAR
+    // ══════════════════════════════════════════════════════════════════
+    .usl-ds-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+        padding: 8px 14px;
+        @include glass-effect($glass-bg-light, $blur-light);
+        @include glass-border;
+        border-radius: $radius-md;
+        font-size: 0.72rem;
+
+        &__label {
+            color: $text-muted;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 4px;
+        }
+        &__summary {
+            margin-left: auto;
+            color: $text-muted;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+    }
+    .usl-ds-chip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 10px;
+        border-radius: $radius-pill;
+        background: $glass-bg-darker;
+        border: 1px solid $glass-border;
+        white-space: nowrap;
+
+        &__dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        &--online .usl-ds-chip__dot { background: #22C55E; box-shadow: 0 0 6px rgba(34,197,94,0.5); }
+        &--offline .usl-ds-chip__dot { background: #EF4444; box-shadow: 0 0 6px rgba(239,68,68,0.5); }
+        &__name { font-weight: 600; color: $text-white; }
+        &__model { color: $text-muted; font-size: 0.68rem; }
+        &__stats { color: $primary-color; }
+        &__sync { color: $text-muted; font-size: 0.68rem; }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // HEADER
+    // ══════════════════════════════════════════════════════════════════
+    .dashboard-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 24px;
+
+        &__left {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+            h2 {
+                margin: 0;
+                font-size: 1.35rem;
+                font-weight: 700;
+                color: $text-white;
+                letter-spacing: -0.3px;
+            }
+        }
+        &__badge {
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: $radius-pill;
+            background: $glass-bg-light;
+            color: $primary-color;
+            font-weight: 600;
+            backdrop-filter: var(--usl-dash-backdrop-filter, none);
+        }
+        &__dot { color: $text-muted; }
+        &__period { font-size: 0.82rem; color: $text-muted; }
+        &__right {
+            display: flex;
+            gap: 8px;
+            .btn-outline-secondary {
+                @include glass-effect($glass-bg-light, $blur-light);
+                @include glass-border;
+                color: $text-white;
+                border-radius: $radius-sm;
+                &:hover { @include glass-effect($hover-bg, $blur-medium); }
+            }
+            .btn-outline-primary {
+                @include glass-effect($glass-bg-light, $blur-light);
+                @include glass-border;
+                color: $primary-color;
+                border-radius: $radius-sm;
+                border-color: $primary-color !important;
+                &:hover {
+                    background: $primary-gradient !important;
+                    color: $text-white !important;
+                }
+            }
+        }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // KPI CARDS
+    // ══════════════════════════════════════════════════════════════════
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 16px;
+        margin-bottom: 20px;
+        @media (max-width: 1400px) { grid-template-columns: repeat(3, 1fr); }
+        @media (max-width: 768px)  { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 480px)  { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+        position: relative;
+        @include glass-effect($glass-bg-light, $blur-medium);
+        @include glass-border;
+        border-radius: $radius-xl;
+        padding: 18px 16px;
+        overflow: hidden;
+        cursor: default;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: $shadow-medium;
+            background: $glass-bg-light !important;
+        }
+        &__accent {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+        }
+        &__body {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        &__icon-wrap {
+            width: 44px; height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            &--neutral  { background: $glass-bg-darker; color: $text-muted; }
+            &--success  { background: rgba(34, 197, 94, 0.2);  color: #22C55E; }
+            &--danger   { background: rgba(239, 68, 68, 0.2);  color: #EF4444; }
+            &--warning  { background: rgba(245, 158, 11, 0.2); color: #F59E0B; }
+            &--info     { background: rgba(59, 130, 246, 0.2); color: #3B82F6; }
+            &--purple   { background: rgba(139, 92, 246, 0.2); color: #8B5CF6; }
+        }
+        &__text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        &__label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: $text-muted;
+            font-weight: 500;
+        }
+        &__value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: $text-white;
+            line-height: 1.2;
+        }
+        &__trend {
+            font-size: 0.72rem;
+            font-weight: 600;
+            margin-top: 1px;
+            &.up { color: #22C55E; }
+        }
+        &--neutral .kpi-card__accent { background: $text-muted; }
+        &--success .kpi-card__accent { background: #22C55E; }
+        &--danger  .kpi-card__accent { background: #EF4444; }
+        &--warning .kpi-card__accent { background: #F59E0B; }
+        &--info    .kpi-card__accent { background: #3B82F6; }
+        &--purple  .kpi-card__accent { background: #8B5CF6; }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // DEPARTMENT BREAKDOWN CARDS
+    // ══════════════════════════════════════════════════════════════════
+    .usl-db-row {
+        margin-bottom: 20px;
+        &__title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: $text-muted;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 10px 4px;
+        }
+    }
+    .usl-db-scroll {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+    .usl-db-card {
+        flex: 0 0 180px;
+        @include glass-effect($glass-bg-light, $blur-light);
+        @include glass-border;
+        border-radius: $radius-md;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 160px;
+
+        &__name {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: $text-white;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        &__count {
+            font-size: 1rem;
+            font-weight: 700;
+            color: $text-white;
+        }
+        &__present { color: #4ade80; }
+        &__total { color: $text-muted; font-weight: 400; }
+        &__label {
+            font-size: 0.65rem;
+            color: $text-muted;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+        &__bar {
+            height: 4px;
+            background: $glass-bg-darker;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        &__fill {
+            height: 100%;
+            background: $primary-gradient;
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+        &__rate {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: $primary-color;
+        }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // FILTER CARD — one card, aligned rows:
+    //   period pills · ROW 1 organisational (4) · ROW 2 attendance (5)
+    // ══════════════════════════════════════════════════════════════════
+    .filter-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+        padding: 12px 16px;
+        position: relative;
+        z-index: 100;
+        @include glass-effect($glass-bg-medium, $blur-light);
+        @include glass-border;
+        border-radius: $radius-md;
+        &__pills { display: flex; gap: 4px; flex-wrap: wrap; }
+        &__selects {
+            display: flex; gap: 8px; flex-wrap: wrap;
+            .form-select-sm {
+                font-size: 0.8rem;
+                padding: 5px 28px 5px 10px;
+                border-radius: $radius-sm;
+                border-color: $glass-border;
+                background: $glass-bg-light;
+                color: $text-white;
+                min-width: 140px;
+                cursor: pointer;
+                backdrop-filter: var(--usl-dash-backdrop-filter, none);
+                &:focus {
+                    border-color: $primary-color !important;
+                    box-shadow: 0 0 0 2px rgba(6, 190, 160, 0.2) !important;
+                    outline: none;
+                }
+                option { background: $glass-dropdown; color: $text-white; }
+            }
+        }
+        // Two aligned filter rows — CSS grid keeps equal spacing and
+        // consistent control widths without stretching the card height.
+        &__grid {
+            display: grid;
+            gap: 10px 12px;
+            align-items: end;
+            &--org        { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            &--attendance { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        }
+    }
+
+    // One labelled filter control — label above, select fills the cell.
+    .filter-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+        position: relative;
+
+        &:focus-within,
+        &:has(.usl-searchable-select--open) {
+            z-index: 30;
+        }
+
+        &__label {
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: $text-muted;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .usl-searchable-select {
+            min-width: 0;
+            width: 100%;
+            &__input { width: 100%; }
+        }
+    }
+
+    .filter-pill {
+        padding: 5px 14px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        border-radius: $radius-pill;
+        border: 1px solid $glass-border;
+        background: $glass-bg-darker;
+        color: $text-muted;
+        cursor: pointer;
+        transition: $transition-base;
+        white-space: nowrap;
+        &:hover {
+            background: $hover-bg;
+            color: $text-white;
+            border-color: $glass-border-light;
+        }
+        &--active {
+            background: $primary-gradient !important;
+            color: $text-white;
+            border-color: transparent;
+            backdrop-filter: var(--usl-dash-backdrop-filter, none);
+            &:hover { background: $primary-color !important; color: $text-white; }
+        }
+    }
+
+    // ── Controlled wrapping on narrower screens ────────────────────────
+    @media (max-width: 1500px) {
+        .filter-bar__grid--attendance { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1250px) {
+        .filter-bar__grid--org,
+        .filter-bar__grid--attendance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // DASHBOARD MAIN LAYOUT (matrix + sidebar)
+    // ══════════════════════════════════════════════════════════════════
+    .dashboard-main {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+
+        @media (max-width: 1200px) {
+            flex-direction: column;
+        }
+
+        &__matrix {
+            flex: 1;
+            min-width: 0;
+        }
+        &__sidebar {
+            flex: 0 0 340px;
+            min-width: 0;
+            @media (max-width: 1200px) {
+                flex: 0 0 auto;
+                max-height: 360px;
+            }
+        }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // PANEL — glass card
+    // ══════════════════════════════════════════════════════════════════
+    .panel {
+        @include glass-effect($glass-bg-light, $blur-medium);
+        @include glass-border;
+        border-radius: $radius-xl;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+        &__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-bottom: 1px solid $glass-border;
+            h5 {
+                margin: 0;
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: $text-white;
+                .fa { color: $primary-color; }
+            }
+            &-meta {
+                font-size: 0.72rem;
+                color: $text-muted;
+                font-weight: 500;
+            }
+        }
+        &__body {
+            color: $text-white;
+            &--flush  { padding: 0; }
+            &--scroll {
+                max-height: 360px;
+                overflow-y: auto;
+                padding: 12px 16px;
+            }
+        }
+
+        &__empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 16px;
+            color: $text-muted;
+            gap: 8px;
+            text-align: center;
+            &--sm { padding: 20px 16px; font-size: 0.8rem; }
+            .fa { color: $text-muted; }
+        }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // ACTIVITY FEED
+    // ══════════════════════════════════════════════════════════════════
+    .usl-af-panel {
+        position: sticky;
+        top: 0;
+        margin-bottom: 0;
+    }
+    .usl-af-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--usl-dash-border, rgba(255, 255, 255, 0.08));
+
+        &:last-child { border-bottom: none; }
+
+        &__avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid $glass-border;
+        }
+        &__body { flex: 1; min-width: 0; }
+        &__name {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: $text-white;
+            cursor: pointer;
+            &:hover { color: $primary-color; }
+        }
+        &__meta {
+            display: flex;
+            gap: 8px;
+            font-size: 0.68rem;
+            color: $text-muted;
+            margin-top: 2px;
+        }
+        &__punch-icon {
+            margin-right: 3px;
+            font-size: 0.7rem;
+        }
+        &__device {
+            color: $text-muted;
+            &::before { content: '· '; }
+        }
+        &__right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+        &__time {
+            font-size: 0.68rem;
+            color: $text-muted;
+            white-space: nowrap;
+        }
+        &__badges {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // CELL DETAIL POPOVER
+    // ══════════════════════════════════════════════════════════════════
+    .usl-cp-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+    }
+    .usl-cp-popover {
+        position: fixed;
+        z-index: 1051;
+        width: 360px;
+        max-height: 340px;
+        overflow-y: auto;
+        @include glass-effect($glass-dropdown, $blur-heavy);
+        @include glass-border;
+        border-radius: $radius-md;
+        box-shadow: $shadow-heavy;
+        font-size: 0.75rem;
+
+        &__header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-bottom: 1px solid $glass-border;
+            font-size: 0.82rem;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            background: inherit;
+            backdrop-filter: var(--usl-dash-backdrop-filter, none);
+            z-index: 1;
+        }
+        &__date { color: $text-muted; font-weight: 400; margin-left: auto; }
+        &__close {
+            background: none;
+            border: none;
+            color: $text-muted;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0 4px;
+            line-height: 1;
+            &:hover { color: $text-white; }
+        }
+        &__body { padding: 8px 0; }
+        &__spinner {
+            display: block;
+            width: 24px; height: 24px;
+            margin: 16px auto;
+            border: 2px solid $glass-border;
+            border-top-color: $primary-color;
+            border-radius: 50%;
+            animation: dash-spin 0.6s linear infinite;
+        }
+        &__empty {
+            text-align: center;
+            color: $text-muted;
+            padding: 16px;
+            font-size: 0.78rem;
+        }
+    }
+    .usl-cp-punch {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        font-size: 0.75rem;
+        color: $text-white;
+        border-bottom: 1px solid rgba(255,255,255,0.03);
+
+        &:last-child { border-bottom: none; }
+        &__time { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 56px; }
+        &__icon { font-size: 0.7rem; }
+        &__type { font-size: 0.7rem; font-weight: 500; color: $text-muted; min-width: 52px; }
+        &__device { font-size: 0.68rem; color: $text-muted; margin-left: auto; }
+        &__notes {
+            font-size: 0.65rem;
+            color: $text-muted;
+            font-style: italic;
+            display: block;
+            width: 100%;
+            margin-top: 2px;
+        }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // EMPLOYEE DETAIL MODAL
+    // ══════════════════════════════════════════════════════════════════
+    .usl-em-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: var(--usl-dash-bg-overlay, rgba(0,0,0,0.3));
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .usl-em-modal {
+        width: 560px;
+        max-width: 95vw;
+        max-height: 85vh;
+        overflow-y: auto;
+        @include glass-effect($glass-dropdown, $blur-heavy);
+        @include glass-border;
+        border-radius: $radius-xl;
+        box-shadow: $shadow-heavy;
+
+        &__loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            gap: 12px;
+            color: $text-muted;
+        }
+        &__header {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 20px 20px 16px;
+            border-bottom: 1px solid $glass-border;
+        }
+        &__avatar {
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid $glass-border;
+        }
+        &__titles {
+            flex: 1;
+            h3 { margin: 0 0 2px; font-size: 1.1rem; font-weight: 700; color: $text-white; }
+        }
+        &__dept {
+            display: inline-block;
+            font-size: 0.78rem;
+            color: $primary-color;
+            font-weight: 500;
+            &::after { content: ' · '; color: $text-muted; }
+        }
+        &__role {
+            font-size: 0.78rem;
+            color: $text-muted;
+        }
+        &__code {
+            display: block;
+            font-size: 0.7rem;
+            color: $text-muted;
+            margin-top: 3px;
+            font-family: monospace;
+        }
+        &__close {
+            background: none;
+            border: none;
+            color: $text-muted;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0 4px;
+            line-height: 1;
+            &:hover { color: $text-white; }
+        }
+        &__body { padding: 16px 20px; }
+    }
+
+    .usl-em-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+    .usl-em-info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: $text-muted;
+            font-weight: 500;
+        }
+        span {
+            font-size: 0.82rem;
+            color: $text-white;
+            font-weight: 500;
+        }
+    }
+
+    .usl-em-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+    .usl-em-stat {
+        text-align: center;
+        padding: 12px 8px;
+        border-radius: $radius-md;
+        background: $glass-bg-darker;
+        &__value {
+            display: block;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: $text-white;
+        }
+        &__label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: $text-muted;
+        }
+        &--present .usl-em-stat__value { color: #4ade80; }
+        &--late .usl-em-stat__value { color: #fbbf24; }
+        &--absent .usl-em-stat__value { color: #f87171; }
+        &--hours .usl-em-stat__value { color: $primary-color; }
+    }
+
+    // ── 30-day mini calendar ──────────────────────────────────────────
+    .usl-em-calendar__title {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: $text-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 20px 0 10px;
+    }
+    .usl-em-calendar {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 3px;
+    }
+    .usl-em-calendar__cell {
+        aspect-ratio: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        font-size: 0.65rem;
+        background: $glass-bg-darker;
+        color: $text-muted;
+        cursor: default;
+        &.mc-present { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+        &.mc-absent { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+        &.mc-late { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        &.mc-leave { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        &.mc-weekend { background: rgba(245, 158, 11, 0.08); color: #92400e; }
+        &.mc-holiday { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+        &.mc-halfday { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
+        &.mc-earlyout { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+        &.mc-future { background: transparent; color: var(--usl-dash-text-muted, rgba(0,0,0,0.12)); }
+    }
+    .usl-em-calendar__day { font-weight: 700; line-height: 1.1; }
+    .usl-em-calendar__label { font-size: 0.5rem; line-height: 1; }
+
+    // ══════════════════════════════════════════════════════════════════
+    // SELF-SERVICE — CSS Grid layout
+    // ══════════════════════════════════════════════════════════════════
+    // Section order (DOM):
+    //   1. .my-attendance-summary  — 7 KPI cards (above filters)
+    //   2. .filter-bar
+    //   3. .my-attendance-layout   — Profile (25%) | Calendar (42%) | Daily Detail (33%)
+    // ══════════════════════════════════════════════════════════════════
+
+    // ── KPI Summary (above filters) ──────────────────────────────────
+    .my-attendance-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(clamp(140px, 12vw, 180px), 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+
+        @media (max-width: 900px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        @media (max-width: 500px) {
+            grid-template-columns: 1fr;
+        }
+
+        &__card {
+            @include glass-effect($glass-bg-light, $blur-medium);
+            @include glass-border;
+            border-radius: $radius-xl;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: $shadow-medium;
+            }
+        }
+        &__icon {
+            width: clamp(40px, 3vw, 48px);
+            height: clamp(40px, 3vw, 48px);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            &--green  { background: rgba(34, 197, 94, 0.2);  color: #4ade80; }
+            &--red    { background: rgba(239, 68, 68, 0.2);  color: #f87171; }
+            &--yellow { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+            &--purple { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+        }
+        &__text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        &__label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: $text-muted;
+            font-weight: 500;
+        }
+        &__value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: $text-white;
+            line-height: 1.2;
+        }
+    }
+
+    // ── Row 1: Three primary widgets ──────────────────────────────────
+    .my-attendance-layout {
+        display: grid;
+        // Use fr units — NOT percentages — so the gap is subtracted *before*
+        // dividing the remaining space.  Percentages (25%+42%+33%=100%) + gap
+        // continually overflow the container by the gap total (~40px), and the
+        // dashboard root (.usl-attendance-dashboard) has overflow-x:hidden,
+        // which clips the right (Daily Detail) column.  fr units are gap-aware
+        // and never overflow: the available width is (container - gaps), and
+        // the fr ratios divide THAT.  min-width:0 on all children allows them
+        // to shrink below their content size when the viewport is narrow.
+        grid-template-columns: minmax(0, 25fr) minmax(0, 42fr) minmax(0, 33fr);
+        gap: 20px;
+        align-items: start;
+
+        @media (max-width: 1400px) {
+            grid-template-columns: minmax(0, 28fr) minmax(0, 40fr) minmax(0, 32fr);
+            gap: 16px;
+        }
+        @media (max-width: 1200px) {
+            grid-template-columns: minmax(0, 30fr) minmax(0, 38fr) minmax(0, 32fr);
+            gap: 14px;
+        }
+        @media (max-width: 1024px) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px;
+        }
+        @media (max-width: 640px) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+        }
+
+        &__left {
+            min-width: 0;
+            @media (max-width: 1024px) { grid-column: 1 / -1; }
+        }
+        &__middle {
+            min-width: 0;
+        }
+        &__right {
+            min-width: 0;
+        }
+    }
+
+    // Panels fill their grid area
+    .my-attendance-layout__left .panel,
+    .my-attendance-layout__middle .panel,
+    .my-attendance-layout__right .panel {
+        height: 100%;
+        margin-bottom: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // EMPLOYEE PROFILE CARD
+    // ══════════════════════════════════════════════════════════════════
+    .my-attendance-card {
+        .panel__body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 20px 20px;
+            gap: 0;
+        }
+        &__avatar {
+            width: clamp(64px, 5vw, 88px);
+            height: clamp(64px, 5vw, 88px);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid $primary-color;
+            box-shadow: 0 0 20px rgba(6, 190, 160, 0.25);
+            margin-bottom: 14px;
+        }
+        &__name {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: $text-white;
+            letter-spacing: -0.2px;
+            text-align: center;
+            line-height: 1.3;
+        }
+        &__id-badge {
+            display: inline-block;
+            font-size: 0.68rem;
+            padding: 2px 10px;
+            border-radius: $radius-pill;
+            background: rgba(6, 190, 160, 0.15);
+            color: $primary-color;
+            font-weight: 600;
+            margin-top: 6px;
+            font-family: monospace;
+        }
+        &__dept {
+            margin: 8px 0 2px;
+            font-size: 0.78rem;
+            color: $primary-color;
+            font-weight: 500;
+            text-align: center;
+        }
+        &__desig {
+            margin: 0 0 2px;
+            font-size: 0.73rem;
+            color: $text-muted;
+            text-align: center;
+        }
+        &__emp-type {
+            display: inline-block;
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: $radius-pill;
+            background: $glass-bg-darker;
+            color: $text-muted;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 12px;
+        }
+
+        // Today status badge
+        &__today-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            border-radius: $radius-pill;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 16px;
+            .dot {
+                width: 8px; height: 8px;
+                border-radius: 50%;
+                flex-shrink: 0;
+            }
+            &--present { background: rgba(34, 197, 94, 0.15); color: #4ade80; .dot { background: #22C55E; box-shadow: 0 0 6px rgba(34, 197, 94, 0.6); } }
+            &--absent  { background: rgba(239, 68, 68, 0.15); color: #f87171; .dot { background: #EF4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.6); } }
+            &--late, &--late_early { background: rgba(245, 158, 11, 0.15); color: #fbbf24; .dot { background: #F59E0B; box-shadow: 0 0 6px rgba(245, 158, 11, 0.6); } }
+            &--leave { background: rgba(59, 130, 246, 0.15); color: #60a5fa; .dot { background: #3B82F6; box-shadow: 0 0 6px rgba(59, 130, 246, 0.6); } }
+            &--weekend { background: rgba(245, 158, 11, 0.1); color: #fbbf24; .dot { background: #F59E0B; } }
+            &--early_out { background: rgba(249, 115, 22, 0.15); color: #fb923c; .dot { background: #F97316; box-shadow: 0 0 6px rgba(249, 115, 22, 0.6); } }
+        }
+
+        // Profile KPIs (3×2 grid)
+        &__kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            width: 100%;
+            padding-top: 16px;
+            border-top: 1px solid $glass-border;
+        }
+        &__kpi {
+            text-align: center;
+            padding: 10px 4px;
+        }
+        &__kpi-val {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: $text-white;
+            line-height: 1.2;
+        }
+        &__kpi-lbl {
+            display: block;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: $text-muted;
+            margin-top: 3px;
+            font-weight: 500;
+        }
+        &__kpi--present &__kpi-val { color: #4ade80; }
+        &__kpi--absent  &__kpi-val { color: #f87171; }
+        &__kpi--late    &__kpi-val { color: #fbbf24; }
+        &__kpi--hours   &__kpi-val { color: $primary-color; }
+        &__kpi--overtime &__kpi-val { color: #a78bfa; }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // CALENDAR — enlarged, dominant widget
+    // ══════════════════════════════════════════════════════════════════
+    .usl-calendar {
+        .panel__body {
+            flex: 1;
+        }
+        &__body {
+            padding: clamp(14px, 2vw, 24px);
+            display: flex;
+            flex-direction: column;
+        }
+        &__weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: clamp(4px, 0.5vw, 8px);
+            margin-bottom: clamp(4px, 0.5vw, 10px);
+            span {
+                text-align: center;
+                font-size: clamp(0.7rem, 0.9vw, 0.82rem);
+                font-weight: 600;
+                color: $text-muted;
+                text-transform: uppercase;
+                padding: clamp(6px, 0.8vw, 12px) 0;
+                letter-spacing: 0.3px;
+            }
+        }
+        &__grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: clamp(4px, 0.5vw, 8px);
+            flex: 1;
+        }
+        &__cell {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: $glass-bg-darker;
+            color: $text-muted;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+            padding: clamp(2px, 0.3vw, 6px);
+            min-height: 0;
+
+            &:hover {
+                transform: scale(1.08);
+                z-index: 2;
+                box-shadow: $shadow-medium;
+                background: $hover-bg;
+            }
+        }
+        &__num {
+            font-size: clamp(0.95rem, 1.3vw, 1.3rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        &__label {
+            font-size: clamp(0.58rem, 0.7vw, 0.72rem);
+            font-weight: 600;
+            line-height: 1;
+            margin-top: 2px;
+        }
+        &__loading {
+            display: flex;
+            justify-content: center;
+            padding: 24px;
+        }
+    }
+    // Calendar cell status colors
+    .usl-calendar__cell {
+        &.matrix-cell--present { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+        &.matrix-cell--absent { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+        &.matrix-cell--late { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        &.matrix-cell--leave { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        &.matrix-cell--weekend { background: rgba(245, 158, 11, 0.08); color: #92400e; }
+        &.matrix-cell--late-early { background: rgba(239, 68, 68, 0.35); color: #f87171; }
+        &.matrix-cell--missing-checkout { background: rgba(139, 92, 246, 0.3); color: #c4b5fd; }
+        &.matrix-cell--early-out { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+        &.matrix-cell--half-day { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
+        &.matrix-cell--future { background: transparent; color: var(--usl-dash-text-muted, rgba(0,0,0,0.12)); cursor: default; }
+        &--empty {
+            background: transparent;
+            cursor: default;
+            pointer-events: none;
+        }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // DAILY DETAIL PANEL — matches calendar height
+    // ══════════════════════════════════════════════════════════════════
+    .my-daily-detail {
+        &__summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 1px solid $glass-border;
+        }
+        &__summary-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            label {
+                font-size: 0.65rem;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                color: $text-muted;
+                font-weight: 500;
+            }
+            span {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: $text-white;
+                font-variant-numeric: tabular-nums;
+            }
+            &--accent span { color: $primary-color; }
+            &--success span { color: #4ade80; }
+            &--warning span { color: #fbbf24; }
+            &--danger span { color: #f87171; }
+        }
+        &__timeline {
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+        &__timeline-title {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: $text-muted;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+    }
+
+    // Punch timeline item
+    .my-daily-punch {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--usl-dash-border, rgba(255, 255, 255, 0.08));
+        position: relative;
+
+        &:last-child { border-bottom: none; }
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: 27px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: $glass-border;
+        }
+        &:first-child::before { top: 50%; }
+        &:last-child::before { bottom: 50%; }
+
+        &__time {
+            font-size: 0.82rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: $text-white;
+            min-width: 62px;
+            flex-shrink: 0;
+        }
+        &__dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            z-index: 1;
+            border: 2px solid;
+            &--in { background: #22C55E; border-color: rgba(34, 197, 94, 0.4); box-shadow: 0 0 8px rgba(34, 197, 94, 0.4); }
+            &--out { background: #EF4444; border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 0 8px rgba(239, 68, 68, 0.4); }
+            &--break { background: #F59E0B; border-color: rgba(245, 158, 11, 0.4); box-shadow: 0 0 8px rgba(245, 158, 11, 0.4); }
+            &--ot { background: #8B5CF6; border-color: rgba(139, 92, 246, 0.4); box-shadow: 0 0 8px rgba(139, 92, 246, 0.4); }
+        }
+        &__info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        &__type {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: $text-white;
+            line-height: 1.2;
+        }
+        &__device {
+            font-size: 0.68rem;
+            color: $text-muted;
+        }
+        &__verif {
+            font-size: 0.6rem;
+            padding: 1px 6px;
+            border-radius: $radius-pill;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            flex-shrink: 0;
+        }
+    }
+
+
+    // ══════════════════════════════════════════════════════════════════
+    // TESTING PANEL
+    // ══════════════════════════════════════════════════════════════════
+    .usl-tp-panel {
+        margin-top: 20px;
+        &__body { padding: 18px; }
+    }
+    .usl-tp-section {
+        margin-bottom: 18px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid $glass-border;
+
+        &:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        h6 {
+            margin: 0 0 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: $text-muted;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        &--danger {
+            border-top: 1px solid rgba(239, 68, 68, 0.3);
+            margin-top: 16px;
+            padding-top: 16px;
+            h6 { color: #f87171; }
+        }
+    }
+    .usl-tp-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+
+        .form-select,
+        .form-control {
+            font-size: 0.78rem;
+            background: $glass-bg-darker;
+            color: $text-white;
+            border-color: $glass-border;
+            border-radius: $radius-sm;
+            &:focus {
+                border-color: $primary-color;
+                box-shadow: 0 0 0 2px rgba(6, 190, 160, 0.2);
+                outline: none;
+            }
+        }
+        .form-select { cursor: pointer; }
+    }
+    .usl-tp-input-sm { width: 90px; }
+    .usl-tp-input-md { width: 140px; }
+    .usl-tp-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.75rem;
+        color: $text-muted;
+        cursor: pointer;
+        input[type="checkbox"] {
+            accent-color: $primary-color;
+            cursor: pointer;
+        }
+    }
+    .usl-tp-result {
+        margin-top: 8px;
+        padding: 8px 12px;
+        border-radius: $radius-sm;
+        font-size: 0.75rem;
+        &--success {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+        &--error {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // VERIFICATION BADGES
+    // ══════════════════════════════════════════════════════════════════
+    .badge-verif {
+        display: inline-block;
+        font-size: 0.6rem;
+        padding: 1px 6px;
+        border-radius: $radius-pill;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
+    .badge-fp { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+    .badge-face { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    .badge-card { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .badge-pw { background: rgba(156, 163, 175, 0.2); color: #9ca3af; }
+    .badge-rfid { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+    .badge-palm { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
+
+    // ══════════════════════════════════════════════════════════════════
+    // SYNC STATUS DOTS
+    // ══════════════════════════════════════════════════════════════════
+    .sync-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    .dot-green { background: #22C55E; box-shadow: 0 0 6px rgba(34, 197, 94, 0.5); }
+    .dot-yellow { background: #EAB308; box-shadow: 0 0 6px rgba(234, 179, 8, 0.5); }
+    .dot-red { background: #EF4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.5); }
+    .dot-orange { background: #F97316; box-shadow: 0 0 6px rgba(249, 115, 22, 0.5); }
+    .dot-gray { background: #6B7280; }
+
+    // ══════════════════════════════════════════════════════════════════
+    // ATTENDANCE MATRIX
+    // ══════════════════════════════════════════════════════════════════
+    // ── Prevent the wide attendance table from stretching the entire card
+    // chain beyond the viewport.  Default min-width:auto on every block-level
+    // element cascades: the table's inline min-width (calc(220px + N*52px))
+    // forces EVERY ancestor up to .dashboard-main__matrix to grow to that
+    // width.  The flex item .dashboard-main__matrix has min-width:0, but its
+    // children (.panel, .panel__body, .matrix-wrap, .matrix-scroll) don't —
+    // so they all stretch to table-width, .matrix-scroll never overflows, and
+    // the horizontal scrollbar never appears.  Adding min-width:0 on every
+    // ancestor from the card down forces .matrix-scroll to stay within the
+    // flex-allocated width, and the wide table inside produces overflow-x:auto.
+    .panel {
+        min-width: 0;
+    }
+    .panel__body--flush {
+        min-width: 0;
+    }
+    .matrix-wrap { position: relative; min-width: 0; }
+    .matrix-scroll {
+        min-width: 0;
+        // width:100% is the KEY constraint that makes overflow-x:auto work on
+        // mobile. Without it a block element's width:auto fills the parent, but
+        // the parent chain itself can be stretched by the table's inline
+        // min-width (min-width:0 on ancestors is not enough — it only sets a
+        // floor, not a ceiling). width:100% is an ABSOLUTE cap that forces the
+        // scroll container no wider than its containing block, guaranteeing the
+        // table (wider) overflows and the browser creates a scroll context.
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: auto;
+        // Mobile touch scrolling: -webkit-overflow-scrolling enables momentum
+        // scroll on iOS; touch-action: pan-x lets the browser know horizontal
+        // swipe is intentional.  Without these Mobile Safari often refuses to
+        // create a nested-scroll context when a parent has overflow-x:hidden.
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+        overscroll-behavior: contain;
+        max-height: calc(100vh - 380px);
+        min-height: 200px;
+        padding-bottom: 32px;
+    }
+    .matrix-table {
+        width: 100%;
+        // table-layout: fixed makes `width: 100%` AUTHORITATIVE: the table now fills
+        // the full width of its card, and the day columns scale up to consume any
+        // spare horizontal space.  With the default `auto` layout the fixed-width
+        // day cells (52px) never stretch, so the table rendered at the sum of its
+        // columns and left a blank strip on the right of wide cards.
+        // Overflow behaviour is handled by a dynamic min-width set inline on the
+        // <table> (see attendance_dashboard.xml): below that width the table is
+        // wider than `.matrix-scroll` → horizontal scrollbar; above it → fills 100%.
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: 0.75rem;
+        min-width: 100%;   // harmless fallback; the real per-render floor is inline
+        thead {
+            // z-index 5: above the frozen column (4) and hovered cells (3),
+            // so neither the hover glow nor diagonal scrolling ever paints
+            // over the date header.
+            position: sticky; top: 0; z-index: 5;
+            // Opaque — the sticky date header must fully mask the employee
+            // rows that scroll underneath it.  !important guards against the
+            // zebra/hover td rules below re-introducing a translucent color.
+            background: var(--usl-dash-bg-sticky, #ffffff) !important;
+            backdrop-filter: var(--usl-dash-backdrop-filter, none);
+        }
+        th {
+            padding: 8px 6px;
+            text-align: center;
+            font-weight: 600;
+            color: $text-muted;
+            border-bottom: 2px solid $glass-border;
+            white-space: nowrap;
+        }
+        td {
+            padding: 0;
+            border-bottom: 1px solid $glass-border;
+            vertical-align: middle;
+            color: $text-white;
+        }
+        tbody tr:nth-child(even) td { background: var(--usl-dash-bg-darker, rgba(255, 255, 255, 0.02)); }
+        tbody tr:hover td { background: $hover-bg; }
+    }
+    .matrix-col--sticky {
+        // z-index 4: above hovered cells (3), below the thead (5) so the
+        // date header keeps covering the names on diagonal scroll.
+        position: sticky; left: 0; z-index: 4;
+        // Opaque — the frozen Employee column must fully mask the date cells
+        // that scroll underneath it horizontally.  !important is required:
+        // `tbody tr:nth-child(even) td` and `tbody tr:hover td` have higher
+        // specificity and would repaint this cell translucent again.
+        background: var(--usl-dash-bg-sticky, #ffffff) !important;
+        backdrop-filter: var(--usl-dash-backdrop-filter, none);
+        width: 220px;                 // explicit basis for table-layout: fixed
+                                      // (kept inside the 200–240px range below)
+        min-width: 200px; max-width: 240px;
+        text-align: left !important;
+        padding: 6px 10px !important;
+        border-right: 1px solid $glass-border;
+    }
+    // Zebra striping on the frozen column — kept, but as an OPAQUE variant
+    // of the row color so even rows still read as striped without letting
+    // the scrolling date cells bleed through behind the names.
+    .matrix-table tbody tr:nth-child(even) td.matrix-col--sticky {
+        background: var(--usl-dash-bg-sticky-zebra, #f9fafb) !important;
+    }
+    // Row-hover highlight on the frozen column must stay OPAQUE too —
+    // a translucent hover would let the date cells bleed through behind
+    // the employee names while horizontally scrolling a hovered row.
+    // (Placed after the zebra rule: equal specificity + both !important,
+    //  so source order makes hover win on hovered even rows.)
+    .matrix-table tbody tr:hover td.matrix-col--sticky {
+        background: var(--usl-dash-bg-sticky-hover, #e9ebee) !important;
+    }
+    .matrix-col--day { width: 52px; min-width: 52px; }
+    .matrix-col--weekend { background: rgba(245, 158, 11, 0.08); }
+    .matrix-day-num {
+        font-size: 0.8rem; font-weight: 600; color: $text-white;
+    }
+    .matrix-day-name {
+        font-size: 0.62rem; color: $text-muted; text-transform: uppercase;
+    }
+    .matrix-employee {
+        display: flex; align-items: center; gap: 8px;
+        &__avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%; object-fit: cover; flex-shrink: 0;
+            border: 1px solid $glass-border;
+        }
+        &__info { display: flex; flex-direction: column; min-width: 0; }
+        &__name {
+            font-size: 0.78rem; font-weight: 600; color: $text-white;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            cursor: pointer;
+            &:hover { color: $primary-color; text-decoration: underline; }
+        }
+        &__role {
+            font-size: 0.68rem; color: $text-muted;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+    }
+    .matrix-cell {
+        width: 52px; min-width: 52px; height: 40px;
+        text-align: center; vertical-align: middle;
+        cursor: pointer;
+        transition: transform 0.1s ease, box-shadow 0.1s ease;
+        &:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 12px rgba(0,0,0,0.3);
+            z-index: 3;
+            position: relative;
+        }
+        &__label { font-size: 0.7rem; font-weight: 700; }
+        &__hours { display: block; font-size: 0.58rem; line-height: 1; }
+        &--present {
+            background: rgba(34, 197, 94, 0.2); color: #4ade80;
+            .matrix-cell__hours { color: #86efac; }
+        }
+        &--absent {
+            background: rgba(239, 68, 68, 0.2); color: #f87171;
+            .matrix-cell__hours { color: #fca5a5; }
+        }
+        &--leave  { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        &--weekend { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
+        &--holiday { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+        &--late  { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+        &--early-out { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+        &--half-day { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
+        &--late-early { background: rgba(239, 68, 68, 0.35); color: #f87171; }
+        &--missing-checkout { background: rgba(139, 92, 246, 0.3); color: #c4b5fd; }
+        &--future { background: transparent; color: var(--usl-dash-text-muted, rgba(0,0,0,0.10)); }
+        &__ot {
+            color: #fbbf24 !important;   // amber — overtime stands out
+        }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // RESPONSIVE
+    // ══════════════════════════════════════════════════════════════════
+    @media (max-width: 992px) {
+        padding: 16px;
+        // On mobile (<=768px), Odoo's webclient_layout.scss makes .o_action
+        // the primary scroll container (overflow:auto) and resets .o_content to
+        // overflow:initial.  .o_action then captures all horizontal touch
+        // gestures, but since its content fits horizontally it can't scroll —
+        // and .matrix-scroll never receives the touchmove event.  Switching the
+        // dashboard root from overflow-x:hidden to overflow-x:visible lets
+        // .matrix-scroll's own overflow-x:auto receive native touch events.
+        overflow-x: visible;
+        .dashboard-header h2 { font-size: 1.15rem; }
+        .kpi-card__value { font-size: 1.3rem; }
+        .kpi-card__icon-wrap { width: 36px; height: 36px; font-size: 1rem; }
+        .matrix-col--sticky { min-width: 160px; max-width: 180px; }
+        .usl-em-modal { width: 95vw; }
+        .usl-em-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 576px) {
+        padding: 12px;
+        .dashboard-header { flex-direction: column; align-items: flex-start; }
+        .kpi-grid { gap: 10px; }
+        .kpi-card { padding: 12px; }
+        .kpi-card__value { font-size: 1.15rem; }
+        .kpi-card__label { font-size: 0.65rem; }
+        .filter-bar {
+            flex-direction: column; align-items: stretch;
+            &__selects {
+                flex-direction: column;
+                .form-select-sm { width: 100%; }
+            }
+            &__grid--org,
+            &__grid--attendance { grid-template-columns: 1fr; }
+        }
+        .matrix-col--sticky { min-width: 130px; max-width: 150px; }
+        .usl-ds-bar { flex-direction: column; align-items: flex-start; }
+        .usl-em-info-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+        background: #fff; color: #000; padding: 0;
+        .filter-bar, .dashboard-header__right,
+        .kpi-card:hover, .usl-ds-bar, .usl-af-panel,
+        .usl-tp-panel, .usl-cp-popover, .usl-em-overlay
+        { display: none !important; }
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // SEARCHABLE SELECT — autocomplete dropdown
+    // ══════════════════════════════════════════════════════════════════
+    .usl-searchable-select {
+        position: relative;
+        min-width: 160px;
+
+        &--open,
+        &:focus-within {
+            z-index: 40;
+        }
+
+        &__control {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        &__input {
+            width: 100%;
+            font-size: 0.8rem;
+            padding: 5px 44px 5px 10px;
+            border-radius: $radius-sm;
+            border: 1px solid $glass-border;
+            background: $glass-bg-light;
+            color: $text-white;
+            backdrop-filter: var(--usl-dash-backdrop-filter, none);
+            outline: none;
+            transition: border-color 0.2s ease;
+
+            &::placeholder { color: $text-muted; }
+            &:focus {
+                border-color: $primary-color !important;
+                box-shadow: 0 0 0 2px rgba(6, 190, 160, 0.2) !important;
+            }
+        }
+
+        &__clear {
+            position: absolute;
+            right: 22px;
+            font-size: 1rem;
+            color: $text-muted;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 2px;
+            &:hover { color: $text-white; }
+        }
+
+        &__arrow {
+            position: absolute;
+            right: 6px;
+            font-size: 0.7rem;
+            color: $text-muted;
+            pointer-events: none;
+        }
+
+        &__dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            margin-top: 2px;
+            max-height: 200px;
+            overflow-y: auto;
+            background: $glass-dropdown;
+            backdrop-filter: var(--usl-dash-backdrop-filter, none);
+            border: 1px solid $glass-border;
+            border-radius: $radius-sm;
+            box-shadow: $shadow-heavy;
+        }
+
+        &__option {
+            padding: 7px 12px;
+            font-size: 0.78rem;
+            color: $text-white;
+            cursor: pointer;
+            transition: background 0.1s ease;
+
+            &:hover,
+            &--active {
+                background: $hover-bg;
+            }
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// DARK MODE — overrides light defaults when an explicit theme-level dark
+// class or attribute is present.  We do NOT react to prefers-color-scheme:
+// that leaks dark glass styling across themes and breaks light NEXUS.
+//
+//   a) NEXUS theme dark mode is active (body.o_nexus_dark)
+//   b) Odoo dark mode cookie is active (color_scheme=dark → html/body attr)
+//   c) Bootstrap 5.3 dark theme (data-bs-theme="dark")
+//
+// Themes may also set these properties directly on :root / body.
+// ═══════════════════════════════════════════════════════════════════════════
+
+// ── NEXUS dark mode ───────────────────────────────────────────────────────
+body.o_nexus_dark .usl-attendance-dashboard {
+    --usl-dash-text: #ffffff;
+    --usl-dash-text-muted: rgba(255, 255, 255, 0.65);
+    --usl-dash-bg-card: rgba(255, 255, 255, 0.10);
+    --usl-dash-bg-medium: rgba(255, 255, 255, 0.09);
+    --usl-dash-bg-darker: rgba(255, 255, 255, 0.04);
+    --usl-dash-bg-dropdown: rgba(30, 35, 45, 0.96);
+    --usl-dash-bg-hover: rgba(255, 255, 255, 0.18);
+    --usl-dash-bg-input: rgba(255, 255, 255, 0.08);
+    --usl-dash-bg-overlay: rgba(0, 0, 0, 0.6);
+    --usl-dash-border: rgba(255, 255, 255, 0.14);
+    --usl-dash-border-light: rgba(255, 255, 255, 0.22);
+    --usl-dash-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    --usl-dash-shadow-heavy: 0 20px 70px rgba(0, 0, 0, 0.5);
+    --usl-dash-backdrop-filter: blur(30px) saturate(180%);
+    // Sticky surfaces stay FULLY opaque in dark mode — scrolled content
+    // must be masked here as well; a 96%-alpha glass tint would still let
+    // bright status colors ghost through behind the frozen labels.
+    --usl-dash-bg-sticky: rgb(30, 35, 45);
+    --usl-dash-bg-sticky-zebra: rgb(38, 44, 56);
+    --usl-dash-bg-sticky-hover: rgb(55, 62, 78);
+}
+
+// ── Generic dark-mode attributes (Bootstrap 5.3+ / Odoo conventions) ──────
+html[data-color-scheme="dark"] .usl-attendance-dashboard,
+html[data-bs-theme="dark"] .usl-attendance-dashboard,
+body[data-color-scheme="dark"] .usl-attendance-dashboard {
+    --usl-dash-text: #ffffff;
+    --usl-dash-text-muted: rgba(255, 255, 255, 0.65);
+    --usl-dash-bg-card: rgba(255, 255, 255, 0.10);
+    --usl-dash-bg-medium: rgba(255, 255, 255, 0.09);
+    --usl-dash-bg-darker: rgba(255, 255, 255, 0.04);
+    --usl-dash-bg-dropdown: rgba(30, 35, 45, 0.96);
+    --usl-dash-bg-hover: rgba(255, 255, 255, 0.18);
+    --usl-dash-bg-input: rgba(255, 255, 255, 0.08);
+    --usl-dash-bg-overlay: rgba(0, 0, 0, 0.6);
+    --usl-dash-border: rgba(255, 255, 255, 0.14);
+    --usl-dash-border-light: rgba(255, 255, 255, 0.22);
+    --usl-dash-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    --usl-dash-shadow-heavy: 0 20px 70px rgba(0, 0, 0, 0.5);
+    --usl-dash-backdrop-filter: blur(30px) saturate(180%);
+    // Sticky surfaces stay FULLY opaque in dark mode — scrolled content
+    // must be masked here as well; a 96%-alpha glass tint would still let
+    // bright status colors ghost through behind the frozen labels.
+    --usl-dash-bg-sticky: rgb(30, 35, 45);
+    --usl-dash-bg-sticky-zebra: rgb(38, 44, 56);
+    --usl-dash-bg-sticky-hover: rgb(55, 62, 78);
+}

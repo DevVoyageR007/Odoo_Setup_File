@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_websocket_watchdog" model="ir.cron">
+        <field name="name">HR: WebSocket Attendance Client Watchdog</field>
+        <field name="model_id" ref="model_usl_websocket_service"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_websocket_watchdog()</field>
+        <field name="interval_number">2</field>
+        <field name="interval_type">minutes</field>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
+</odoo>

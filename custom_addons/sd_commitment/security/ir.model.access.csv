@@ -1,4 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_sd_commitment_history_user,sd.commitment.history.user,sd_commitment.model_sd_commitment_history,sd_accounting.group_sd_accounting_user,1,0,0,0
-access_sd_commitment_history_manager,sd.commitment.history.manager,sd_commitment.model_sd_commitment_history,sd_accounting.group_sd_accounting_manager,1,1,1,0
-access_sd_commitment_revise_wizard_user,sd.commitment.revise.wizard,sd_commitment.model_sd_commitment_revise_wizard,sd_accounting.group_sd_accounting_user,1,1,1,1

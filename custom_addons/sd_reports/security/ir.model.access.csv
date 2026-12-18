@@ -1,5 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_sd_daily_invoice_wizard,sd.daily.invoice.wizard,model_sd_daily_invoice_wizard,base.group_user,1,1,1,1
-access_sd_product_stock_wizard,sd.product.stock.wizard,model_sd_product_stock_wizard,base.group_user,1,1,1,1
-access_sales_gross_margin_wizard_sales,sales.gross.margin.wizard.sales,model_sales_gross_margin_wizard,sales_team.group_sale_manager,1,1,1,1
-access_sales_gross_margin_wizard_account,sales.gross.margin.wizard.account,model_sales_gross_margin_wizard,account.group_account_manager,1,1,1,1

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- WebSocket Integration section inside Settings → Attendances -->
+    <record id="res_config_settings_view_form_usl_websocket" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.usl.websocket</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="99"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr_attendance']" position="inside">
+                <block title="WebSocket Integration" name="websocket_integration">
+                    <setting string="WebSocket Ingestion"
+                             help="Ingest live attendance from the ZKTeco publisher WebSocket into hr.attendance.">
+                        <field name="usl_websocket_enabled"/>
+                    </setting>
+                    <setting string="WebSocket URL"
+                             help="Endpoint exposed by the ZKTeco publisher (zkteco_api/publisher.py). The publisher binds 0.0.0.0:8000 by default; connect to 127.0.0.1 (local) or a LAN IP.">
+                        <field name="usl_websocket_url"
+                               placeholder="ws://host:port/ws"/>
+                    </setting>
+                    <setting string="Authentication Token"
+                             help="Shared secret sent as ?token=... Must match the publisher's WS_AUTH_TOKEN env var. Server compares in constant time; bad token → socket closed before accept.">
+                        <field name="usl_websocket_token" password="True"/>
+                    </setting>
+                    <setting string="Client Control">
+                        <button name="action_start_websocket" type="object"
+                                string="Start / Restart" class="btn-secondary"/>
+                        <button name="action_stop_websocket" type="object"
+                                string="Stop" class="btn-secondary"/>
+                    </setting>
+                </block>
+                <block title="WebSocket Connection Status" name="websocket_status">
+                    <setting string="Connection Status">
+                        <field name="usl_websocket_status" readonly="1"/>
+                    </setting>
+                    <setting string="Last Connected">
+                        <field name="usl_websocket_last_connected_at" readonly="1"/>
+                    </setting>
+                    <setting string="Last Message">
+                        <field name="usl_websocket_last_message_at" readonly="1"/>
+                    </setting>
+                    <setting string="Last Error">
+                        <field name="usl_websocket_last_error" readonly="1"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

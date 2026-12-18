@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_usl_bi_dispatch_reports" model="ir.cron">
+        <field name="name">BI: Dispatch Scheduled Reports</field>
+        <field name="model_id" ref="model_usl_bi_scheduled_report"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_dispatch_scheduled_reports()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="cron_usl_bi_data_freshness_check" model="ir.cron">
+        <field name="name">BI: Data Freshness Check (hourly)</field>
+        <field name="model_id" ref="model_usl_bi_dashboard_widget"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_check_freshness()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="cron_usl_bi_oss_data_pull" model="ir.cron">
+        <field name="name">BI: OSS Data Pull (hourly — DevLake, Kill Bill, Kiwi TCMS)</field>
+        <field name="model_id" ref="model_usl_bi_dashboard_widget"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_pull_oss_data()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

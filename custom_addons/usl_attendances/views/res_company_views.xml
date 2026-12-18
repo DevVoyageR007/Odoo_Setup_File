@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Attendance Configuration page on the Company form -->
+    <record id="view_company_form_attendance" model="ir.ui.view">
+        <field name="name">res.company.form.attendance</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Attendance" name="attendance_config">
+                    <group string="Schedule" name="schedule_group">
+                        <field name="attendance_timezone"
+                               placeholder="Select timezone..."/>
+                        <label for="attendance_office_start" string="Office Hours"/>
+                        <div class="d-flex align-items-center gap-2">
+                            <field name="attendance_office_start"
+                                   widget="float_time"
+                                   class="oe_inline"
+                                   nolabel="1"/>
+                            <span>to</span>
+                            <field name="attendance_office_end"
+                                   widget="float_time"
+                                   class="oe_inline"
+                                   nolabel="1"/>
+                        </div>
+                    </group>
+                    <group string="Working Days" name="working_days_group">
+                        <field name="attendance_work_sun"/>
+                        <field name="attendance_work_mon"/>
+                        <field name="attendance_work_tue"/>
+                        <field name="attendance_work_wed"/>
+                        <field name="attendance_work_thu"/>
+                        <field name="attendance_work_fri"/>
+                        <field name="attendance_work_sat"/>
+                    </group>
+                    <group string="Grace Periods" name="grace_group">
+                        <field name="attendance_late_grace_minutes"/>
+                        <field name="attendance_early_leave_grace_minutes"/>
+                        <field name="attendance_missing_checkout_buffer_minutes"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

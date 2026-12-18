@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_web_logout_redirect" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.web_logout_redirect</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="80"/>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='integration']" position="inside">
+                <setting id="logout_redirect_setting"
+                         string="Logout Redirect"
+                         help="Redirect users to an external URL after logout">
+                    <field name="logout_redirect_enabled"/>
+                    <field name="logout_redirect_url"
+                           placeholder="https://my-nextjs-app.com"
+                           invisible="not logout_redirect_enabled"/>
+                </setting>
+                <setting id="seamless_login_setting"
+                         string="Seamless SSO Login"
+                         help="Let the corporate website POST credentials to /api/seamless_login and log users straight into Odoo">
+                    <div class="content-group">
+                        <div class="mt16">
+                            <label for="seamless_login_url" string="Login URL" class="col-3 col-lg-3 o_light_label"/>
+                            <field name="seamless_login_url" placeholder="https://spslbd.com/login" class="oe_inline"/>
+                        </div>
+                        <div class="mt16">
+                            <label for="seamless_login_allowed_origins" string="Allowed Origins" class="col-3 col-lg-3 o_light_label"/>
+                            <field name="seamless_login_allowed_origins" placeholder="https://spslbd.com, http://localhost:3000" class="oe_inline"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

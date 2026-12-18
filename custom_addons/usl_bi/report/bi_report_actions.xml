@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =============================================================== -->
+    <!-- BI Report Actions                                                -->
+    <!-- =============================================================== -->
+
+    <!-- BI Export PDF Report Action -->
+    <record id="action_report_bi_export" model="ir.actions.report">
+        <field name="name">BI Export (PDF)</field>
+        <field name="model">usl.bi.export.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_bi.report_bi_export</field>
+        <field name="report_file">usl_bi.report_bi_export</field>
+        <field name="print_report_name">"'BI_Export_%s' % (object.filename or 'report')"</field>
+        <field name="binding_model_id" ref="model_usl_bi_export_wizard"/>
+        <field name="binding_view_types">form</field>
+    </record>
+
+    <!-- Scheduled Report PDF Action -->
+    <record id="action_report_bi_scheduled" model="ir.actions.report">
+        <field name="name">Scheduled BI Report (PDF)</field>
+        <field name="model">usl.bi.scheduled.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">usl_bi.report_bi_scheduled</field>
+        <field name="report_file">usl_bi.report_bi_scheduled</field>
+        <field name="print_report_name">"'Scheduled_Report_%s' % object.name"</field>
+        <field name="binding_model_id" ref="model_usl_bi_scheduled_report"/>
+        <field name="binding_view_types">form</field>
+    </record>
+</odoo>

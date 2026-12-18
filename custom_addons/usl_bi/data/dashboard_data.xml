@@ -1,0 +1,616 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Seed 10 role-based dashboards as data records -->
+
+    <!-- Executive Dashboard (GM/CTO) -->
+    <record id="dashboard_executive" model="usl.bi.dashboard">
+        <!-- Shared across every company: one dashboard per type,
+             data is scoped per viewer at query time. -->
+        <field name="company_id" eval="False"/>
+        <field name="name">Executive Dashboard</field>
+        <field name="dashboard_type">executive</field>
+        <field name="sequence">10</field>
+        <field name="refresh_interval">realtime</field>
+    </record>
+
+    <!-- Financial Dashboard (AM) -->
+    <record id="dashboard_financial" model="usl.bi.dashboard">
+        <!-- Shared across every company: one dashboard per type,
+             data is scoped per viewer at query time. -->
+        <field name="company_id" eval="False"/>
+        <field name="name">Financial Dashboard</field>
+        <field name="dashboard_type">financial</field>
+        <field name="sequence">20</field>
+        <field name="refresh_interval">realtime</field>
+    </record>
+
+    <!-- Project Dashboard (PM) -->
+    <record id="dashboard_project" model="usl.bi.dashboard">
+        <!-- Shared across every company: one dashboard per type,
+             data is scoped per viewer at query time. -->
+        <field name="company_id" eval="False"/>
+        <field name="name">Project Dashboard</field>
+        <field name="dashboard_type">project</field>
+        <field name="sequence">30</field>
+        <field name="refresh_interval">realtime</field>
+    </record>
+
+    <!-- Sales Dashboard (BDM) -->
+    <record id="dashboard_sales" model="usl.bi.dashboard">
+        <!-- Shared across every company: one dashboard per type,
+             data is scoped per viewer at query time. -->
+        <field name="company_id" eval="False"/>
+        <field name="name">Sales Dashboard</field>
+        <field name="dashboard_type">sales</field>
+        <field name="sequence">40</field>
+        <field name="refresh_interval">realtime</field>
+    </record>
+
+    <!-- HR Dashboard -->
+    <!-- Engineering DORA Dashboard (CTO/PH/TL) -->
+    <!-- SaaS Dashboard -->
+    <!-- Customer Success Dashboard -->
+    <!-- Practice Scorecard -->
+    <!-- Programme Dashboard -->
+    <!-- =============================================================== -->
+    <!-- Default Widgets for Each Dashboard                                -->
+    <!-- =============================================================== -->
+
+    <!-- Executive Dashboard Widgets (9+ widgets for Chairman/GM view) -->
+    <record id="widget_exec_bank_balance" model="usl.bi.dashboard.widget">
+        <field name="title">Bank Balance</field>
+        <field name="dashboard_id" ref="dashboard_executive"/>
+        <field name="sequence">5</field>
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","=","asset_cash"),("parent_state","=","posted")]</field>
+        <field name="aggregate_field">balance</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="chart_type">number</field>
+        <field name="color">#0891b2</field>
+        <field name="icon">fa-bank</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","=","asset_cash"),("parent_state","=","posted")]</field>
+    </record>
+    <record id="widget_exec_revenue" model="usl.bi.dashboard.widget">
+        <field name="title">Monthly Revenue (MTD)</field>
+        <field name="dashboard_id" ref="dashboard_executive"/>
+        <field name="sequence">10</field>
+        <!-- Revenue is read from the INCOME accounts on posted journal
+             lines — the migrated Unisoft accounting data lives entirely
+             in `entry`-type moves (no out_invoice records exist), so
+             invoice-based domains would always render 0.  Income account
+             balances are credit-negative; value_multiplier -1 flips the
+             KPI to a positive revenue figure. -->
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","in",["income","income_other"]),("parent_state","=","posted"),("date",">=","__CURRENT_MONTH_START__")]</field>
+        <field name="aggregate_field">balance</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="value_multiplier">-1.0</field>
+        <field name="chart_type">number</field>
+        <field name="color">#16a34a</field>
+        <field name="icon">fa-money</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","in",["income","income_other"]),("parent_state","=","posted"),("date",">=","__CURRENT_MONTH_START__")]</field>
+    </record>
+    <record id="widget_exec_overdue" model="usl.bi.dashboard.widget">
+        <field name="title">Overdue Invoices</field>
+        <field name="dashboard_id" ref="dashboard_executive"/>
+        <field name="sequence">15</field>
+        <!-- Open (unreconciled) receivable lines whose maturity — falling
+             back to the line date when no maturity was recorded — is in
+             the past.  Matches the migrated data: receivables were
+             posted as journal lines, not invoices. -->
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","=","asset_receivable"),("parent_state","=","posted"),("reconciled","=",False),"|",("date_maturity","&lt;","__TODAY__"),"&amp;",("date_maturity","=",False),("date","&lt;","__TODAY__")]</field>
+        <field name="aggregate_field">amount_residual</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="chart_type">number</field>
+        <field name="color">#dc2626</field>
+        <field name="icon">fa-exclamation-triangle</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","=","asset_receivable"),("parent_state","=","posted"),("reconciled","=",False),"|",("date_maturity","&lt;","__TODAY__"),"&amp;",("date_maturity","=",False),("date","&lt;","__TODAY__")]</field>
+    </record>
+    <record id="widget_exec_active_projects" model="usl.bi.dashboard.widget">
+        <field name="title">Active Projects</field>
+        <field name="dashboard_id" ref="dashboard_executive"/>
+        <field name="sequence">25</field>
+        <field name="query_model">project.project</field>
+        <field name="query_domain">[("active","=",True)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#7c3aed</field>
+        <field name="icon">fa-folder-open</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">project.project</field>
+        <field name="drill_down_domain">[("active","=",True)]</field>
+    </record>
+    <record id="widget_exec_headcount" model="usl.bi.dashboard.widget">
+        <field name="title">Headcount</field>
+        <field name="dashboard_id" ref="dashboard_executive"/>
+        <field name="sequence">35</field>
+        <field name="query_model">hr.employee</field>
+        <field name="query_domain">[("active","=",True)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#db2777</field>
+        <field name="icon">fa-users</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">hr.employee</field>
+        <field name="drill_down_domain">[("active","=",True)]</field>
+    </record>
+    <record id="widget_exec_revenue_trend" model="usl.bi.dashboard.widget">
+        <field name="title">12-Month Revenue Trend</field>
+        <field name="dashboard_id" ref="dashboard_executive"/>
+        <field name="sequence">40</field>
+        <!-- Income-account revenue by month (see widget_exec_revenue);
+             value_multiplier -1 keeps the bars positive. -->
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","in",["income","income_other"]),("parent_state","=","posted"),("date",">=","__12_MONTHS_AGO__")]</field>
+        <field name="aggregate_field">balance</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="value_multiplier">-1.0</field>
+        <field name="chart_type">bar</field>
+        <field name="group_by_field">date:month</field>
+        <field name="color">#16a34a</field>
+        <field name="icon">fa-bar-chart</field>
+        <field name="width">50</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","in",["income","income_other"]),("parent_state","=","posted")]</field>
+    </record>
+    <!-- The following six Executive widgets (SaaS MRR, Programme
+         Portfolio RAG, DORA Deploy Frequency / Lead Time / Change
+         Failure Rate / MTTR) were intentionally REMOVED from the
+         Executive Dashboard. The <record> definitions are deleted so
+         they are never created on fresh installs, and the <delete>
+         tags below remove them from EXISTING databases on module
+         upgrade (`odoo -u usl_bi`) — required because Odoo does not
+         garbage-collect records removed from the XML, and UI
+         deletions alone get re-created by the next update.
+         <delete> is a no-op (warning) when the xmlid does not exist,
+         so this is safe on brand-new databases too. The dedicated
+         DORA Engineering dashboard widgets further down are kept. -->
+    <delete model="usl.bi.dashboard.widget" id="widget_exec_mrr"/>
+    <delete model="usl.bi.dashboard.widget" id="widget_exec_programme_rag"/>
+    <delete model="usl.bi.dashboard.widget" id="widget_exec_dora_df"/>
+    <delete model="usl.bi.dashboard.widget" id="widget_exec_dora_lead_time"/>
+    <delete model="usl.bi.dashboard.widget" id="widget_exec_dora_cfr"/>
+    <delete model="usl.bi.dashboard.widget" id="widget_exec_dora_mttr"/>
+
+    <!-- Financial Dashboard Widgets
+         The three records below (widget_fin_revenue / widget_fin_ar /
+         widget_fin_ap) were the legacy, incomplete variants:
+           * widget_fin_revenue: no YTD filter, no icon, no drill-down, wrong width
+           * widget_fin_ar / widget_fin_ap: NO aggregate_field set, so the KPI
+             rendered as a record *count* of unpaid invoices (e.g. "1") instead
+             of the real residual amount in account currency.
+         Their proper replacements (widget_fin_revenue_ytd / widget_fin_ar_aging
+         / widget_fin_ap_aging) are defined in the "Row 2: AR/AP Aging KPIs"
+         block further below.  <delete> is a no-op when the xmlid is missing, so
+         these are safe on fresh installs where they were never seeded.        -->
+    <delete model="usl.bi.dashboard.widget" id="widget_fin_revenue"/>
+    <delete model="usl.bi.dashboard.widget" id="widget_fin_ar"/>
+    <delete model="usl.bi.dashboard.widget" id="widget_fin_ap"/>
+
+    <!-- =============================================================== -->
+    <!-- Financial Dashboard Widgets (Finance Manager / Accountant view)  -->
+    <!-- =============================================================== -->
+
+    <!-- Row 1: Key financial KPIs -->
+    <record id="widget_fin_revenue_ytd" model="usl.bi.dashboard.widget">
+        <field name="title">Revenue (YTD)</field>
+        <field name="dashboard_id" ref="dashboard_financial"/>
+        <field name="sequence">10</field>
+        <!-- Income-account revenue YTD (see widget_exec_revenue for the
+             account_type rationale). -->
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","in",["income","income_other"]),("parent_state","=","posted"),("date",">=","__CURRENT_YEAR_START__")]</field>
+        <field name="aggregate_field">balance</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="value_multiplier">-1.0</field>
+        <field name="chart_type">number</field>
+        <field name="color">#16a34a</field>
+        <field name="icon">fa-money</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","in",["income","income_other"]),("parent_state","=","posted"),("date",">=","__CURRENT_YEAR_START__")]</field>
+    </record>
+    <record id="widget_fin_expenses_ytd" model="usl.bi.dashboard.widget">
+        <field name="title">Expenses (YTD)</field>
+        <field name="dashboard_id" ref="dashboard_financial"/>
+        <field name="sequence">15</field>
+        <!-- Expense-account debit balances YTD (expenses are debit-
+             positive, so no multiplier flip is needed). -->
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","in",["expense","expense_depreciation","expense_direct_cost"]),("parent_state","=","posted"),("date",">=","__CURRENT_YEAR_START__")]</field>
+        <field name="aggregate_field">balance</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="chart_type">number</field>
+        <field name="color">#dc2626</field>
+        <field name="icon">fa-arrow-down</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","in",["expense","expense_depreciation","expense_direct_cost"]),("parent_state","=","posted"),("date",">=","__CURRENT_YEAR_START__")]</field>
+    </record>
+    <record id="widget_fin_net_income" model="usl.bi.dashboard.widget">
+        <field name="title">Net Income (YTD)</field>
+        <field name="dashboard_id" ref="dashboard_financial"/>
+        <field name="sequence">20</field>
+        <!-- Net income = revenue − expenses, read over ALL P&L account
+             types on posted journal lines.  Income balances are
+             credit-negative and expenses debit-positive, so the raw sum
+             is (expenses − revenue); value_multiplier -1 flips it to the
+             conventional profit figure (negative = loss). -->
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","in",["income","income_other","expense","expense_depreciation","expense_direct_cost"]),("parent_state","=","posted"),("date",">=","__CURRENT_YEAR_START__")]</field>
+        <field name="aggregate_field">balance</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="value_multiplier">-1.0</field>
+        <field name="chart_type">number</field>
+        <field name="color">#06bea0</field>
+        <field name="icon">fa-balance-scale</field>
+        <field name="width">25</field>
+        <!-- Tall (double-height): spans rows 1-2 so Unreconciled /
+             Unpaid Invoices wrap below and the revenue-trend chart fills
+             the freed bottom-right space — no blank cells in the grid. -->
+        <field name="height">tall</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","in",["income","income_other","expense","expense_depreciation","expense_direct_cost"]),("parent_state","=","posted"),("date",">=","__CURRENT_YEAR_START__")]</field>
+    </record>
+    <record id="widget_fin_bank_balance" model="usl.bi.dashboard.widget">
+        <field name="title">Bank Balance</field>
+        <field name="dashboard_id" ref="dashboard_financial"/>
+        <field name="sequence">25</field>
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","=","asset_cash"),("parent_state","=","posted")]</field>
+        <field name="aggregate_field">balance</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="chart_type">number</field>
+        <field name="color">#0891b2</field>
+        <field name="icon">fa-bank</field>
+        <field name="width">25</field>
+        <field name="height">tall</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","=","asset_cash"),("parent_state","=","posted")]</field>
+    </record>
+
+    <!-- Row 2: AR/AP Aging KPIs -->
+    <record id="widget_fin_ar_aging" model="usl.bi.dashboard.widget">
+        <field name="title">AR Aging &gt; 90 Days</field>
+        <field name="dashboard_id" ref="dashboard_financial"/>
+        <field name="sequence">30</field>
+        <!-- Open (unreconciled) receivable lines older than 90 days —
+             by maturity date, falling back to the line date when no
+             maturity was recorded.  Receivable residuals are
+             debit-positive. -->
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","=","asset_receivable"),("parent_state","=","posted"),("reconciled","=",False),"|",("date_maturity","&lt;","__90_DAYS_AGO__"),"&amp;",("date_maturity","=",False),("date","&lt;","__90_DAYS_AGO__")]</field>
+        <field name="aggregate_field">amount_residual</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="chart_type">number</field>
+        <field name="color">#dc2626</field>
+        <field name="icon">fa-exclamation-triangle</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","=","asset_receivable"),("parent_state","=","posted"),("reconciled","=",False),"|",("date_maturity","&lt;","__90_DAYS_AGO__"),"&amp;",("date_maturity","=",False),("date","&lt;","__90_DAYS_AGO__")]</field>
+    </record>
+    <record id="widget_fin_ap_aging" model="usl.bi.dashboard.widget">
+        <field name="title">AP Aging &gt; 90 Days</field>
+        <field name="dashboard_id" ref="dashboard_financial"/>
+        <field name="sequence">35</field>
+        <!-- Open (unreconciled) payable lines older than 90 days — by
+             maturity date, falling back to the line date.  Payable
+             residuals are credit-negative; value_multiplier -1 renders
+             the aging bucket as a positive payable amount. -->
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","=","liability_payable"),("parent_state","=","posted"),("reconciled","=",False),"|",("date_maturity","&lt;","__90_DAYS_AGO__"),"&amp;",("date_maturity","=",False),("date","&lt;","__90_DAYS_AGO__")]</field>
+        <field name="aggregate_field">amount_residual</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="value_multiplier">-1.0</field>
+        <field name="chart_type">number</field>
+        <field name="color">#ea580c</field>
+        <field name="icon">fa-clock-o</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","=","liability_payable"),("parent_state","=","posted"),("reconciled","=",False),"|",("date_maturity","&lt;","__90_DAYS_AGO__"),"&amp;",("date_maturity","=",False),("date","&lt;","__90_DAYS_AGO__")]</field>
+    </record>
+    <record id="widget_fin_unreconciled" model="usl.bi.dashboard.widget">
+        <field name="title">Unreconciled Transactions</field>
+        <field name="dashboard_id" ref="dashboard_financial"/>
+        <field name="sequence">40</field>
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("reconciled","=",False),("parent_state","=","posted")]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#f59e0b</field>
+        <field name="icon">fa-exchange</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("reconciled","=",False),("parent_state","=","posted")]</field>
+    </record>
+    <record id="widget_fin_draft_invoices" model="usl.bi.dashboard.widget">
+        <field name="title">Unpaid Invoices</field>
+        <field name="dashboard_id" ref="dashboard_financial"/>
+        <field name="sequence">45</field>
+        <!-- Open customer-side entries: count of unreconciled receivable
+             journal lines.  Matches the migrated data (receivables were
+             posted as journal lines, not invoices). -->
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","=","asset_receivable"),("parent_state","=","posted"),("reconciled","=",False)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#6366f1</field>
+        <field name="icon">fa-file-text-o</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","=","asset_receivable"),("parent_state","=","posted"),("reconciled","=",False)]</field>
+    </record>
+
+    <!-- Row 3: Charts -->
+    <record id="widget_fin_revenue_trend" model="usl.bi.dashboard.widget">
+        <field name="title">Monthly Revenue Trend (12 Months)</field>
+        <field name="dashboard_id" ref="dashboard_financial"/>
+        <field name="sequence">50</field>
+        <!-- Income-account revenue by month (see widget_exec_revenue). -->
+        <field name="query_model">account.move.line</field>
+        <field name="query_domain">[("account_id.account_type","in",["income","income_other"]),("parent_state","=","posted"),("date",">=","__12_MONTHS_AGO__")]</field>
+        <field name="aggregate_field">balance</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="value_multiplier">-1.0</field>
+        <field name="chart_type">bar</field>
+        <field name="group_by_field">date:month</field>
+        <field name="color">#16a34a</field>
+        <field name="icon">fa-bar-chart</field>
+        <field name="width">50</field>
+        <field name="drill_down_model">account.move.line</field>
+        <field name="drill_down_domain">[("account_id.account_type","in",["income","income_other"]),("parent_state","=","posted")]</field>
+    </record>
+    <!-- =============================================================== -->
+    <!-- Project Dashboard Widgets (PM/Delivery Manager view)             -->
+    <!-- =============================================================== -->
+
+    <record id="widget_proj_active_count" model="usl.bi.dashboard.widget">
+        <field name="title">Active Projects</field>
+        <field name="dashboard_id" ref="dashboard_project"/>
+        <field name="sequence">10</field>
+        <field name="query_model">project.project</field>
+        <field name="query_domain">[("active","=",True)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#2563eb</field>
+        <field name="icon">fa-folder-open</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">project.project</field>
+        <field name="drill_down_domain">[("active","=",True)]</field>
+    </record>
+    <record id="widget_proj_tasks_open" model="usl.bi.dashboard.widget">
+        <field name="title">Open Tasks</field>
+        <field name="dashboard_id" ref="dashboard_project"/>
+        <field name="sequence">15</field>
+        <field name="query_model">project.task</field>
+        <field name="query_domain">[("is_closed","=",False)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#ea580c</field>
+        <field name="icon">fa-tasks</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">project.task</field>
+        <field name="drill_down_domain">[("is_closed","=",False)]</field>
+    </record>
+    <record id="widget_proj_overdue_tasks" model="usl.bi.dashboard.widget">
+        <field name="title">Overdue Tasks</field>
+        <field name="dashboard_id" ref="dashboard_project"/>
+        <field name="sequence">20</field>
+        <field name="query_model">project.task</field>
+        <field name="query_domain">[("is_closed","=",False),("date_deadline","&lt;","__TODAY__")]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#dc2626</field>
+        <field name="icon">fa-exclamation-circle</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">project.task</field>
+        <field name="drill_down_domain">[("is_closed","=",False),("date_deadline","&lt;","__TODAY__")]</field>
+    </record>
+    <record id="widget_proj_milestones" model="usl.bi.dashboard.widget">
+        <field name="title">Upcoming Milestones</field>
+        <field name="dashboard_id" ref="dashboard_project"/>
+        <field name="sequence">25</field>
+        <field name="query_model">project.task</field>
+        <field name="query_domain">[("is_closed","=",False),("is_milestone","=",True)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#7c3aed</field>
+        <field name="icon">fa-flag-checkered</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">project.task</field>
+        <field name="drill_down_domain">[("is_closed","=",False)]</field>
+    </record>
+    <record id="widget_proj_tasks_by_stage" model="usl.bi.dashboard.widget">
+        <field name="title">Tasks by Stage</field>
+        <field name="dashboard_id" ref="dashboard_project"/>
+        <field name="sequence">30</field>
+        <field name="query_model">project.task</field>
+        <field name="query_domain">[("is_closed","=",False)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">bar</field>
+        <field name="group_by_field">stage_id</field>
+        <field name="color">#2563eb</field>
+        <field name="icon">fa-bar-chart</field>
+        <field name="width">50</field>
+        <field name="drill_down_model">project.task</field>
+        <field name="drill_down_domain">[("is_closed","=",False)]</field>
+    </record>
+    <record id="widget_proj_tasks_by_project" model="usl.bi.dashboard.widget">
+        <field name="title">Tasks by Project</field>
+        <field name="dashboard_id" ref="dashboard_project"/>
+        <field name="sequence">35</field>
+        <field name="query_model">project.task</field>
+        <field name="query_domain">[("is_closed","=",False)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">pie</field>
+        <field name="group_by_field">project_id</field>
+        <field name="color">#7c3aed</field>
+        <field name="icon">fa-pie-chart</field>
+        <field name="width">50</field>
+    </record>
+
+    <!-- =============================================================== -->
+    <!-- Sales Dashboard Widgets (BDM/Sales view)                         -->
+    <!-- =============================================================== -->
+
+    <record id="widget_sales_pipeline_value" model="usl.bi.dashboard.widget">
+        <field name="title">Pipeline Value</field>
+        <field name="dashboard_id" ref="dashboard_sales"/>
+        <field name="sequence">10</field>
+        <field name="query_model">crm.lead</field>
+        <field name="query_domain">[("active","=",True),("type","=","opportunity")]</field>
+        <field name="aggregate_field">expected_revenue</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="chart_type">number</field>
+        <field name="color">#7c3aed</field>
+        <field name="icon">fa-line-chart</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">crm.lead</field>
+        <field name="drill_down_domain">[("type","=","opportunity")]</field>
+    </record>
+    <record id="widget_sales_open_leads" model="usl.bi.dashboard.widget">
+        <field name="title">Open Leads</field>
+        <field name="dashboard_id" ref="dashboard_sales"/>
+        <field name="sequence">15</field>
+        <field name="query_model">crm.lead</field>
+        <field name="query_domain">[("active","=",True),("type","=","lead")]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">number</field>
+        <field name="color">#2563eb</field>
+        <field name="icon">fa-user-plus</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">crm.lead</field>
+        <field name="drill_down_domain">[("type","=","lead")]</field>
+    </record>
+    <record id="widget_sales_won_mtd" model="usl.bi.dashboard.widget">
+        <field name="title">Won (MTD)</field>
+        <field name="dashboard_id" ref="dashboard_sales"/>
+        <field name="sequence">20</field>
+        <field name="query_model">crm.lead</field>
+        <field name="query_domain">[("type","=","opportunity"),("date_closed",">=","__CURRENT_MONTH_START__"),("active","=",False)]</field>
+        <field name="aggregate_field">expected_revenue</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="chart_type">number</field>
+        <field name="color">#16a34a</field>
+        <field name="icon">fa-trophy</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">crm.lead</field>
+        <field name="drill_down_domain">[("type","=","opportunity")]</field>
+    </record>
+    <record id="widget_sales_win_rate" model="usl.bi.dashboard.widget">
+        <field name="title">Win Rate (%)</field>
+        <field name="dashboard_id" ref="dashboard_sales"/>
+        <field name="sequence">25</field>
+        <field name="query_model">crm.lead</field>
+        <field name="query_domain">[("type","=","opportunity"),("date_closed",">=","__30_DAYS_AGO__")]</field>
+        <field name="aggregate_field">probability</field>
+        <field name="aggregate_operation">avg</field>
+        <field name="chart_type">number</field>
+        <field name="color">#f59e0b</field>
+        <field name="icon">fa-percent</field>
+        <field name="width">25</field>
+        <field name="drill_down_model">crm.lead</field>
+        <field name="drill_down_domain">[("type","=","opportunity")]</field>
+    </record>
+    <!-- Top Products / Top Customers: real revenue from confirmed sale
+         orders (native Odoo sale module — nothing static).  Placed on their
+         own row between the four KPI cards and the Pipeline-by-Stage /
+         Leads-by-Source charts. -->
+    <record id="widget_sales_top_products" model="usl.bi.dashboard.widget">
+        <field name="title">Top Products</field>
+        <field name="dashboard_id" ref="dashboard_sales"/>
+        <field name="sequence">27</field>
+        <field name="query_model">sale.order.line</field>
+        <field name="query_domain">[("state","in",["sale","done"]),("product_id","!=",False),("display_type","=",False)]</field>
+        <field name="aggregate_field">price_subtotal</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="chart_type">list</field>
+        <field name="group_by_field">product_id</field>
+        <field name="top_n">5</field>
+        <field name="color">#f97316</field>
+        <field name="icon">fa-cubes</field>
+        <field name="width">50</field>
+        <field name="drill_down_model">sale.order.line</field>
+        <field name="drill_down_domain">[("state","in",["sale","done"]),("product_id","!=",False),("display_type","=",False)]</field>
+    </record>
+    <record id="widget_sales_top_customers" model="usl.bi.dashboard.widget">
+        <field name="title">Top Customers</field>
+        <field name="dashboard_id" ref="dashboard_sales"/>
+        <field name="sequence">28</field>
+        <field name="query_model">sale.order</field>
+        <field name="query_domain">[("state","in",["sale","done"])]</field>
+        <field name="aggregate_field">amount_untaxed</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="chart_type">list</field>
+        <field name="group_by_field">partner_id</field>
+        <field name="top_n">5</field>
+        <field name="color">#0ea5e9</field>
+        <field name="icon">fa-users</field>
+        <field name="width">50</field>
+        <field name="drill_down_model">sale.order</field>
+        <field name="drill_down_domain">[("state","in",["sale","done"])]</field>
+    </record>
+    <record id="widget_sales_by_stage" model="usl.bi.dashboard.widget">
+        <field name="title">Pipeline by Stage</field>
+        <field name="dashboard_id" ref="dashboard_sales"/>
+        <field name="sequence">30</field>
+        <field name="query_model">crm.lead</field>
+        <field name="query_domain">[("active","=",True),("type","=","opportunity")]</field>
+        <field name="aggregate_field">expected_revenue</field>
+        <field name="aggregate_operation">sum</field>
+        <field name="chart_type">bar</field>
+        <field name="group_by_field">stage_id</field>
+        <field name="color">#7c3aed</field>
+        <field name="icon">fa-bar-chart</field>
+        <field name="width">50</field>
+        <field name="drill_down_model">crm.lead</field>
+        <field name="drill_down_domain">[("type","=","opportunity")]</field>
+    </record>
+    <record id="widget_sales_by_source" model="usl.bi.dashboard.widget">
+        <field name="title">Leads by Source</field>
+        <field name="dashboard_id" ref="dashboard_sales"/>
+        <field name="sequence">35</field>
+        <field name="query_model">crm.lead</field>
+        <field name="query_domain">[("active","=",True)]</field>
+        <field name="aggregate_operation">count</field>
+        <field name="chart_type">pie</field>
+        <field name="group_by_field">source_id</field>
+        <field name="color">#06bea0</field>
+        <field name="icon">fa-pie-chart</field>
+        <field name="width">50</field>
+        <field name="drill_down_model">crm.lead</field>
+        <field name="drill_down_domain">[]</field>
+    </record>
+
+    <!-- =============================================================== -->
+    <!-- HR Dashboard Widgets                                             -->
+    <!-- =============================================================== -->
+
+    <!-- =============================================================== -->
+    <!-- Engineering DORA Dashboard Widgets (CTO/PH/TL view)              -->
+    <!-- =============================================================== -->
+
+    <!-- =============================================================== -->
+    <!-- SaaS Dashboard Widgets                                           -->
+    <!-- =============================================================== -->
+
+    <!-- =============================================================== -->
+    <!-- Customer Success Dashboard Widgets                               -->
+    <!-- =============================================================== -->
+
+    <!-- =============================================================== -->
+    <!-- Practice Scorecard Dashboard Widgets                             -->
+    <!-- =============================================================== -->
+
+    <!-- =============================================================== -->
+    <!-- Programme Dashboard Widgets                                      -->
+    <!-- =============================================================== -->
+
+</odoo>

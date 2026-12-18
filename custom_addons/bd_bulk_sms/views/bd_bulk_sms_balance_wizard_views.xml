@@ -1,0 +1,32 @@
+<odoo>
+    <record id="view_bd_bulk_sms_balance_wizard_form" model="ir.ui.view">
+        <field name="name">bd.bulk.sms.balance.wizard.form</field>
+        <field name="model">bd.bulk.sms.balance.wizard</field>
+        <field name="arch" type="xml">
+            <form string="BulkSMS BD Balance">
+                <group>
+                    <field name="balance"/>
+                    <field name="fetched_at"/>
+                    <field name="detail" invisible="not detail"/>
+                </group>
+                <footer>
+                    <button name="action_refresh" type="object" string="Refresh" class="btn-primary"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bd_bulk_sms_balance_wizard" model="ir.actions.act_window">
+        <field name="name">Check Balance</field>
+        <field name="res_model">bd.bulk.sms.balance.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_bd_bulk_sms_balance_action"
+              name="Check Balance"
+              parent="phone_validation.phone_menu_main"
+              action="action_bd_bulk_sms_balance_wizard"
+              sequence="2"/>
+</odoo>

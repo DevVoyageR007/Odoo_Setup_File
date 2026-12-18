@@ -1,0 +1,739 @@
+// ============================================================
+// MuK Web Theme — Modern UI overlay
+// ------------------------------------------------------------
+// Small Next.js / shadcn-style visual polish layered on top of
+// muk_web_theme. Touches only shape (border-radius), depth
+// (box-shadow) and edge softness (border-colour). All colour
+// tokens come from muk_web_theme and are intentionally left
+// untouched.
+//
+// Radius scale is deliberately small: 4px for tight controls,
+// 6px for buttons/inputs, 8px for cards/modals. No 16px+
+// "bubbles" — the brief was "modern, small rounded corners".
+// ============================================================
+
+// ----------------------------------------------------------------
+// 0. Design tokens
+// ----------------------------------------------------------------
+$mka-radius-xs:   3px;
+$mka-radius-sm:   4px;
+$mka-radius-md:   6px;
+$mka-radius-lg:   8px;
+$mka-radius-full: 9999px;
+
+// Soft neutral border — works on top of any muk palette
+$mka-border-color:        rgba(0, 0, 0, 0.08);
+$mka-border-color-hover:  rgba(0, 0, 0, 0.14);
+$mka-border-color-light:  rgba(0, 0, 0, 0.05);
+
+// Layered, low-opacity shadows — feels lighter than single hard shadow
+$mka-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+$mka-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04),
+                0 1px 3px 0 rgba(0, 0, 0, 0.06);
+$mka-shadow-md: 0 1px 2px 0 rgba(0, 0, 0, 0.04),
+                0 4px 8px -2px rgba(0, 0, 0, 0.06),
+                0 2px 4px -2px rgba(0, 0, 0, 0.04);
+$mka-shadow-lg: 0 1px 3px 0 rgba(0, 0, 0, 0.05),
+                0 8px 24px -4px rgba(0, 0, 0, 0.10);
+
+// ----------------------------------------------------------------
+// 1. Buttons — small radius, soft shadow on hover
+// ----------------------------------------------------------------
+.btn,
+.o_button {
+    border-radius: $mka-radius-md;
+    transition: background-color 0.15s ease,
+                border-color 0.15s ease,
+                box-shadow 0.15s ease,
+                transform 0.1s ease;
+}
+
+.btn-primary:not(:disabled):not(.disabled):hover,
+.o_button.btn-primary:not(:disabled):hover {
+    box-shadow: $mka-shadow-sm;
+}
+
+// ----------------------------------------------------------------
+// 2. Inputs / form controls — flat, thin border, focused ring
+// ----------------------------------------------------------------
+.form-control,
+.form-select,
+.o_input,
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+textarea,
+select {
+    border-radius: $mka-radius-md;
+    border-width: 1px;
+}
+
+// Focused input — subtle ring instead of heavy outline
+.form-control:focus,
+.form-select:focus,
+.o_input:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+// ----------------------------------------------------------------
+// 2b. Searchbar reset — do NOT apply §2 input styling to the
+// control-panel searchbar input. The .o_searchview container
+// owns its own border / focus treatment; layering our radius +
+// ring on the inner input breaks the searchbar's visual.
+// ----------------------------------------------------------------
+.o_searchview .o_searchview_input,
+.o_searchview input {
+    border-radius: 0;
+    border-width: 0;
+
+    &:focus {
+        box-shadow: none;
+    }
+}
+
+// ----------------------------------------------------------------
+// 3. Cards / sheet — soft shadow, small radius
+// ----------------------------------------------------------------
+.o_form_sheet_bg {
+    border-radius: $mka-radius-lg;
+    box-shadow: $mka-shadow-sm;
+}
+
+// Kanban cards
+.o_kanban_record {
+    border-radius: $mka-radius-md;
+    box-shadow: $mka-shadow-xs;
+    border-color: $mka-border-color-light;
+
+    &:hover {
+        box-shadow: $mka-shadow-md;
+        border-color: $mka-border-color-hover;
+    }
+}
+
+// ----------------------------------------------------------------
+// 4. Stat buttons — clean up corners
+// ----------------------------------------------------------------
+.oe_stat_button {
+    border-radius: $mka-radius-md;
+    border-color: $mka-border-color;
+}
+
+// ----------------------------------------------------------------
+// 5. Modals / dialogs — bigger radius, layered shadow
+// ----------------------------------------------------------------
+.modal-content {
+    border-radius: $mka-radius-lg;
+    box-shadow: $mka-shadow-lg;
+    border: none;
+}
+
+.modal-header {
+    border-bottom-color: $mka-border-color-light;
+}
+
+.modal-footer {
+    border-top-color: $mka-border-color-light;
+}
+
+// Odoo's dialog wrapper
+.o_dialog .modal-content {
+    border-radius: $mka-radius-lg;
+}
+
+// ----------------------------------------------------------------
+// 6. Dropdowns / popovers — small radius, soft shadow
+// ----------------------------------------------------------------
+.dropdown-menu,
+.o_popover,
+.o_dropdown_menu {
+    border-radius: $mka-radius-md;
+    box-shadow: $mka-shadow-md;
+    border-color: $mka-border-color;
+}
+
+.dropdown-item,
+.o_dropdown_item {
+    border-radius: $mka-radius-sm;
+}
+
+// ----------------------------------------------------------------
+// 7. Navbar / control panel — soften edges
+// ----------------------------------------------------------------
+.o_control_panel {
+    // Slight separator instead of hard border
+    .breadcrumb-item.active a {
+        transition: color 0.15s ease;
+    }
+}
+
+// ----------------------------------------------------------------
+// 8. Tabs / pills — uniform radius
+// ----------------------------------------------------------------
+.nav-tabs .nav-link,
+.nav-pills .nav-link {
+    border-radius: $mka-radius-md;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+// ----------------------------------------------------------------
+// 9. Badges / tags — pill shape (full radius) only for tiny labels
+// ----------------------------------------------------------------
+.badge,
+.o_tag,
+.o_chip {
+    border-radius: $mka-radius-full;
+}
+
+// ----------------------------------------------------------------
+// 10. Tables — softer header separator
+// ----------------------------------------------------------------
+.table thead th,
+.o_list_table thead th {
+    border-bottom-color: $mka-border-color;
+}
+
+.table tbody td,
+.o_list_table tbody td {
+    border-top-color: $mka-border-color-light;
+}
+
+// ----------------------------------------------------------------
+// 11. Alert / notification cards
+// ----------------------------------------------------------------
+.alert {
+    border-radius: $mka-radius-md;
+    border-width: 1px;
+}
+
+.o_notification {
+    border-radius: $mka-radius-md;
+    box-shadow: $mka-shadow-md;
+}
+
+// ----------------------------------------------------------------
+// 12. Dark mode — borders/shadows need lighter tint
+// ----------------------------------------------------------------
+.o_web_client.dark,
+[data-bs-theme="dark"] {
+    .o_kanban_record {
+        border-color: rgba(255, 255, 255, 0.06);
+
+        &:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+    }
+
+    .table thead th,
+    .o_list_table thead th {
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .table tbody td,
+    .o_list_table tbody td {
+        border-top-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .modal-header { border-bottom-color: rgba(255, 255, 255, 0.06); }
+    .modal-footer { border-top-color: rgba(255, 255, 255, 0.06); }
+}
+
+// ============================================================
+// 13. Button vertical rhythm (shadcn: h-8/h-10/h-12)
+// ------------------------------------------------------------
+// Lifted from web_material_theme/buttons.scss. Pure shape —
+// padding/min-height/border-radius only. Lets buttons feel
+// intentionally sized instead of Bootstrap's loose default.
+// ============================================================
+.btn,
+.o_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 14px;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.btn-sm,
+.btn-group-sm > .btn {
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 0.8125rem;
+    border-radius: $mka-radius-sm;
+}
+
+.btn-lg,
+.btn-group-lg > .btn {
+    min-height: 44px;
+    padding: 10px 22px;
+    font-size: 1rem;
+    border-radius: $mka-radius-md;
+}
+
+// ============================================================
+// 14. Icon buttons — fixed square+circle
+// ============================================================
+.o_button_icon,
+.btn.btn-icon {
+    min-width: 34px;
+    min-height: 34px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: $mka-radius-full;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// ============================================================
+// 15. Compact menus — cog, action, status indicator
+// ------------------------------------------------------------
+// Saves vertical space and reads as a quiet secondary control
+// rather than a full button.
+// ============================================================
+.o_cp_action_menus .btn,
+.o_cog_menu .btn,
+.o_form_status_indicator_buttons .o_form_button_save,
+.o_form_status_indicator_buttons .o_form_button_cancel {
+    min-height: auto;
+    min-width: auto;
+    height: auto;
+    padding: 4px 8px;
+    line-height: 1;
+    border-radius: $mka-radius-sm;
+}
+
+// ============================================================
+// 16. Kanban — quick create dashed outline + group header accent
+// ============================================================
+.o_kanban_quick_create {
+    border: 2px dashed $mka-border-color;
+    border-radius: $mka-radius-lg;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+        border-color: var(--bs-primary);
+    }
+}
+
+// Group header gets a 3px left accent in the theme primary colour
+.o_kanban_group .o_kanban_header {
+    border-bottom: none;
+    border-left: 3px solid var(--bs-primary);
+    padding-left: 12px;
+}
+
+// ============================================================
+// 17. Kanban column progress bar — slim 6px pill
+// ============================================================
+.o_kanban_column_progressbar {
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: $mka-radius-full;
+    height: 6px;
+    overflow: hidden;
+
+    .o_kanban_column_progressbar_value {
+        background: var(--bs-primary);
+        border-radius: $mka-radius-full;
+        height: 100%;
+        transition: width 0.3s ease;
+    }
+}
+
+.o_web_client.dark .o_kanban_column_progressbar,
+[data-bs-theme="dark"] .o_kanban_column_progressbar {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+// ============================================================
+// 18. Selected list row — left accent stripe (3px inset)
+// ------------------------------------------------------------
+// Inset box-shadow so it doesn't affect layout. Uses theme
+// primary via var(--bs-primary). Lifted from web_material_theme
+// lists.scss — pure shape, colour comes from the active theme.
+// ============================================================
+.o_list_table tbody tr.o_selected_row {
+    box-shadow: inset 3px 0 0 var(--bs-primary);
+}
+
+// ============================================================
+// 19. State row accents — reuse Odoo's text-* classes
+// ------------------------------------------------------------
+// Odoo already applies .text-success / .text-danger / etc. to
+// rows that match state field colours. We only add the visual
+// accent stripe via currentColor so it inherits the row's text
+// colour — no new colour definitions.
+// ============================================================
+.o_list_table tbody tr.text-success { box-shadow: inset 3px 0 0 currentColor; }
+.o_list_table tbody tr.text-danger  { box-shadow: inset 3px 0 0 currentColor; }
+.o_list_table tbody tr.text-warning { box-shadow: inset 3px 0 0 currentColor; }
+.o_list_table tbody tr.text-info    { box-shadow: inset 3px 0 0 currentColor; }
+
+// ============================================================
+// 20. List header — uppercase, tracked-out shadcn style
+// ------------------------------------------------------------
+// Pure typography. Works on top of whatever bg colour the
+// theme paints on the thead.
+// ============================================================
+.o_list_table thead th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+// ============================================================
+// 21. Kanban tags — pill shape (was in modern_ui §9 but
+// reinforce padding + font-size to match shadcn Badge look)
+// ============================================================
+.o_tag,
+.o_chip {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    padding: 1px 8px;
+    line-height: 1.4;
+}
+
+// ============================================================
+// 22. Kanban record titles — tighter typography
+// ============================================================
+.o_kanban_record {
+    .o_kanban_record_title {
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .o_kanban_record_subtitle {
+        font-size: 0.75rem;
+        margin-top: 2px;
+    }
+
+    // Avatar — full circle with subtle ring
+    .o_kanban_avatar img {
+        border-radius: $mka-radius-full;
+        box-shadow: $mka-shadow-xs;
+    }
+}
+
+// ============================================================
+// 23. Sticky list header — keep header pinned on scroll
+// ------------------------------------------------------------
+// Position sticky + a thin z-index so sortable header stays
+// visible while scrolling a long list. Works without messing
+// with stacking contexts because no transform is involved.
+// ============================================================
+.o_list_table thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+// ============================================================
+// 24. List view polish — card-wrapped container + soft hover
+// ------------------------------------------------------------
+// Lifted from web_material_theme/lists.scss, kept shape-only.
+// Wraps the list renderer in a soft card surface, adds a near-
+// invisible hover tint, slightly increases cell padding, and
+// enables tabular-nums on numeric cells so digits align in
+// columns. No new colours — only rgba overlays + the active
+// theme palette via var(--bs-primary).
+// ============================================================
+
+// Card-wrap the list renderer — gives the table a clear
+// "elevated panel" feel without changing its inner layout.
+.o_list_renderer {
+    border-radius: $mka-radius-lg;
+    box-shadow: $mka-shadow-sm;
+    background-color: inherit;  // don't override theme bg
+    // overflow intentionally left as visible — overflow: hidden/clip
+    // on this container kills list view scrolling entirely.
+    //
+    // Also reset height to auto. Base Odoo sets height: 100% so the sticky
+    // thead has a defined scroll container, but with overflow-y: auto
+    // (forced by Bootstrap's table-responsive overflow-x: auto), the
+    // renderer becomes its own scroll container. Inside the position:
+    // absolute .o_view_controller parent, height: 100% often fails to
+    // resolve, leaving no scrollbar. Letting the renderer grow naturally
+    // lets the overflow reach .o_content (the real scroll container),
+    // where scrolling works reliably.
+    height: auto;
+    overflow-x: visible;
+    overflow-y: visible;
+}
+
+// Cell padding — slightly tighter than Bootstrap default,
+// matches the shadcn DataTable density.
+.o_list_table tbody td,
+.o_list_table thead th {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+// Hover tint — barely visible. Uses rgba so it composes with
+// any theme bg without changing the palette.
+.o_list_table tbody tr:hover:not(.o_selected_row) {
+    background-color: rgba(0, 0, 0, 0.025);
+}
+
+// Dark mode hover tint
+.o_web_client.dark .o_list_table tbody tr:hover:not(.o_selected_row),
+[data-bs-theme="dark"] .o_list_table tbody tr:hover:not(.o_selected_row) {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+// Numeric / currency cells — tabular nums for clean alignment
+.o_list_table .o_list_cell_number,
+.o_list_table .text-end,
+.o_list_table td[data-type="monetary"],
+.o_list_table td[data-type="float"],
+.o_list_table td[data-type="integer"] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+}
+
+// Header cell hover — subtle tint to hint interactivity
+.o_list_table thead th:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+// Remove the harsh Bootstrap border between rows — replace
+// with a softer separator. Already done in §10 but reinforce
+// here for list rows specifically.
+.o_list_table tbody tr {
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.o_web_client.dark .o_list_table tbody tr,
+[data-bs-theme="dark"] .o_list_table tbody tr {
+    border-top-color: rgba(255, 255, 255, 0.04);
+}
+
+// ============================================================
+// 25. Kanban view polish — column tint + card breathing room
+// ------------------------------------------------------------
+// Shape/depth only. Adds a barely-visible column background,
+// tightens card padding, makes the hover lift slightly more
+// pronounced (still safe — transform only on hover, not
+// permanent), and styles the empty column as a dashed drop
+// target so the layout reads as a board.
+// ============================================================
+
+// Column background — very faint tint to read as a "lane"
+.o_kanban_group {
+    background-color: rgba(0, 0, 0, 0.015);
+    border-radius: $mka-radius-md;
+    padding: 8px;
+    transition: background-color 0.15s ease;
+
+    // Subtle hover hint on the whole column
+    &:hover {
+        background-color: rgba(0, 0, 0, 0.025);
+    }
+}
+
+.o_web_client.dark .o_kanban_group,
+[data-bs-theme="dark"] .o_kanban_group {
+    background-color: rgba(255, 255, 255, 0.02);
+    &:hover { background-color: rgba(255, 255, 255, 0.035); }
+}
+
+// Card padding — slightly more breathing room
+.o_kanban_record {
+    padding: 12px 14px;
+
+    // Clearer internal hierarchy — title sits above subtitle
+    // and meta with predictable spacing.
+    .o_kanban_record_top,
+    .o_kanban_record_body {
+        margin-bottom: 6px;
+    }
+}
+
+// Hover lift — slightly more pronounced than the animation
+// module's default (which is -2px). Uses translate3d so the
+// compositor owns the motion. Only fires on hover, so no
+// permanent stacking context.
+//
+// Note: this REUSES the animation module's transition rules
+// (transform, box-shadow, border-color). The 4px lift feels
+// more "tappable" than 2px without being cartoony.
+.o_kanban_record:hover {
+    transform: translate3d(0, -4px, 0);
+}
+
+// Empty column drop zone — dashed outline placeholder
+.o_kanban_group .o_kanban_record.o_kanban_record_empty,
+.o_kanban_group:empty {
+    border: 2px dashed rgba(0, 0, 0, 0.08);
+    border-radius: $mka-radius-md;
+    min-height: 60px;
+}
+
+// Group count pill in the column header
+.o_kanban_header .o_kanban_header_title,
+.o_kanban_group .o_column_aggregate {
+    .o_kanban_aggregates .o_aggregate,
+    .o_kanban_aggregate {
+        display: inline-flex;
+        align-items: center;
+        padding: 1px 8px;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        line-height: 1.4;
+        border-radius: $mka-radius-full;
+        background-color: rgba(0, 0, 0, 0.06);
+        color: inherit;
+        margin-left: 4px;
+    }
+}
+
+.o_web_client.dark .o_kanban_aggregate,
+[data-bs-theme="dark"] .o_kanban_aggregate {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+// Aggregates footer (the count row below the kanban board)
+.o_kanban_renderer .o_kanban_aggregates {
+    padding: 6px 8px;
+    border-radius: $mka-radius-md;
+}
+
+// ============================================================
+// 26. Form status indicator buttons — Save & Discard
+// ------------------------------------------------------------
+// Odoo ships Save as .btn-primary and Discard as .btn-secondary,
+// which means they end up with different padding, border and
+// text-colour treatment — visually inconsistent side-by-side.
+//
+// Equalize size + apply explicit semantic colours per request:
+//   Save    → green  (positive action)
+//   Discard → red    (destructive)
+//
+// Same min-width so the two buttons always form a clean pair.
+// Colours are scoped only to these buttons; the theme palette
+// everywhere else is untouched.
+// ============================================================
+.o_form_status_indicator_buttons {
+    display: inline-flex;
+    gap: 6px;
+
+    .o_form_button_save,
+    .o_form_button_cancel {
+        // Equal size — matches §27 status workflow buttons
+        min-width: 100px;
+        min-height: 38px;
+        padding: 6px 18px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.2;
+        border: none;
+        border-radius: $mka-radius-md;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        box-shadow: $mka-shadow-xs;
+        transition: background-color 0.15s ease, box-shadow 0.15s ease,
+                    transform 0.1s ease;
+    }
+
+    // Save — green
+    .o_form_button_save {
+        background-color: #22c55e;  // green-500
+
+        &:hover {
+            background-color: #16a34a;  // green-600
+            box-shadow: $mka-shadow-sm;
+        }
+
+        &:active {
+            background-color: #15803d;  // green-700
+            transform: scale(0.98);
+        }
+    }
+
+    // Discard — red
+    .o_form_button_cancel {
+        background-color: #ef4444;  // red-500
+
+        &:hover {
+            background-color: #dc2626;  // red-600
+            box-shadow: $mka-shadow-sm;
+        }
+
+        &:active {
+            background-color: #b91c1c;  // red-700
+            transform: scale(0.98);
+        }
+    }
+}
+
+// Dark mode — keep the same hues but lift the base slightly so
+// the buttons stay readable on a dark surface.
+.o_web_client.dark .o_form_status_indicator_buttons,
+[data-bs-theme="dark"] .o_form_status_indicator_buttons {
+    .o_form_button_save    { background-color: #4ade80; }  // green-400
+    .o_form_button_cancel  { background-color: #f87171; }  // red-400
+
+    .o_form_button_save:hover   { background-color: #22c55e; }
+    .o_form_button_cancel:hover { background-color: #ef4444; }
+}
+
+// ============================================================
+// 27. Form status workflow buttons — equalised size only
+// ------------------------------------------------------------
+// Workflow buttons (Confirm, Cancel, Post, Won, Draft …) live in
+// `.o_form_statusbar`. The stock Bootstrap classes give each
+// button different padding, height and font-size, so a row of
+// mixed actions looks ragged.
+//
+// We equalise the box on every statusbar button so they form a
+// consistent row. Colours are left to the theme / Bootstrap —
+// no semantic palette overrides here.
+// ============================================================
+// `.o_web_client` ancestor lifts specificity to (0,3,0) so we beat
+// Odoo's `.o_web_client.o_touch_device .btn` rule (also 0,3,0) by
+// source order — our module loads after core.
+.o_web_client .o_form_statusbar .btn {
+    min-height: 38px;
+    min-width: 100px;
+    padding: 6px 18px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: $mka-radius-md;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+                box-shadow 0.15s ease, transform 0.1s ease;
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    // Link-style buttons (oe_link) — keep them text-only, no box
+    &.oe_link,
+    &.btn-link {
+        min-width: 0;
+        min-height: 0;
+        padding: 4px 8px;
+        background-color: transparent;
+        border-color: transparent;
+        box-shadow: none;
+    }
+}

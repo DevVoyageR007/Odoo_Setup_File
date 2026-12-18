@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ── Wizard form ────────────────────────────────────────────── -->
+    <record id="view_attendance_report_wizard_form" model="ir.ui.view">
+        <field name="name">usl.attendance.report.wizard.form</field>
+        <field name="model">usl.attendance.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Late / Absent Attendance Report">
+                <div class="alert alert-info" role="alert">
+                    Generates the monthly attendance PDF for the companies
+                    active in your current selection.  Only the data of the
+                    company you are in is shown — same design for every
+                    company.  Late days and absent days follow the
+                    Attendance Dashboard cells: validated Time Off (Sick /
+                    Casual / any approved leave) and public holidays are
+                    never counted as absent.
+                </div>
+                <group>
+                    <group>
+                        <field name="month"/>
+                        <field name="year"/>
+                    </group>
+                    <group>
+                        <field name="report_mode" widget="radio" options="{'horizontal': true}"/>
+                        <field name="late_days_threshold"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_print_report" type="object"
+                            string="Print PDF" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="Cancel" special="cancel"
+                            class="btn-secondary" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ── Action + menus ─────────────────────────────────────────── -->
+    <record id="action_attendance_report_wizard" model="ir.actions.act_window">
+        <field name="name">Late / Absent Report</field>
+        <field name="res_model">usl.attendance.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Lives under the Attendance app's existing Reporting menu,
+         next to Attendances and Time Off Ledger. -->
+    <menuitem id="menu_attendance_report_late_absent"
+              name="Late / Absent Report"
+              parent="hr_attendance.menu_hr_attendance_reporting"
+              action="action_attendance_report_wizard"
+              sequence="20"
+              groups="hr_attendance.group_hr_attendance_officer"/>
+
+    <!-- The standalone "Reports" menu from the first rollout is gone. -->
+    <delete model="ir.ui.menu" id="menu_attendance_reports"/>
+</odoo>

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo>
-
-    <!-- Security groups are managed by sd_core module.
-         This file is kept for future security record rules. -->
-
-</odoo>
